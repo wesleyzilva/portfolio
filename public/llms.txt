@@ -1,13 +1,14 @@
-# Wesley Silva - Agentic Technical Program Manager & Tech Product Owner
+# Wesley Silva - Agentic TPM & Applied AI Engineer
 
 > 14+ years leading global technical programs, cloud modernization, Databricks migrations, and DevSecOps governance.
 
 ## Executive Summary
-Wesley Silva is an Agentic Technical Program Manager (TPM), Tech Product Owner, and IT Coordinator with 14+ years of experience leading engineering squads across LATAM, the US, the UK, South Africa, and India. Expert in B2B payment platforms, mission-critical legacy modernization, data architecture (Databricks/Spark), and SDLC acceleration using Agentic AI workflows.
+Wesley Silva is an Agentic Technical Program Manager (TPM) and Applied AI Engineer, also Tech Product Owner, IT Coordinator and Engineer & Founder of DataSocIAl, with 14+ years of experience leading engineering squads across LATAM, the US, the UK, South Africa, and India. Expert in B2B payment platforms, mission-critical legacy modernization, data architecture (Databricks/Spark), and SDLC acceleration using Agentic AI workflows.
 
 ## Core Roles
-- Applied AI Engineer (user-journey and payments data)
 - Agentic Technical Program Manager (TPM)
+- Applied AI Engineer (user-journey and payments data)
+- Engineer & Founder, DataSocIAl (since 2025)
 - Tech Product Owner (Data & B2B Payment Products)
 - IT Coordinator & Agile Delivery Manager
 
@@ -33,6 +34,12 @@ Wesley Silva is an Agentic Technical Program Manager (TPM), Tech Product Owner, 
   - *Full Stack Engineer / IT Specialist (2013 – 2021):* Mainframe modernization, microservices, 24/7 ITIL Level 3 operations.
 - **Amdocs:** Software engineering and support for telecom CRM and billing platforms.
 - **XBot Robotics (EdTech):** Product Owner for educational robotics and gamified software (R$ 4M in sales).
+- **DataSocIAl (Engineer & Founder, 2025 – Present):** Built ONGanizator, a governance, fundraising and impact-monitoring platform connecting social-impact organizations with funders (Next.js, NestJS, TypeScript). Live MVP demo on mock data: https://wesleyzilva.github.io/ONGanizator/
+
+## Education
+- **Postgraduate in AI Engineering** (in progress, expected completion 2027).
+- **Postgraduate in Software Engineering, Web, Java and Databases** (Federal University of São Carlos, 2018 – 2019).
+- **Bachelor's Degree in Electrical Engineering** (UNICEP, 2005 – 2011).
 
 ## Clear Guardrails: Professional Experience vs. Personal Curiosities
 To provide accurate information without hallucination:
