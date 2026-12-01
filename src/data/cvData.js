@@ -4,7 +4,7 @@ export const tabs = [
     label: '1. About',
     title: 'About',
     summary: '10+ years. 3 continents. Technical enough to architect. Senior enough to own the outcome.',
-    points: ['Global delivery leadership', 'Product strategy and execution', 'Applied AI Engineer for user-journey and payments data', 'Executive communication and alignment'],
+    points: ['Global delivery leadership', 'Product strategy and execution', 'Applied AI Engineer for user-journey and payments data', 'Engineer & Founder of DataSocIAl (ONGanizator)','Executive communication and alignment'],
   },
   {
     id: 'last-two-years',
@@ -255,6 +255,32 @@ export const projectCards = [
     references: ['Databricks', 'Amplitude', 'Datadog', 'MCP'],
     tags: ['Applied AI', 'MCP', 'RAG', 'Databricks', 'Amplitude', 'Payments', 'User journey'],
   },
+  {
+    id: 'datasocial-onganizator',
+    number: '14',
+    category: 'Founder & Social Impact',
+    title: 'DataSocIAl: ONGanizator, a Social Impact Platform',
+    location: ['Brazil'],
+    duration: '2025 – present',
+    status: 'Qualitative',
+    summary: 'As Engineer & Founder of DataSocIAl, designed and built ONGanizator, a governance, fundraising and impact-monitoring platform that connects social-impact organizations with funders.',
+    context: 'Funders lack visibility into the maturity and compliance of impact organizations, while NGOs, cooperatives and social businesses struggle to prove institutional capacity and face long fundraising cycles.',
+    role: 'Engineer & Founder: product thesis, architecture and full-stack build of the MVP.',
+    actions: [
+      'Built the MVP as a monorepo with Next.js 15, React 19, Tailwind CSS and a modular NestJS 11 API, deployed as a live demo on GitHub Pages.',
+      'Designed a gamified onboarding and a maturity diagnostic across five dimensions that issues Bronze, Silver and Gold seals.',
+      'Implemented a project marketplace filtered by SDG, region and funding range, with automatic matching between investors and projects.',
+      'Added impact monitoring and ESG/SDG reporting, plus role-based journeys for NGOs, investors, lawyers, accountants and foundations.',
+      'Wrote AI guardrails for the product: AI output is a suggestion for human decision, never the single source of truth, and its use must be auditable.',
+    ],
+    results: [
+      'Live MVP demo covering 30+ routes and six user profiles, running on mock data.',
+      'One platform for onboarding, diagnostic, marketplace, matching and impact reporting.',
+      'Documented architecture trade-offs, benchmark and one-page thesis ready for funder conversations.',
+    ],
+    references: ['ONGanizator live demo', 'Next.js', 'NestJS'],
+    tags: ['DataSocIAl', 'Founder', 'Next.js', 'NestJS', 'TypeScript', 'ESG', 'Social impact'],
+  },
 ];
 
 export const skillGroups = [
@@ -311,6 +337,12 @@ export const chronologyEntries = [
     title: 'LATAM Agile Project Delivery | AI Agents',
     company: 'Contractor / Part Time · Global',
     text: 'Running distributed teams with an AI-powered squad framework and supporting global stakeholders from LATAM with async-first delivery.',
+  },
+  {
+    year: '2025 – present',
+    title: 'Engineer & Founder',
+    company: 'DataSocIAl · Brazil',
+    text: 'Founded DataSocIAl and built ONGanizator, a governance, fundraising and impact-monitoring platform for social-impact organizations and their funders (Next.js, NestJS, TypeScript). Live demo: wesleyzilva.github.io/ONGanizator.',
   },
   {
     year: 'Aug 2026 – present',

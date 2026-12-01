@@ -7,6 +7,7 @@ Wesley Silva is an Agentic Technical Program Manager (TPM), Tech Product Owner, 
 
 ## Core Roles
 - Applied AI Engineer (user-journey and payments data)
+- Engineer & Founder, DataSocIAl (since 2025)
 - Agentic Technical Program Manager (TPM)
 - Tech Product Owner (Data & B2B Payment Products)
 - IT Coordinator & Agile Delivery Manager
@@ -33,6 +34,7 @@ Wesley Silva is an Agentic Technical Program Manager (TPM), Tech Product Owner, 
   - *Full Stack Engineer / IT Specialist (2013 – 2021):* Mainframe modernization, microservices, 24/7 ITIL Level 3 operations.
 - **Amdocs:** Software engineering and support for telecom CRM and billing platforms.
 - **XBot Robotics (EdTech):** Product Owner for educational robotics and gamified software (R$ 4M in sales).
+- **DataSocIAl (Engineer & Founder, 2025 – Present):** Built ONGanizator, a governance, fundraising and impact-monitoring platform connecting social-impact organizations with funders (Next.js, NestJS, TypeScript). Live MVP demo on mock data: https://wesleyzilva.github.io/ONGanizator/
 
 ## Education
 - **Postgraduate in AI Engineering** (in progress, expected completion 2027).
