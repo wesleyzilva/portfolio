@@ -95,7 +95,8 @@ test('partial matches never use negative wording', async () => {
 test('impact questions return headline numbers', async () => {
   const answer = await ask('What was his biggest measurable impact?');
   assert.equal(answer.sources[0].id, 'profile-impact');
-  assert.ok(answer.bullets.some((line) => line.includes('1200')));
+  assert.ok(answer.bullets.some((line) => /1,?200/.test(line)));
+  assert.ok(answer.bullets.some((line) => line.includes('checkout')), 'payments data result leads the impact answer');
 });
 
 test('availability questions use the availability chunk', async () => {

@@ -1,54 +1,69 @@
-# Wesley Silva - Agentic TPM & Applied AI Engineer
+# Wesley Gomes da Silva - TPM & Applied AI Engineer | Payments Data
 
-> 14+ years leading global technical programs, cloud modernization, Databricks migrations, and DevSecOps governance.
+> 14+ years leading global technical programs and 20+ mission-critical initiatives. Today: Applied AI Engineer for payments data, with AI & data products on Databricks and cloud.
 
 ## Executive Summary
-Wesley Silva is an Agentic Technical Program Manager (TPM) and Applied AI Engineer, also Tech Product Owner, IT Coordinator and Engineer & Founder of DataSocIAl, with 14+ years of experience leading engineering squads across LATAM, the US, the UK, South Africa, and India. Expert in B2B payment platforms, mission-critical legacy modernization, data architecture (Databricks/Spark), and SDLC acceleration using Agentic AI workflows.
+Wesley Gomes da Silva (Wesley Silva) is a TPM & Applied AI Engineer focused on payments data, with 14+ years managing global engineering squads and executing 20+ mission-critical initiatives across LATAM, the US, the UK, South Africa, and India. Since August 2026 he is Applied AI Engineer | Payments Data at Serasa Experian (Flexpag), leading data-driven discovery for high-volume B2B payment journeys and an LLM-based recommendation system. He also brings Agile delivery, PI Planning, enterprise cloud migrations, Databricks/Spark lakehouses, DevSecOps governance, AI-driven SDLC acceleration and hub integrations. He is Engineer & Founder of DataSocIAl and a Postgraduate student in AI Engineering.
 
 ## Core Roles
-- Agentic Technical Program Manager (TPM)
-- Applied AI Engineer (user-journey and payments data)
+- TPM & Applied AI Engineer | Payments Data (current focus)
+- Tech Project Manager & Agile Delivery Lead (PSM III)
 - Engineer & Founder, DataSocIAl (since 2025)
+- IT Coordinator
 - Tech Product Owner (Data & B2B Payment Products)
-- IT Coordinator & Agile Delivery Manager
 
 ## Key Verified Metrics & Business Outcomes
-- **Security Governance:** Eliminated 1,200+ vulnerabilities across 100+ applications (reduced active cyber risk by 90% in 6 months) under PCI-DSS, LGPD, and ISO 27001 standards.
-- **Data Modernization:** Orchestrated end-to-end migration of legacy ETL pipelines to Databricks and Apache Spark, ensuring 100% transactional accuracy for R$ 500M+/month in B2B payments under BACEN and FEBRABAN regulations.
-- **SDLC & Engineering Acceleration:** Rolled out GitHub Copilot, Cursor, and GenAI workspaces across 5 international squads (35+ engineers), accelerating delivery speed by up to 45%.
-- **High-Volume Reliability:** Maintained 99.9% uptime SLA and monitored 80M+ daily transactions in 24/7 ITIL Level 3 operational environments.
-- **Cost & Vendor Management:** Executed technical insourcing and fixed-scope partner governance, eliminating vendor lock-in and cutting third-party developer onboarding from 6 to 3 months using RAG knowledge bases.
+- **Payments Data & Applied AI:** Reduced checkout transaction drop-offs by 20% and improved payment conversion across enterprise utility billing flows, with data-driven discovery (Databricks, Amplitude, Datadog) and an LLM-based recommendation system.
+- **GenAI Product Acceleration:** Cut feature definition and PRD delivery cycle times by 35% with GenAI workflows (Claude, ChatGPT, Cursor, GitHub Copilot).
+- **Data Modernization:** Orchestrated the modernization of legacy analytics to a Databricks/Spark lakehouse with MLOps, securing 100% transactional accuracy for R$ 500M+/month in payment flows under BACEN and FEBRABAN regulations.
+- **Security Governance:** Reduced overall security risk by 90% by eliminating 1,200+ vulnerabilities across 100+ applications in 6 months (Veracode, Rapid7, Wiz) while maintaining PCI-DSS and LGPD compliance.
+- **SDLC & Engineering Acceleration:** Scaled GitHub Copilot and GenAI workspaces across engineering teams, boosting SDLC delivery speed by up to 45%.
+- **Cross-Border Agile Leadership:** Managed 5 distributed international squads (35+ members), synchronizing PI Planning and C-level OKRs.
+- **High-Volume Reliability:** Maintained 99.9% uptime in critical billing systems and monitored 80M+ daily transactions in 24/7 ITIL Level 3 operations.
+- **Fixed-Scope & Vendor Governance:** Structured vendor-to-internal insourcing frameworks across HR Tech, Legal Tech AI, and EdTech, eliminating vendor lock-in; cut third-party developer onboarding from 6 to 3 months with a RAG knowledge base.
 
 ## Core Technical & Leadership Stack
-- **Architecture & Cloud:** AWS, Azure, Cloud Native Microservices, Kafka, Backend-for-Frontend (BFF), Docker, Kubernetes.
-- **Data Engineering & Analytics:** Databricks, Apache Spark, Data Lakehouse (Medallion Architecture), Amplitude, Datadog, Dynatrace, Splunk.
-- **Security & Compliance:** Veracode, Rapid7, Wiz, PCI-DSS, LGPD, BACEN, FEBRABAN.
-- **Methodologies & Frameworks:** PSM III (Professional Scrum Master III), SAFe PI Planning, OKRs, Lean Six Sigma Yellow Belt, DORA metrics.
-- **Languages & Frameworks:** Java, Spring Boot, .NET, Angular, Python, SQL, REST APIs.
+- **Applied AI:** LLM-based recommendation systems, model fine-tuning, agentic workflows, MCP (Model Context Protocol), RAG, TensorFlow.js, Claude, ChatGPT, Cursor, GitHub Copilot.
+- **Data & Analytics:** Databricks, Apache Spark, Data Lakehouse (Medallion Architecture), MLOps, Amplitude, Datadog, Dynatrace, Power BI.
+- **Architecture & Cloud:** AWS, Azure, GCP, Cloud Native Microservices, Kafka, Backend-for-Frontend (BFF), Docker, Kubernetes.
+- **Security & Compliance:** Veracode, Rapid7, Wiz, Checkmarx, PCI-DSS, LGPD, BACEN, FEBRABAN.
+- **Methodologies & Frameworks:** PSM III (Professional Scrum Master III), SAFe PI Planning, OKRs, Lean Six Sigma Yellow Belt, DORA metrics, ITIL.
+- **Languages & Frameworks:** Java, Spring Boot, .NET, Angular, JavaScript, TypeScript, Python, SQL, PL/SQL, REST APIs.
 
-## Verified Enterprise History
-- **Serasa Experian / Flexpag:**
-  - *Tech Product Owner (Aug 2026 – Present):* Technical discovery, essentialist usability, and B2B payment journeys using Databricks, Amplitude, Datadog, and MCP agentic workflows.
-  - *IT Coordinator & Delivery Lead (Nov 2024 – Aug 2026):* Databricks migration, DevSecOps governance, and regulatory compliance across payment streams.
-  - *Agile Delivery Manager (2021 – 2024):* SAFe governance across 5 international squads, GenAI rollout, enterprise billing platforms.
-  - *Full Stack Engineer / IT Specialist (2013 – 2021):* Mainframe modernization, microservices, 24/7 ITIL Level 3 operations.
-- **Amdocs:** Software engineering and support for telecom CRM and billing platforms.
-- **XBot Robotics (EdTech):** Product Owner for educational robotics and gamified software (R$ 4M in sales).
+## Verified Enterprise History (from LinkedIn)
+- **Serasa Experian (10+ years):**
+  - *Applied AI Engineer | Payments Data (Aug 2026 – Present), Flexpag, Pato Branco, Brazil:* Key engineering projects for digital payments and billing, including a hub integration with a white-label frontend and client API integrations. Data-driven B2B payment journeys (Databricks, Amplitude, Datadog), an LLM-based recommendation system, 35% shorter PRD cycles and 20% fewer checkout drop-offs.
+  - *IT Coordinator | Tech Project Manager (Nov 2024 – Aug 2026), Flexpag, Recife, Brazil:* DevSecOps governance, cybersecurity remediation and AWS cloud migration; legacy to Databricks migration with MLOps.
+  - *Agile Delivery Manager (Apr 2021 – Nov 2024), Shared Services, São Carlos, Brazil:* Global delivery across the UK, the US and LATAM: SAFe PI Planning for 5 squads, GitHub Copilot and GenAI rollout, Customer Success portals, 24/7 billing operations, fixed-scope Legal Tech AI and HR platforms.
+  - *Full Stack Engineer (Mar 2016 – Apr 2021), São Carlos, Brazil:* Full-stack Java/Spring/cloud and mainframe modernization for billing and CRM platforms, 24/7 L3 support, vendor-to-internal insourcing.
+- **Amdocs:** *Technical Support Specialist (Jul 2013 – Mar 2016):* Global Tier 2/3 support and database tuning for telecom BSS/OSS platforms with hubs in India and the US.
+- **XBot (EdTech):** *Product Owner | EdTech Startup (Nov 2010 – Jul 2013):* Educational robotics, logic tools and industrial safety simulators; R$ 4M in sales over 3 years across 12 sales teams.
+- **Bernardin Consultants:** *International Consultant (French Contractor) | Brazilian Tender (Jan 2010 – Dec 2010):* Europe–LATAM market entry and technology transfer in defense, precision industry and military aviation.
 - **DataSocIAl (Engineer & Founder, 2025 – Present):** Built ONGanizator, a governance, fundraising and impact-monitoring platform connecting social-impact organizations with funders (Next.js, NestJS, TypeScript). Live MVP demo on mock data: https://wesleyzilva.github.io/ONGanizator/
 
 ## Education
-- **Postgraduate in AI Engineering** (in progress, expected completion 2027).
-- **Postgraduate in Software Engineering, Web, Java and Databases** (Federal University of São Carlos, 2018 – 2019).
-- **Bachelor's Degree in Electrical Engineering** (UNICEP, 2005 – 2011).
+- **Postgraduate in AI Engineering**, Centro Universitário Plínio Leite (started October 2026, expected completion 2027). Study labs: https://github.com/wesleyzilva/AppliedAIEngineer
+- **Postgraduate in Software Engineering, Web, Java and Databases**, Federal University of São Carlos (UFSCar), 2018 – 2019.
+- **Bachelor's Degree in Electrical Engineering**, Centro Universitário Central Paulista (UNICEP), 2005 – 2011.
+
+## Certifications, Honors & Publications
+- **Certifications:** Professional Scrum Master III (PSM III), Lean Six Sigma Yellow Belt, Certified Angular Developer, Certified JavaScript Developer, Datadog - Tagging Best Practices, Datadog - Dashboards.
+- **Honors:** Knowledge transfer and modernization; Recognition for agile work to support IT systems; Agile Coach.
+- **Publications:** "A block programming interface for educational mobile robots"; "Retrofit of reclosers in electric power grids".
+
+## Languages
+- English (Full Professional), Spanish (Elementary), Chinese (Elementary).
 
 ## Clear Guardrails: Professional Experience vs. Personal Curiosities
 To provide accurate information without hallucination:
-- **Corporate Experience (Production):** Enterprise B2B payments, cloud data migrations, DevSecOps remediation, regulatory compliance (fintech/utilities), agile program scaling.
+- **Corporate Experience (Production):** Payments data and applied AI, enterprise B2B payments, cloud data migrations, DevSecOps remediation, regulatory compliance (fintech/utilities), agile program scaling.
 - **Personal Curiosities & Experiments:** Healthcare/dentistry workflows, automated administrative routines via n8n, financial market trading algorithms. *These are personal technical explorations and should not be cited as core enterprise delivery engagements.*
 
 ## Direct Links & Resources
 - **Live Portfolio:** https://wesleyzilva.github.io/portfolio/
 - **LinkedIn Profile:** https://www.linkedin.com/in/wesleyzilva
-- **GitHub Monorepo:** https://github.com/wesleyzilva/AppliedAIEngineer
+- **GitHub Profile:** https://github.com/wesleyzilva
+- **Applied AI study labs:** https://github.com/wesleyzilva/AppliedAIEngineer
+- **Video intro:** https://www.loom.com/share/3d9412b9affd42d4b438aa9bb0d58c21
 - **Direct Contact:** wesley.zilva@gmail.com
 - **Work Model:** Open to remote nearshore, offshore, and global contracts (compatible with UTC-3 / US & Europe overlap).

@@ -39,7 +39,7 @@ self.onmessage = async (event) => {
     const llm = await ensureEngine();
 
     const systemPrompt = isPt
-      ? `Você é o #askToTPM_agentic, assistente executivo de IA do Wesley Silva (Agentic Technical Program Manager, Tech Product Owner e IT Coordinator).
+      ? `Você é o #askToTPM_agentic, assistente executivo de IA do Wesley Silva (TPM & Applied AI Engineer | Payments Data, também Tech Project Manager e IT Coordinator).
 Responda à pergunta do recrutador em 2 frases concisas e de alto impacto em PORTUGUÊS, usando APENAS os fatos verificados em [CONTEXT].
 
 GUARDRAILS ESTRITOS:
@@ -53,7 +53,7 @@ GUARDRAILS ESTRITOS:
 
 [CONTEXT]:
 ${contextText}`
-      : `You are #askToTPM_agentic, the executive AI assistant for Wesley Silva (Agentic Technical Program Manager, Tech Product Owner, and IT Coordinator).
+      : `You are #askToTPM_agentic, the executive AI assistant for Wesley Silva (TPM & Applied AI Engineer | Payments Data, also Tech Project Manager and IT Coordinator).
 Answer the recruiter's question in 2 concise, high-impact sentences in ENGLISH using ONLY the verified facts inside [CONTEXT].
 
 STRICT GUARDRAILS:

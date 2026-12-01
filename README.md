@@ -1,6 +1,6 @@
 # Wesley Silva | Portfolio
 
-A Vite + React portfolio for Wesley Silva, built as a mobile-first, recruiter-friendly showcase for delivery leadership, product ownership, AI-enabled execution, and nearshore collaboration.
+A Vite + React portfolio for Wesley Silva, **TPM & Applied AI Engineer | Payments Data**, built as a mobile-first, recruiter-friendly showcase for applied AI on payments data, technical program delivery, product ownership and nearshore collaboration.
 
 ## What this project is
 
@@ -16,6 +16,19 @@ The experience is a single-page presentation built around:
 - multilingual CV download options
 - GitHub Pages deployment
 - the `#askToTPM_agentic` chat popup, which answers recruiter questions about the CV
+
+## Source of truth and sync
+
+The LinkedIn profile ([linkedin.com/in/wesleyzilva](https://www.linkedin.com/in/wesleyzilva/)) is the source of truth for roles, dates and headline numbers. Everything else follows it:
+
+1. `scripts/cv/generate_ats_cvs.py` mirrors the LinkedIn roles, dates and highlights for the ATS CVs.
+2. `src/data/cvData.js` holds the same roles for the site timeline, the project cards and the chat.
+3. `public/llms.txt` and the metadata in `index.html` repeat the headline and the key facts for search engines and AI assistants.
+4. The GitHub profile overview ([github.com/wesleyzilva](https://github.com/wesleyzilva)) links every claim back to this site.
+
+`src/data/sync.test.js` runs with `npm test` and fails when a LinkedIn role or date in the ATS generator is missing from the site timeline, when the headline differs between the page, `llms.txt` and the ATS CV, when the payments data project is not the first card, or when an interviewer search term (TPM, Applied AI Engineer, Payments Data, Engineer & Founder, DataSocIAl, AI Engineering, Databricks, PSM III) has no evidence in the chat or in `llms.txt`.
+
+When LinkedIn changes, update the ATS generator first, then `cvData.js`, then `llms.txt` and `index.html`, and run `npm test`.
 
 ## Tech stack
 
@@ -57,7 +70,7 @@ npm run preview
 
 Two English CVs designed to import cleanly into any ATS or job platform, built from Wesley's current LinkedIn profile:
 
-- `public/CV_ATS_AgenticTPM_WesleySilva.pdf` (Agentic Project Manager / Technical Program Manager)
+- `public/CV_ATS_AgenticTPM_WesleySilva.pdf` (TPM & Applied AI Engineer | Payments Data)
 - `public/CV_ATS_ITCoordinator_WesleySilva.pdf` (IT Coordinator)
 
 They are generated from `scripts/cv/generate_ats_cvs.py`: single column, no tables or images, standard Helvetica font, standard section names, real bullets and plain `Mon YYYY - Mon YYYY` dates, 2 pages. To update the CV, edit the data in the script and regenerate:
@@ -87,5 +100,5 @@ It runs 100% in the browser, so it works on GitHub Pages with no backend. For no
 To plug in a real RAG/LLM later, replace the body of `askAgent` in `src/chat/agent.js`. It only has to return `{ text, bullets, sources, confidence }`.
 
 ```bash
-npm test   # retrieval tests, also run by the Pages workflow before the build
+npm test   # retrieval and sync tests, also run by the Pages workflow before the build
 ```

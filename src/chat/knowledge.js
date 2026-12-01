@@ -19,7 +19,7 @@ const profileChunks = [
     showMatch: false,
     title: 'Professional summary',
     section: 'about',
-    lead: 'Wesley is an Agentic TPM and Applied AI Engineer (PSM III) with 14+ years managing global engineering squads across LATAM, the US, the UK, South Africa and India.',
+    lead: 'Wesley is a TPM & Applied AI Engineer focused on payments data (PSM III), with 14+ years managing global engineering squads across LATAM, the US, the UK, South Africa and India.',
     bullets: [...recruiterQuickRead],
     keywords: 'summary overview who about background experience years seniority profile intro introduce wesley',
   },
@@ -63,14 +63,14 @@ const profileChunks = [
     type: 'profile',
     title: 'Current role',
     section: 'about',
-    lead: 'Wesley is currently an Agentic Product Owner and Applied AI Engineer (Data Centric) at Serasa Experian, since August 2026.',
+    lead: 'Wesley is currently an Applied AI Engineer | Payments Data at Serasa Experian (Flexpag), since August 2026, bringing his TPM background to AI and payments data.',
     bullets: [
-      'Applied AI Engineer focus: AI agents applied to user-journey and payments data.',
-      'Orchestrates technical product discovery for B2B payment flows with agentic workflows (MCP, Databricks, Amplitude, Datadog).',
-      'Accelerates engineering and product definition with GenAI tools: Claude, ChatGPT, Cursor and GitHub Copilot.',
-      'Previously IT Coordinator and Agentic Tech Project Manager (Nov 2024 to Aug 2026).',
+      'Leads data-driven discovery for high-volume B2B payment journeys with Databricks, Amplitude and Datadog to map friction and drop-offs.',
+      'Spearheaded an LLM-based recommendation system that anticipates the customer journey: 20% fewer checkout drop-offs and higher payment conversion.',
+      'GenAI workflows (Claude, ChatGPT, Cursor, GitHub Copilot) cut feature definition and PRD cycles by 35%.',
+      'Previously IT Coordinator | Tech Project Manager at Flexpag (Nov 2024 to Aug 2026).',
     ],
-    keywords: 'current present role job title position currently working employer serasa agentic product owner data centric',
+    keywords: 'current present role job title position currently working employer serasa flexpag applied ai engineer payments data llm recommendation checkout tpm',
   },
   {
     id: 'profile-certifications',
@@ -196,8 +196,9 @@ const profileChunks = [
     bullets: [
       'Currently runs distributed teams with an AI-powered squad framework and async-first delivery.',
       'Designed an AI-powered search and triage workflow for LegalTech that cut legal operation SLA by 12%.',
+      'Applied AI Engineer | Payments Data: LLM-based recommendation system for B2B payment journeys.',
     ],
-    keywords: 'ai artificial intelligence agents agentic mcp llm rag automation genai copilot machine learning',
+    keywords: 'ai artificial intelligence agents agentic mcp llm rag automation genai copilot machine learning recommendation recommender',
   },
 ];
 
@@ -206,10 +207,17 @@ const impactChunk = {
   type: 'profile',
   title: 'Measurable impact highlights',
   section: 'portfolio',
-  lead: 'Wesley backs his delivery work with measured numbers. These are the headline results from his projects.',
-  bullets: projectCards.flatMap((project) => project.results
-    .filter((result) => /\d/.test(result))
-    .map((result) => `${result.replace(/\.$/, '')} (${project.category})`)),
+  lead: 'Wesley backs his delivery work with measured numbers. These are the headline results from his LinkedIn profile and project cards, payments data first.',
+  // Same highlights as the LinkedIn profile and the ATS CVs; keep them in sync with scripts/cv/generate_ats_cvs.py.
+  bullets: [
+    '20% reduction in checkout transaction drop-offs, with higher payment conversion (Applied AI Engineer | Payments Data)',
+    '35% reduction in feature definition and PRD delivery cycle times with GenAI workflows (Applied AI Engineer | Payments Data)',
+    '100% transactional accuracy for R$500M+ per month in payment flows after a Databricks/Spark lakehouse migration (IT Coordinator)',
+    '90% reduction in security risk: 1,200+ vulnerabilities eliminated across 100+ applications in 6 months (DevSecOps)',
+    'Up to 45% increase in SDLC delivery speed with GitHub Copilot and GenAI workspaces (Agile Delivery Manager)',
+    '80M+ transactions per day under structured monitoring (Data Engineering)',
+    '40% reduction in ETL processing time (Data Modernization)',
+  ],
   maxBullets: 6,
   keywords: 'impact result results measurable metrics numbers achievement achievements highlight highlights kpi outcome outcomes biggest proud best',
 };
@@ -293,14 +301,14 @@ const recruiterChunks = [
     showMatch: false,
     title: 'Education',
     section: 'about',
-    lead: "Wesley's original degree is a Bachelor's in Electrical Engineering (UNICEP, 2005 to 2011), followed by a postgraduate degree in Software Engineering, Web, Java and Databases (Federal University of São Carlos, 2018 to 2019). He is now completing a postgraduate degree in AI Engineering, expected in 2027.",
+    lead: "Wesley's original degree is a Bachelor's in Electrical Engineering (UNICEP, 2005 to 2011), followed by a postgraduate degree in Software Engineering, Web, Java and Databases (Federal University of São Carlos, 2018 to 2019). He is now completing a postgraduate degree in AI Engineering at Centro Universitário Plínio Leite (started in October 2026, expected completion in 2027).",
     bullets: [
-      'In progress: Postgraduate in AI Engineering, expected completion in 2027, alongside his hands-on Applied AI work.',
+      'In progress: Postgraduate in AI Engineering at Centro Universitário Plínio Leite (October 2026 to 2027), with study labs in TensorFlow.js.',
       'Electrical engineering gave him the systems-thinking base he applies to software delivery and AI work.',
       'Publications: "A block programming interface for educational mobile robots" and "Retrofit of reclosers in electric power grids".',
       'Certifications on top: PSM III, Lean Six Sigma Yellow Belt, Angular, JavaScript and Datadog.',
     ],
-    keywords: 'education degree degrees graduate graduated graduation university college school studied study academic formation background bachelor postgraduate postgraduation masters specialization studying ai engineering electrical engineering software engineering unicep ufscar publications papers',
+    keywords: 'education degree degrees graduate graduated graduation university college school studied study academic formation background bachelor postgraduate postgraduation masters specialization studying ai engineering plinio leite anhanguera electrical engineering software engineering unicep ufscar publications papers',
   },
   {
     id: 'interest-engineering-ai',
@@ -371,11 +379,11 @@ const recruiterChunks = [
     section: 'about',
     lead: 'Wesley works hands-on with agentic delivery: using AI agents and MCP connections to bring business context into product discovery and project management.',
     bullets: [
-      'Currently (Agentic Product Owner, Serasa Experian): agentic workflows with MCP, Databricks, Amplitude and Datadog to map real user friction in B2B payment flows.',
+      'Currently (Applied AI Engineer | Payments Data, Serasa Experian): agentic workflows with MCP, Databricks, Amplitude and Datadog to map real user friction in B2B payment flows, plus an LLM-based recommendation system.',
       'Daily GenAI toolkit: Claude, ChatGPT, Cursor and GitHub Copilot to speed up engineering and product definition.',
       'AI-powered squad framework with async-first delivery for distributed teams.',
       'AI for LegalTech: smart search and triage workflow that cut legal operation SLA by 12%.',
-      'Applied AI Engineer on user-journey and payments data: agentic workflows with MCP connections to Databricks, Amplitude and Datadog.',
+      'Payments data results: 20% fewer checkout drop-offs and 35% shorter feature definition and PRD cycles.',
       'Local AI (RAG) assistant over Confluence docs: onboarding of 150+ third-party developers dropped from 6 to 3 months.',
       'This chat (#askToTPM_agentic): a CV-grounded Q&A prototype built with React and Vite, designed to swap in a real RAG backend.',
       'Building the LatAm.AIgile brand: agent-powered project delivery with a people-first focus.',

@@ -47,12 +47,12 @@ const cvDownloads = [
 const mobileHighlights = [
   { value: '6+', label: 'Global markets', insight: 'LATAM, Europe and North America delivery.' },
   { value: '30+', label: 'Tools in production', insight: 'Jira, ServiceNow, Power BI, Databricks and AI stacks.' },
-  { value: '15+', label: 'Projects delivered', insight: 'Security, data, modernization and AI programs.' },
+  { value: '20+', label: 'Initiatives delivered', insight: 'Mission-critical payments, data, security and AI programs.' },
   { value: '24/7', label: 'Coverage', insight: 'Follow-the-sun coordination for critical delivery.' },
   { value: '5+', label: 'Squads delivered', insight: 'Scaled squads with clear ownership and outcomes.' },
   { value: '98%', label: 'Availability', insight: 'Reliable execution with strong timezone overlap.' },
   { value: '9x', label: 'Delivery focus', insight: 'Built operating models for speed and governance.' },
-  { value: 'AI', label: 'Product edge', insight: 'Applied AI to accelerate product and delivery work.' },
+  { value: 'AI', label: 'Payments data', insight: 'LLM recommendations and journey analytics: 20% fewer checkout drop-offs.' },
 ];
 
 function App() {
@@ -238,8 +238,8 @@ function App() {
           />
         </div>
         <div className="identity">
-          <p className="eyebrow eyebrow-top">Agentic TPM & Applied AI Engineer · Tech Product Owner · Nearshore from Brazil</p>
-          <p className="eyebrow eyebrow-bottom">AI Agents & MCP connections for business context</p>
+          <p className="eyebrow eyebrow-top">TPM & Applied AI Engineer | Payments Data · Nearshore from Brazil</p>
+          <p className="eyebrow eyebrow-bottom">AI & Data Products (Databricks, Cloud) · Agile Delivery Lead · PSM III</p>
           <h1>Wesley Silva</h1>
           <p className="subtitle-line">
             Let's connect and deliver with <span className="latam-highlight">LatAm</span>.<span className="aigile-highlight">AIgile</span>
@@ -492,7 +492,7 @@ function App() {
               ) : tab.id === 'skills' ? (
                 <div className="skills-shell">
                   <div className="skills-hero">
-                    <p className="skills-kicker">10+ years · 8 domains covered</p>
+                    <p className="skills-kicker">14+ years · {skillGroups.length} domains covered</p>
                     <p>Not built on tutorials. Each group reflects tools used in real programs — fintech, data, security, AI and enterprise delivery.</p>
                     <div className="loom-wrapper skills-loom-wrapper">
                       <iframe
@@ -553,7 +553,7 @@ function App() {
                     <div className="timeline-list">
                       {chronologyEntries.map((entry) => (
                         <article key={`${entry.year}-${entry.title}`} className="timeline-entry">
-                          <div className={`timeline-year${entry.year === 'Present' ? ' timeline-year-present' : ''}`}>{entry.year}</div>
+                          <div className={`timeline-year${/present/i.test(entry.year) ? ' timeline-year-present' : ''}`}>{entry.year}</div>
                           <div className="timeline-content">
                             <h4>{entry.title}</h4>
                             <p className="timeline-company">{entry.company}</p>
