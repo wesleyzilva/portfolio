@@ -38,6 +38,11 @@ CONTACT = {
 
 EDUCATION = [
     {
+        "school": "Postgraduate Program",
+        "detail": "Postgraduate in AI Engineering (in progress)",
+        "dates": "Expected 2027",
+    },
+    {
         "school": "Federal University of São Carlos",
         "detail": "Postgraduate in Software Engineering, Web, Java and Databases",
         "dates": "2018 - 2019",

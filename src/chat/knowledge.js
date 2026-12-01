@@ -278,13 +278,14 @@ const recruiterChunks = [
     showMatch: false,
     title: 'Education',
     section: 'about',
-    lead: "Wesley's original degree is a Bachelor's in Electrical Engineering (UNICEP, 2005 to 2011), followed by a postgraduate degree in Software Engineering, Web, Java and Databases (Federal University of São Carlos, 2018 to 2019).",
+    lead: "Wesley's original degree is a Bachelor's in Electrical Engineering (UNICEP, 2005 to 2011), followed by a postgraduate degree in Software Engineering, Web, Java and Databases (Federal University of São Carlos, 2018 to 2019). He is now completing a postgraduate degree in AI Engineering, expected in 2027.",
     bullets: [
+      'In progress: Postgraduate in AI Engineering, expected completion in 2027, alongside his hands-on Applied AI work.',
       'Electrical engineering gave him the systems-thinking base he applies to software delivery and AI work.',
       'Publications: "A block programming interface for educational mobile robots" and "Retrofit of reclosers in electric power grids".',
       'Certifications on top: PSM III, Lean Six Sigma Yellow Belt, Angular, JavaScript and Datadog.',
     ],
-    keywords: 'education degree degrees graduate graduated graduation university college school studied study academic formation background bachelor postgraduate masters electrical engineering software engineering unicep ufscar publications papers',
+    keywords: 'education degree degrees graduate graduated graduation university college school studied study academic formation background bachelor postgraduate postgraduation masters specialization studying ai engineering electrical engineering software engineering unicep ufscar publications papers',
   },
   {
     id: 'interest-engineering-ai',

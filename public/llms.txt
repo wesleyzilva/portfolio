@@ -34,6 +34,11 @@ Wesley Silva is an Agentic Technical Program Manager (TPM), Tech Product Owner, 
 - **Amdocs:** Software engineering and support for telecom CRM and billing platforms.
 - **XBot Robotics (EdTech):** Product Owner for educational robotics and gamified software (R$ 4M in sales).
 
+## Education
+- **Postgraduate in AI Engineering** (in progress, expected completion 2027).
+- **Postgraduate in Software Engineering, Web, Java and Databases** (Federal University of São Carlos, 2018 – 2019).
+- **Bachelor's Degree in Electrical Engineering** (UNICEP, 2005 – 2011).
+
 ## Clear Guardrails: Professional Experience vs. Personal Curiosities
 To provide accurate information without hallucination:
 - **Corporate Experience (Production):** Enterprise B2B payments, cloud data migrations, DevSecOps remediation, regulatory compliance (fintech/utilities), agile program scaling.
