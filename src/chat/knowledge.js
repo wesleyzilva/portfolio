@@ -65,7 +65,7 @@ const profileChunks = [
     section: 'about',
     lead: 'Wesley is currently an Agentic Product Owner and Applied AI Engineer (Data Centric) at Serasa Experian, since August 2026.',
     bullets: [
-      'Applied AI Engineer focus: an agent connected to Databricks through MCP over user-journey and payments data, with guardrails and a governed semantic layer.',
+      'Applied AI Engineer focus: AI agents applied to user-journey and payments data.',
       'Orchestrates technical product discovery for B2B payment flows with agentic workflows (MCP, Databricks, Amplitude, Datadog).',
       'Accelerates engineering and product definition with GenAI tools: Claude, ChatGPT, Cursor and GitHub Copilot.',
       'Previously IT Coordinator and Agentic Tech Project Manager (Nov 2024 to Aug 2026).',
@@ -375,7 +375,7 @@ const recruiterChunks = [
       'Daily GenAI toolkit: Claude, ChatGPT, Cursor and GitHub Copilot to speed up engineering and product definition.',
       'AI-powered squad framework with async-first delivery for distributed teams.',
       'AI for LegalTech: smart search and triage workflow that cut legal operation SLA by 12%.',
-      'Applied AI Engineer on user-journey and payments data: Claude + MCP + Databricks with read-only SQL guardrails, a governed semantic layer and a RAG index over past findings.',
+      'Applied AI Engineer on user-journey and payments data: agentic workflows with MCP connections to Databricks, Amplitude and Datadog.',
       'Local AI (RAG) assistant over Confluence docs: onboarding of 150+ third-party developers dropped from 6 to 3 months.',
       'This chat (#askToTPM_agentic): a CV-grounded Q&A prototype built with React and Vite, designed to swap in a real RAG backend.',
       'Building the LatAm.AIgile brand: agent-powered project delivery with a people-first focus.',
