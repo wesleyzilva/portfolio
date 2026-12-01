@@ -4,7 +4,7 @@ export const tabs = [
     label: '1. About',
     title: 'About',
     summary: '10+ years. 3 continents. Technical enough to architect. Senior enough to own the outcome.',
-    points: ['Global delivery leadership', 'Product strategy and execution', 'Executive communication and alignment'],
+    points: ['Global delivery leadership', 'Product strategy and execution', 'Applied AI Engineer for user-journey and payments data', 'Executive communication and alignment'],
   },
   {
     id: 'last-two-years',
@@ -229,6 +229,32 @@ export const projectCards = [
     references: ['Documentation', 'Knowledge transfer', 'Agile enablement'],
     tags: ['Documentation', 'Onboarding', 'Knowledge transfer', 'Agile'],
   },
+  {
+    id: 'applied-ai-journey-payments',
+    number: '13',
+    category: 'Applied AI Engineering',
+    title: 'Applied AI Engineer: User-Journey & Payments Data',
+    location: ['Remote'],
+    duration: 'Aug 2026 – present',
+    status: 'Qualitative',
+    summary: 'Building an AI-assisted analytics layer where an agent queries, validates and documents user-journey and payment-checkout data on a governed lakehouse.',
+    context: 'Product and business teams needed one trustworthy view of how users move from a consumer app, through bill selection, to a paid checkout across Android, iOS and several entry points, with data spread across product analytics, backend tables and observability.',
+    role: 'Applied AI Engineer and data-centric product owner: designs the agent workflow, its guardrails and the analytics layer.',
+    actions: [
+      'Connected Claude to Databricks through an MCP server so the agent runs read-only SQL over fixed time windows, then validates and logs every answer.',
+      'Mapped the journey end to end (entry, opt-in, bill list, cart, payment) across Amplitude events, backend tables and Datadog, always measuring Android and iOS together.',
+      'Designing a governed Medallion gold layer and semantic layer (Unity Catalog metric views) so agent, dashboards and analysts share one definition per KPI.',
+      'Set guardrails: aggregated-only outputs, no user identifiers, observed data kept separate from hypotheses, and a ledger of every question asked.',
+      'Built a local RAG index over past findings so teams get sourced answers instead of re-running queries.',
+    ],
+    results: [
+      'A repeatable question-to-answer loop with a written trail, replacing ad hoc queries.',
+      'One governed definition per journey and payment-funnel metric, reused by the agent, dashboards and analysts.',
+      'Funnel views for business and data teams that surface Android versus iOS differences.',
+    ],
+    references: ['Databricks', 'Amplitude', 'Datadog', 'MCP'],
+    tags: ['Applied AI', 'MCP', 'RAG', 'Databricks', 'Amplitude', 'Payments', 'User journey'],
+  },
 ];
 
 export const skillGroups = [
@@ -236,6 +262,11 @@ export const skillGroups = [
     title: 'Delivery & Collaboration',
     description: 'Enterprise platforms, cloud, observability and delivery tools used in production across fintech, payments and data.',
     items: ['Jira / Jira Service Mgmt', 'Monday.com', 'Azure DevOps / Boards', 'Slack / MS Teams', 'Confluence / Notion', 'GitHub / GitHub Actions', 'Figma'],
+  },
+  {
+    title: 'Applied AI & Data',
+    description: 'Agents, retrieval and governed analytics for user-journey and payments data.',
+    items: ['Claude', 'MCP', 'RAG', 'Databricks', 'Unity Catalog', 'Amplitude', 'Datadog', 'SQL', 'Python'],
   },
   {
     title: 'Agile & Frameworks',
@@ -283,9 +314,9 @@ export const chronologyEntries = [
   },
   {
     year: 'Aug 2026 – present',
-    title: 'Agentic Product Owner | Data Centric',
+    title: 'Agentic Product Owner | Applied AI Engineer (Data Centric)',
     company: 'Serasa Experian · Brazil',
-    text: 'Orchestrates technical product discovery and execution for B2B payment flows, using agentic workflows with MCP, Databricks, Amplitude and Datadog to map real user friction, and accelerating delivery with GenAI tools such as Claude, ChatGPT, Cursor and GitHub Copilot.',
+    text: 'Works as an Applied AI Engineer on user-journey and payments data: an agent connected to Databricks through MCP, with guardrails, a governed semantic layer and a RAG index over past findings. Orchestrates technical product discovery and execution for B2B payment flows, using agentic workflows with MCP, Databricks, Amplitude and Datadog to map real user friction, and accelerating delivery with GenAI tools such as Claude, ChatGPT, Cursor and GitHub Copilot.',
   },
   {
     year: 'Nov 2024 – Aug 2026',

@@ -6,6 +6,7 @@
 Wesley Silva is an Agentic Technical Program Manager (TPM), Tech Product Owner, and IT Coordinator with 14+ years of experience leading engineering squads across LATAM, the US, the UK, South Africa, and India. Expert in B2B payment platforms, mission-critical legacy modernization, data architecture (Databricks/Spark), and SDLC acceleration using Agentic AI workflows.
 
 ## Core Roles
+- Applied AI Engineer (user-journey and payments data)
 - Agentic Technical Program Manager (TPM)
 - Tech Product Owner (Data & B2B Payment Products)
 - IT Coordinator & Agile Delivery Manager
