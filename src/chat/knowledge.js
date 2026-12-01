@@ -19,7 +19,7 @@ const profileChunks = [
     showMatch: false,
     title: 'Professional summary',
     section: 'about',
-    lead: 'Wesley is an Agentic Project Manager (PSM III) and Product Delivery Lead with 14+ years managing global engineering squads across LATAM, the US, the UK, South Africa and India.',
+    lead: 'Wesley is an Agentic TPM and Applied AI Engineer (PSM III) with 14+ years managing global engineering squads across LATAM, the US, the UK, South Africa and India.',
     bullets: [...recruiterQuickRead],
     keywords: 'summary overview who about background experience years seniority profile intro introduce wesley',
   },

@@ -1,14 +1,14 @@
-# Wesley Silva - Agentic Technical Program Manager & Tech Product Owner
+# Wesley Silva - Agentic TPM & Applied AI Engineer
 
 > 14+ years leading global technical programs, cloud modernization, Databricks migrations, and DevSecOps governance.
 
 ## Executive Summary
-Wesley Silva is an Agentic Technical Program Manager (TPM), Tech Product Owner, and IT Coordinator with 14+ years of experience leading engineering squads across LATAM, the US, the UK, South Africa, and India. Expert in B2B payment platforms, mission-critical legacy modernization, data architecture (Databricks/Spark), and SDLC acceleration using Agentic AI workflows.
+Wesley Silva is an Agentic Technical Program Manager (TPM) and Applied AI Engineer, also Tech Product Owner, IT Coordinator and Engineer & Founder of DataSocIAl, with 14+ years of experience leading engineering squads across LATAM, the US, the UK, South Africa, and India. Expert in B2B payment platforms, mission-critical legacy modernization, data architecture (Databricks/Spark), and SDLC acceleration using Agentic AI workflows.
 
 ## Core Roles
+- Agentic Technical Program Manager (TPM)
 - Applied AI Engineer (user-journey and payments data)
 - Engineer & Founder, DataSocIAl (since 2025)
-- Agentic Technical Program Manager (TPM)
 - Tech Product Owner (Data & B2B Payment Products)
 - IT Coordinator & Agile Delivery Manager
 

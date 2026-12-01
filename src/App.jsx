@@ -238,7 +238,7 @@ function App() {
           />
         </div>
         <div className="identity">
-          <p className="eyebrow eyebrow-top">Global Agile Delivery Manager · Tech Product Owner · Nearshore from Brazil</p>
+          <p className="eyebrow eyebrow-top">Agentic TPM & Applied AI Engineer · Tech Product Owner · Nearshore from Brazil</p>
           <p className="eyebrow eyebrow-bottom">AI Agents & MCP connections for business context</p>
           <h1>Wesley Silva</h1>
           <p className="subtitle-line">
