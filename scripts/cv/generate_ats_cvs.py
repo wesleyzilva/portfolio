@@ -110,11 +110,11 @@ AMDOCS = {
 CVS = [
     {
         "file": "CV_ATS_AgenticTPM_WesleySilva.pdf",
-        "title": "Wesley Gomes da Silva - TPM and Applied AI Engineer, Payments Data - CV",
+        "title": "Wesley Gomes da Silva - Applied AI Engineer and Agentic TPM - CV",
         "keywords": "TPM, Technical Program Manager, Tech Project Manager, Applied AI Engineer, Payments Data, LLM, Recommendation Systems, Agentic AI, MCP, Databricks, Amplitude, Datadog, GitHub Copilot, DevSecOps, SAFe, PSM III, DataSocIAl",
-        "headline": "TPM & Applied AI Engineer | Payments Data | AI & Data Products (Databricks, Cloud) | PSM III",
+        "headline": "Applied AI Engineer & Agentic TPM | Payments Data | AI & Data Products (Databricks, Cloud) | PSM III",
         "summary": (
-            "TPM and Applied AI Engineer focused on payments data, with 14+ years managing global engineering squads and executing 20+ "
+            "Applied AI Engineer and Agentic TPM focused on payments data, with 14+ years managing global engineering squads and executing 20+ "
             "mission-critical initiatives across LATAM, US, UK, South Africa and India. Currently Applied AI Engineer for payments data "
             "at Serasa Experian (Flexpag): LLM-based recommendations, journey analytics with Databricks, Amplitude and Datadog, and GenAI "
             "workflows for high-volume B2B payment flows. Leads Agile delivery, PI Planning and cross-functional technical alignment across "

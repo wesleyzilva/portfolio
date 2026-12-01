@@ -1,12 +1,12 @@
-# Wesley Gomes da Silva - TPM & Applied AI Engineer | Payments Data
+# Wesley Gomes da Silva - Applied AI Engineer & Agentic TPM
 
 > 14+ years leading global technical programs and 20+ mission-critical initiatives. Today: Applied AI Engineer for payments data, with AI & data products on Databricks and cloud.
 
 ## Executive Summary
-Wesley Gomes da Silva (Wesley Silva) is a TPM & Applied AI Engineer focused on payments data, with 14+ years managing global engineering squads and executing 20+ mission-critical initiatives across LATAM, the US, the UK, South Africa, and India. Since August 2026 he is Applied AI Engineer | Payments Data at Serasa Experian (Flexpag), leading data-driven discovery for high-volume B2B payment journeys and an LLM-based recommendation system. He also brings Agile delivery, PI Planning, enterprise cloud migrations, Databricks/Spark lakehouses, DevSecOps governance, AI-driven SDLC acceleration and hub integrations. He is Engineer & Founder of DataSocIAl and a Postgraduate student in AI Engineering.
+Wesley Gomes da Silva (Wesley Silva) is an Applied AI Engineer & Agentic TPM focused on payments data, with 14+ years managing global engineering squads and executing 20+ mission-critical initiatives across LATAM, the US, the UK, South Africa, and India. Since August 2026 he is Applied AI Engineer | Payments Data at Serasa Experian (Flexpag), leading data-driven discovery for high-volume B2B payment journeys and an LLM-based recommendation system. He also brings Agile delivery, PI Planning, enterprise cloud migrations, Databricks/Spark lakehouses, DevSecOps governance, AI-driven SDLC acceleration and hub integrations. He is Engineer & Founder of DataSocIAl and a Postgraduate student in AI Engineering.
 
 ## Core Roles
-- TPM & Applied AI Engineer | Payments Data (current focus)
+- Applied AI Engineer & Agentic TPM (current focus, payments data)
 - Tech Project Manager & Agile Delivery Lead (PSM III)
 - Engineer & Founder, DataSocIAl (since 2025)
 - IT Coordinator

@@ -9,10 +9,11 @@ import { askAgent } from '../chat/agent.js';
 // scripts/cv/generate_ats_cvs.py mirrors it for the ATS CVs; these checks keep the site
 // timeline, the chat, llms.txt and the page metadata in sync with that file.
 
-const HEADLINE = 'TPM & Applied AI Engineer | Payments Data';
+const HEADLINE = 'Applied AI Engineer & Agentic TPM';
 
 // Terms interviewers search for. Each one needs evidence the chat can retrieve and a line in llms.txt.
 const SEARCH_TERMS = [
+  'Agentic TPM',
   'TPM',
   'Applied AI Engineer',
   'Payments Data',

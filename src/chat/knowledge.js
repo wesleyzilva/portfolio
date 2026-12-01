@@ -19,7 +19,7 @@ const profileChunks = [
     showMatch: false,
     title: 'Professional summary',
     section: 'about',
-    lead: 'Wesley is a TPM & Applied AI Engineer focused on payments data (PSM III), with 14+ years managing global engineering squads across LATAM, the US, the UK, South Africa and India.',
+    lead: 'Wesley is an Applied AI Engineer & Agentic TPM focused on payments data (PSM III), with 14+ years managing global engineering squads across LATAM, the US, the UK, South Africa and India.',
     bullets: [...recruiterQuickRead],
     keywords: 'summary overview who about background experience years seniority profile intro introduce wesley',
   },
@@ -54,7 +54,7 @@ const profileChunks = [
     lead: "Wesley's latest CV is available in an ATS-friendly format, ready to import into any recruiting platform.",
     bullets: [
       ...atsCvDownloads.map((cv) => `${cv.label}: ${cv.description}`),
-      'The classic CV is also available in Portuguese, English, French, Arabic, Hindi and Chinese from the Contact section.',
+      'The classic CV is also available in English, Portuguese, Spanish, French, Arabic, Hindi and Chinese from the Contact section.',
     ],
     keywords: 'cv resume curriculum download pdf ats updated latest language languages english portuguese french arabic hindi chinese',
   },
@@ -249,7 +249,7 @@ const projectChunks = projectCards.map((project) => ({
     ...project.actions.map((item) => `Action: ${item}`),
     ...project.results.map((item) => `Result: ${item}`),
   ],
-  facts: `${project.duration} · ${project.status} · ${project.location.join(', ')}`,
+  facts: `${project.duration}. ${project.location.join(', ')}. ${project.status} results.`,
   keywords: [project.category, ...project.tags, ...project.references, ...project.location].join(' '),
 }));
 

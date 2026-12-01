@@ -1,6 +1,6 @@
 # Wesley Silva | Portfolio
 
-A Vite + React portfolio for Wesley Silva, **TPM & Applied AI Engineer | Payments Data**, built as a mobile-first, recruiter-friendly showcase for applied AI on payments data, technical program delivery, product ownership and nearshore collaboration.
+A Vite + React portfolio for Wesley Silva, **Applied AI Engineer & Agentic TPM**, built as a mobile-first, recruiter-friendly showcase. The home page is an agent that answers from the CV with sources and checks a job description requirement by requirement.
 
 ## What this project is
 
@@ -8,14 +8,15 @@ This repository contains the live portfolio site published at:
 
 https://wesleyzilva.github.io/portfolio/
 
-The experience is a single-page presentation built around:
+The site is one page, English first, with these sections:
 
-- a compact header with fast-impact highlights
-- four step-based panels for About, Portfolio, Skills and Contact
-- project case studies with contextual detail
-- multilingual CV download options
-- GitHub Pages deployment
-- the `#askToTPM_agentic` chat popup, which answers recruiter questions about the CV
+- **Agent** (home): ask about the work or paste a job description. The agent shows each step (plan, retrieve, verify, answer), highlights the words the CV confirmed and links every claim to its source. An EN/PT switch answers in Portuguese; a question written in Portuguese is answered in Portuguese too.
+- **Results**: the LinkedIn headline numbers as a ledger, each line linked to the work behind it.
+- **Two roles**: Applied AI Engineer and Agentic TPM, every line linked to its proof.
+- **Work**: 14 case studies with filters (Applied AI, program delivery, data platforms, engineering, founder), payments data first.
+- **Career**, **Founder of DataSocIAl**, **Education and credentials** and **Contact** with the ATS CVs and the classic CV in 7 languages.
+
+Old links keep working: `#portfolio`, `#about`, `#last-two-years` and `#skills` land on Work, Career, Results and Credentials.
 
 ## Source of truth and sync
 
@@ -26,15 +27,15 @@ The LinkedIn profile ([linkedin.com/in/wesleyzilva](https://www.linkedin.com/in/
 3. `public/llms.txt` and the metadata in `index.html` repeat the headline and the key facts for search engines and AI assistants.
 4. The GitHub profile overview ([github.com/wesleyzilva](https://github.com/wesleyzilva)) links every claim back to this site.
 
-`src/data/sync.test.js` runs with `npm test` and fails when a LinkedIn role or date in the ATS generator is missing from the site timeline, when the headline differs between the page, `llms.txt` and the ATS CV, when the payments data project is not the first card, or when an interviewer search term (TPM, Applied AI Engineer, Payments Data, Engineer & Founder, DataSocIAl, AI Engineering, Databricks, PSM III) has no evidence in the chat or in `llms.txt`.
+`src/data/sync.test.js` runs with `npm test` and fails when a LinkedIn role or date in the ATS generator is missing from the site timeline, when the headline differs between the page, `llms.txt` and the ATS CV, when the payments data project is not the first card, or when an interviewer search term (Agentic TPM, TPM, Applied AI Engineer, Payments Data, Engineer & Founder, DataSocIAl, AI Engineering, Databricks, PSM III) has no evidence in the chat or in `llms.txt`.
 
 When LinkedIn changes, update the ATS generator first, then `cvData.js`, then `llms.txt` and `index.html`, and run `npm test`.
 
 ## Tech stack
 
-- React 18
-- Vite 5
-- CSS custom theming
+- React 18 and Vite 5
+- Plain CSS with light and dark themes (`src/styles.css`)
+- Self-hosted fonts: Bricolage Grotesque (display) and Source Sans 3 (text), via Fontsource
 - GitHub Pages deployment workflow
 
 ## Local development
@@ -53,9 +54,10 @@ npm run preview
 
 ## Assets
 
-- Profile photo: public/assets/profile.jpg
+- Profile photo: public/assets/profile.png
 - CV Português: public/CV_PT_ WesleySilva_GlobalAgileDeliveryManager.pdf
 - CV English: public/CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf
+- CV Español: public/CV_ES_WesleySilva_GlobalAgileDeliveryManager.pdf
 - CV Français: public/CV_FR_ WesleySilva_GlobalAgileDeliveryManager.pdf
 - CV العربية: public/CV_ARABIC_ WesleySilva_GlobalAgileDeliveryManager.pdf
 - CV हिंदी: public/CV_HINDI_ WesleySilva_GlobalAgileDeliveryManager.pdf
@@ -70,7 +72,7 @@ npm run preview
 
 Two English CVs designed to import cleanly into any ATS or job platform, built from Wesley's current LinkedIn profile:
 
-- `public/CV_ATS_AgenticTPM_WesleySilva.pdf` (TPM & Applied AI Engineer | Payments Data)
+- `public/CV_ATS_AgenticTPM_WesleySilva.pdf` (Applied AI Engineer & Agentic TPM)
 - `public/CV_ATS_ITCoordinator_WesleySilva.pdf` (IT Coordinator)
 
 They are generated from `scripts/cv/generate_ats_cvs.py`: single column, no tables or images, standard Helvetica font, standard section names, real bullets and plain `Mon YYYY - Mon YYYY` dates, 2 pages. To update the CV, edit the data in the script and regenerate:
@@ -82,11 +84,9 @@ python scripts/cv/generate_ats_cvs.py --check   # --check validates the text lay
 
 The GitHub Pages workflow regenerates (and validates) both PDFs on every deploy, so the published CVs always match the script. The chat offers them when a recruiter asks for a CV or resume, and they are listed first in the Contact section's CV downloads.
 
-## #askToTPM_agentic chat
+## The agent (#askToTPM_agentic)
 
-A popup that opens on page load (and stays reachable from a floating launcher) where a recruiter can ask questions in English such as "Does he know AWS projects?".
-
-It runs 100% in the browser, so it works on GitHub Pages with no backend. For now the RAG is simulated:
+The home page is the agent: a recruiter asks a question such as "Does he know AWS projects?" or pastes a job description. It runs 100% in the browser, so it works on GitHub Pages with no backend. Retrieval is deterministic, with an optional on-device LLM (WebGPU) to phrase answers:
 
 - `src/data/cvData.js` is the single source of CV content, shared by the page and the chat.
 - `src/chat/knowledge.js` turns that content into retrievable chunks (projects, skills, career, availability, contact, impact highlights, the LatAm.AIgile brand and Wesley's personal curiosities). Chunks of type `interest` are presented as interests, never as CV skills: no match badge and no "Yes" opening.
@@ -95,10 +95,11 @@ It runs 100% in the browser, so it works on GitHub Pages with no backend. For no
 - Recruiter essentials covered by the chat: education (Electrical Engineering, then Software Engineering), EdTech / teaching programming / gamification (backed by XBot, the publication and the gamified agile framework), scheduling an interview, salary and start date (always routed to a direct conversation, no invented numbers or booking links), and a summary of his agentic work and related projects.
 - TPM interview coverage (`src/chat/tpmChunks.js`): career milestones, how he plans and tracks milestones, stakeholder management, risks and dependencies, delivery metrics, prioritization, team and vendor leadership, TPM role fit, a STAR-style story and agentic guardrails. Every bullet reuses facts already in the CV or project cards; add new facts there first, never invent them here.
 - Behavioral stories (`src/chat/storyChunks.js`) follow Amazon-style Leadership Principles (Deliver Results, Dive Deep, Invent and Simplify, Highest Standards, Bias for Action, Think Big). Only result-backed stories are public; interview feedback, interviewer names and weak answers stay out, and a test enforces it.
-- `src/chat/ChatPopup.jsx` is the UI.
+- `src/chat/jobMatch.js` checks a job description requirement by requirement: each line is scored against the whole CV (found counts fully, adjacent counts half, personal interests never count), marked "Evidence in CV", "Adjacent experience" or "To discuss", and the report recommends the right ATS CV and builds a summary to copy or email. Tests cover the honesty rules (technology that is not in the CV is never evidence).
+- `src/components/AgentConsole.jsx` is the UI: missions, the step trace, answers with highlighted evidence and the job match report. `src/lib/highlight.jsx` draws the highlights.
 
-To plug in a real RAG/LLM later, replace the body of `askAgent` in `src/chat/agent.js`. It only has to return `{ text, bullets, sources, confidence }`.
+To plug in a real RAG/LLM later, replace the body of `askAgent` in `src/chat/agent.js`. It only has to return `{ text, bullets, sources, confidence, trace }`.
 
 ```bash
-npm test   # retrieval and sync tests, also run by the Pages workflow before the build
+npm test   # retrieval, job match and sync tests, also run by the Pages workflow before the build
 ```

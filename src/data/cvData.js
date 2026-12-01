@@ -4,7 +4,7 @@ export const tabs = [
     label: '1. About',
     title: 'About',
     summary: '14+ years across LATAM, the US, the UK, South Africa and India. Technical enough to architect. Senior enough to own the outcome.',
-    points: ['TPM & Applied AI Engineer | Payments Data', 'AI & data products (Databricks, Cloud)', 'Global delivery leadership across 20+ initiatives', 'Engineer & Founder of DataSocIAl (ONGanizator)', 'Executive communication and alignment'],
+    points: ['Applied AI Engineer & Agentic TPM', 'AI & data products (Databricks, Cloud)', 'Global delivery leadership across 20+ initiatives', 'Engineer & Founder of DataSocIAl (ONGanizator)', 'Executive communication and alignment'],
   },
   {
     id: 'last-two-years',
@@ -39,8 +39,9 @@ export const tabs = [
 export const projectCards = [
   {
     id: 'applied-ai-journey-payments',
+    focus: ['applied-ai', 'data'],
     number: '01',
-    category: 'Applied AI · Payments Data',
+    category: 'Applied AI and Payments Data',
     title: 'Applied AI Engineer | Payments Data: Data-Driven B2B Payment Journeys',
     location: ['Pato Branco, Brazil', 'Remote'],
     duration: 'Aug 2026 – present',
@@ -64,6 +65,7 @@ export const projectCards = [
   },
   {
     id: 'data-engineering',
+    focus: ['data', 'delivery'],
     number: '02',
     category: 'Data Engineering',
     title: 'Data Management Implementation in M&A Context',
@@ -80,6 +82,7 @@ export const projectCards = [
   },
   {
     id: 'data-modernization',
+    focus: ['data', 'delivery'],
     number: '03',
     category: 'Data Modernization',
     title: 'Pentaho → Databricks and Tableau → Power BI Migration',
@@ -96,6 +99,7 @@ export const projectCards = [
   },
   {
     id: 'security-compliance',
+    focus: ['delivery', 'engineering'],
     number: '04',
     category: 'Security & Compliance',
     title: 'Vulnerability Reduction Across 110 Java/Angular Applications',
@@ -112,6 +116,7 @@ export const projectCards = [
   },
   {
     id: 'agile-transformation',
+    focus: ['delivery'],
     number: '05',
     category: 'Agile Transformation',
     title: 'B2B Digital Transformation with Agile Metrics',
@@ -128,6 +133,7 @@ export const projectCards = [
   },
   {
     id: 'applied-ai',
+    focus: ['applied-ai'],
     number: '06',
     category: 'Applied AI',
     title: 'AI for LegalTech — Smart Search & Triage',
@@ -144,6 +150,7 @@ export const projectCards = [
   },
   {
     id: 'operations-product',
+    focus: ['delivery'],
     number: '07',
     category: 'Operations & Product',
     title: 'Customer Care with Synchronized Backlog',
@@ -160,6 +167,7 @@ export const projectCards = [
   },
   {
     id: 'customer-experience',
+    focus: ['data', 'delivery'],
     number: '08',
     category: 'Customer Experience',
     title: 'Digital Journey Evolution Driven by Analytics',
@@ -176,6 +184,7 @@ export const projectCards = [
   },
   {
     id: 'application-modernization',
+    focus: ['engineering'],
     number: '09',
     category: 'Application Modernization',
     title: '.NET Legacy Migration to Angular/Java Architecture',
@@ -192,6 +201,7 @@ export const projectCards = [
   },
   {
     id: 'operational-excellence',
+    focus: ['delivery'],
     number: '10',
     category: 'Operational Excellence',
     title: 'Empower Program with Six Sigma Yellow Belt',
@@ -208,6 +218,7 @@ export const projectCards = [
   },
   {
     id: 'global-leadership',
+    focus: ['delivery'],
     number: '11',
     category: 'Global Leadership',
     title: 'International Mentoring for Agile Culture',
@@ -224,6 +235,7 @@ export const projectCards = [
   },
   {
     id: 'critical-support',
+    focus: ['engineering'],
     number: '12',
     category: 'Critical Support',
     title: 'Firefighters for Legacy CRM/Billing (Telco)',
@@ -240,6 +252,7 @@ export const projectCards = [
   },
   {
     id: 'knowledge-transfer',
+    focus: ['delivery', 'engineering'],
     number: '13',
     category: 'Knowledge Transfer',
     title: 'Technical Internalization in São Carlos Operation',
@@ -256,6 +269,7 @@ export const projectCards = [
   },
   {
     id: 'datasocial-onganizator',
+    focus: ['founder', 'engineering'],
     number: '14',
     category: 'Founder & Social Impact',
     title: 'DataSocIAl: ONGanizator, a Social Impact Platform',
@@ -411,7 +425,7 @@ export const lastTwoYearsFocus = [
 ];
 
 export const recruiterQuickRead = [
-  'TPM & Applied AI Engineer | Payments Data: 14+ years and 20+ mission-critical initiatives across LATAM, the US, the UK, South Africa and India. English-first, async-ready, US and Europe overlap.',
+  'Applied AI Engineer & Agentic TPM: 14+ years and 20+ mission-critical initiatives across LATAM, the US, the UK, South Africa and India. English-first, async-ready, US and Europe overlap.',
   'Payments data: 20% fewer checkout drop-offs, R$500M+ per month at 100% transactional accuracy, 80M+ transactions/day. Plus 90% less security risk and up to 45% faster SDLC. Real numbers, not estimates.',
   'Bridges CTO-level strategy and squad-level execution without losing either end.',
   'Available for nearshore, offshore and international full-time roles — starting conversation now.',
@@ -436,14 +450,98 @@ export const certifications = [
 export const atsCvDownloads = [
   {
     id: 'agentic-tpm',
-    label: 'ATS CV · Agentic TPM',
+    label: 'ATS CV: Applied AI Engineer & Agentic TPM',
     fileName: 'CV_ATS_AgenticTPM_WesleySilva.pdf',
-    description: 'Agentic Project Manager / Technical Program Manager: AI-enabled delivery, MCP, GenAI, DevSecOps, Databricks, SAFe.',
+    description: 'Applied AI on payments data, agentic delivery, MCP, GenAI, Databricks, DevSecOps and SAFe.',
   },
   {
     id: 'it-coordinator',
-    label: 'ATS CV · IT Coordinator',
+    label: 'ATS CV: IT Coordinator',
     fileName: 'CV_ATS_ITCoordinator_WesleySilva.pdf',
     description: 'IT Coordinator: squad and vendor coordination, ITIL/ITSM operations, DevSecOps compliance, data platforms.',
   },
 ];
+
+export const workFilters = [
+  { id: 'all', label: 'All work', labelPt: 'Tudo' },
+  { id: 'applied-ai', label: 'Applied AI', labelPt: 'IA aplicada' },
+  { id: 'delivery', label: 'Program delivery', labelPt: 'Entrega de programas' },
+  { id: 'data', label: 'Data platforms', labelPt: 'Plataformas de dados' },
+  { id: 'engineering', label: 'Engineering and operations', labelPt: 'Engenharia e operações' },
+  { id: 'founder', label: 'Founder', labelPt: 'Founder' },
+];
+
+// Same facts as the LinkedIn profile (source of truth) and the ATS CVs.
+export const resultsLedger = [
+  { period: 'Aug 2026 – present', what: 'Checkout transaction drop-offs in enterprise utility billing flows', result: '−20%', proof: 'project-applied-ai-journey-payments' },
+  { period: 'Aug 2026 – present', what: 'Feature definition and PRD delivery cycle time, with GenAI workflows', result: '−35%', proof: 'project-applied-ai-journey-payments' },
+  { period: 'Nov 2024 – Aug 2026', what: 'Payment flows a month on a Databricks/Spark lakehouse, at 100% transactional accuracy', result: 'R$500M+', proof: 'project-data-modernization' },
+  { period: 'Nov 2024 – Aug 2026', what: 'Security risk across 100+ applications in 6 months, 1,200+ vulnerabilities eliminated', result: '−90%', proof: 'project-security-compliance' },
+  { period: 'Apr 2021 – Nov 2024', what: 'SDLC delivery speed after the GitHub Copilot and GenAI rollout', result: 'up to +45%', proof: 'career' },
+  { period: 'Apr 2021 – Nov 2024', what: 'International squads synchronized in SAFe PI Planning', result: '5 squads, 35+ people', proof: 'career' },
+];
+
+export const focusRoles = [
+  {
+    id: 'applied-ai',
+    title: 'Applied AI Engineer',
+    summary: 'AI that ships on payments data: models, retrieval and agents grounded in real journeys.',
+    question: 'What has he built as an Applied AI Engineer?',
+    questionPt: 'O que ele construiu como Applied AI Engineer?',
+    points: [
+      { text: 'An LLM-based recommendation system that anticipates the customer journey, with 20% fewer checkout drop-offs.', proof: 'project-applied-ai-journey-payments' },
+      { text: 'Journey analytics on Databricks, Amplitude and Datadog to find where users drop off in B2B payment flows.', proof: 'project-applied-ai-journey-payments' },
+      { text: 'Retrieval and agents: the agent on this page answers only from my CV, with sources and guardrails.', proof: 'profile-agentic' },
+      { text: 'AI search and triage for LegalTech that cut the legal operation SLA by 12%.', proof: 'project-applied-ai' },
+      { text: 'TensorFlow.js labs for my postgraduate in AI Engineering: a recommender system and YOLO computer vision.', href: 'https://github.com/wesleyzilva/AppliedAIEngineer' },
+    ],
+  },
+  {
+    id: 'agentic-tpm',
+    title: 'Agentic TPM',
+    summary: 'Technical programs run with AI agents in the loop and people accountable for the outcome.',
+    question: 'What does he know about agentic delivery?',
+    questionPt: 'O que ele sabe sobre entrega agentic e IA?',
+    points: [
+      { text: 'SAFe PI Planning for 5 international squads (35+ people), aligned with C-level OKRs.', proof: 'career' },
+      { text: 'GitHub Copilot and GenAI rollout across engineering teams: up to 45% faster SDLC.', proof: 'career' },
+      { text: 'Agentic workflows with MCP and GenAI in discovery: 35% shorter feature definition and PRD cycles.', proof: 'project-applied-ai-journey-payments' },
+      { text: 'DevSecOps program across 100+ applications: 90% less security risk in 6 months.', proof: 'project-security-compliance' },
+      { text: 'Databricks/Spark lakehouse migration with MLOps: 100% transactional accuracy for R$500M+ a month.', proof: 'project-data-modernization' },
+    ],
+  },
+];
+
+export const education = [
+  { school: 'Centro Universitário Plínio Leite', program: 'Postgraduate in AI Engineering', period: 'Oct 2026 – 2027 (expected)' },
+  { school: 'Federal University of São Carlos (UFSCar)', program: 'Postgraduate in Software Engineering, Web, Java and Databases', period: '2018 – 2019' },
+  { school: 'Centro Universitário Central Paulista (UNICEP)', program: "Bachelor's Degree in Electrical Engineering", period: '2005 – 2011' },
+];
+
+export const languages = [
+  { name: 'English', level: 'Full professional' },
+  { name: 'Spanish', level: 'Elementary' },
+  { name: 'Chinese', level: 'Elementary' },
+  { name: 'Portuguese', level: 'Native' },
+];
+
+export const classicCvDownloads = [
+  { label: 'English', fileName: 'CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'Português', fileName: 'CV_PT_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'Español', fileName: 'CV_ES_WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'Français', fileName: 'CV_FR_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'العربية', fileName: 'CV_ARABIC_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'हिंदी', fileName: 'CV_HINDI_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: '中文', fileName: 'CV_CH_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+];
+
+export const contactLinks = {
+  email: 'wesley.zilva@gmail.com',
+  phone: '+5516997212966',
+  whatsapp: 'https://wa.me/5516997212966?text=Hi%20Wesley%2C%20I%20found%20your%20portfolio',
+  linkedin: 'https://www.linkedin.com/in/wesleyzilva/',
+  github: 'https://github.com/wesleyzilva',
+  loom: 'https://www.loom.com/share/3d9412b9affd42d4b438aa9bb0d58c21',
+  onganizator: 'https://wesleyzilva.github.io/ONGanizator/',
+  onganizatorCode: 'https://github.com/wesleyzilva/ONGanizator',
+};
