@@ -581,6 +581,7 @@ export const assessRequirement = (text, { ignore = new Set() } = {}) => {
     unmatched: unmatched.map((term) => labelFor(term, text)),
     matchedStems: [...matched.keys()],
     adjacentStems: [...adjacent.keys()],
+    unmatchedStems: unmatched,
     score: terms.length === 0 ? null : (matched.size + 0.5 * adjacent.size) / terms.length,
     evidence,
     adjacentEvidence,

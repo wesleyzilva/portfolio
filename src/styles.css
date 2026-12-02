@@ -269,16 +269,30 @@ mark.mark-near {
   cursor: not-allowed;
 }
 
-.chip-primary {
-  border-color: var(--cobalt);
-  background: var(--cobalt-wash);
-  font-weight: 700;
+/* The #askToTPM pill: ink with a highlighter dot, wherever the agent can be opened. */
+
+.button-agent {
+  gap: 0.55rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.chip-primary:hover {
+.button-agent:hover {
   border-color: var(--cobalt);
   background: var(--cobalt);
   color: var(--on-cobalt);
+}
+
+.button-agent::before,
+.agent-launcher::before,
+.console-title::before {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--mark);
 }
 
 /* Header */
@@ -416,6 +430,11 @@ mark.mark-near {
   margin-top: 0.45rem;
 }
 
+.hero-links {
+  display: inline-flex;
+  gap: 1.1rem;
+}
+
 .proof-list {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -532,9 +551,17 @@ mark.mark-near {
 }
 
 .console-title {
-  font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2rem);
-  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem 0.42rem 0.8rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.02rem;
   font-weight: 720;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 .console-tools {
@@ -567,15 +594,48 @@ mark.mark-near {
   color: var(--paper);
 }
 
-.console-hint {
-  max-width: 70ch;
-  margin-top: 0.45rem;
-  color: var(--muted);
-  font-size: 0.98rem;
+.console-intro {
+  margin-top: 1.1rem;
 }
 
-.console-form {
-  margin-top: 1.15rem;
+.console-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 1.2rem + 1.7vw, 2.55rem);
+  font-weight: 720;
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+.console-headline span {
+  display: block;
+}
+
+.console-lede {
+  max-width: 60ch;
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 1.06rem;
+}
+
+.console-main {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.3rem;
+}
+
+@media (min-width: 960px) {
+  .console-inline:not(.has-run) .console-main {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+  }
+}
+
+.console-trust {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .console-form textarea {
@@ -612,8 +672,99 @@ mark.mark-near {
 .missions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.5rem;
   margin-top: 1.1rem;
+}
+
+.missions-label {
+  margin-right: 0.2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* Sample report: one line of each status, marked the way the real report marks a pasted job. */
+
+.fit-preview {
+  margin: 0;
+  padding: 1rem 1.15rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.fit-preview-title {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.fit-preview-list {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-preview .requirement {
+  grid-template-columns: 1fr;
+  padding: 0.6rem 0;
+}
+
+.fit-preview .requirement-status {
+  grid-row: auto;
+  margin-bottom: 0.15rem;
+  font-size: 0.86rem;
+}
+
+.fit-preview .requirement-text {
+  font-size: 1rem;
+}
+
+.fit-preview .requirement-missing {
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+}
+
+.fit-preview-total {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--line);
+  font-weight: 700;
+}
+
+.fit-preview-more {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.fit-preview .link-button {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fit-preview mark {
+    background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 0% 100%;
+    transition: background-size 560ms cubic-bezier(0.3, 0.7, 0.2, 1) calc(var(--i, 0) * 380ms + 150ms);
+  }
+
+  .fit-preview mark.mark-near {
+    background-image: linear-gradient(var(--mark-near), var(--mark-near));
+  }
+
+  .fit-preview .requirement-status {
+    opacity: 0;
+    transition: opacity 240ms ease calc(var(--i, 0) * 380ms + 560ms);
+  }
+
+  .fit-preview.is-seen mark {
+    background-size: 100% 100%;
+  }
+
+  .fit-preview.is-seen .requirement-status {
+    opacity: 1;
+  }
 }
 
 .trace {
@@ -773,8 +924,39 @@ mark.mark-near {
   letter-spacing: -0.015em;
 }
 
+.match-sample {
+  margin-bottom: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.coverage {
+  display: flex;
+  gap: 4px;
+  max-width: 34rem;
+  height: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.coverage-part {
+  border-radius: 999px;
+}
+
+.coverage-part.is-evidence {
+  background: var(--evidence);
+}
+
+.coverage-part.is-adjacent {
+  background: var(--adjacent);
+}
+
+.coverage-part.is-discuss {
+  border: 2px solid var(--discuss);
+}
+
 .match-fit {
-  margin-top: 0.35rem;
+  margin-top: 0.55rem;
   color: var(--muted);
 }
 
@@ -904,17 +1086,19 @@ mark.mark-near {
   cursor: pointer;
 }
 
-.agent-launcher::before {
-  content: '';
-  width: 0.62rem;
-  height: 0.62rem;
-  border-radius: 50%;
-  background: var(--mark);
+.agent-launcher-action {
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+  font: 600 0.98rem/1 var(--font-body);
+  letter-spacing: 0;
 }
 
 .agent-launcher:hover {
   background: var(--cobalt);
   color: var(--on-cobalt);
+}
+
+.agent-launcher:hover .agent-launcher-action {
+  color: inherit;
 }
 
 .agent-panel-backdrop {
@@ -956,12 +1140,12 @@ mark.mark-near {
   background: var(--surface);
 }
 
-.console-panel .console-title {
-  font-size: 1.45rem;
+.console-panel .console-intro {
+  margin-top: 0.4rem;
 }
 
-.console-panel .console-hint {
-  margin-top: 0;
+.console-panel .console-headline {
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.9rem);
 }
 
 /* In the panel the answer comes first: the steps shrink to one line and the composer follows the answer. */
@@ -987,7 +1171,7 @@ mark.mark-near {
   display: none;
 }
 
-.console-panel .console-output:not(:empty) + .console-form {
+.console-panel .console-output:not(:empty) + .console-main {
   margin-top: 1.6rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);

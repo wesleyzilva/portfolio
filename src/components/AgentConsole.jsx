@@ -4,7 +4,7 @@
 import React from 'react';
 import { askAgent } from '../chat/agent.js';
 import { knowledgeBase } from '../chat/knowledge.js';
-import { looksLikeJobPost, matchJob, statusLabel, summarizeMatch } from '../chat/jobMatch.js';
+import { looksLikeJobPost, matchJob, SAMPLE_JOB, statusLabel, summarizeMatch } from '../chat/jobMatch.js';
 import { contactLinks, focusRoles } from '../data/cvData.js';
 import { Highlighted } from '../lib/highlight.jsx';
 
@@ -13,34 +13,38 @@ export const cvHref = (fileName) => `${BASE}${encodeURIComponent(fileName)}`;
 
 const STEP_IDS = ['plan', 'retrieve', 'verify', 'answer'];
 
-const SAMPLE_JOB = `Applied AI Engineer, Payments
-- Build LLM-based recommendation systems for payment journeys
-- Analyze checkout funnels with Databricks and Amplitude
-- Design RAG pipelines and agentic workflows with MCP
-- Run delivery with PI Planning across distributed squads
-- Python and SQL in production
-- Kubernetes and Terraform on AWS`;
+// The sample report shows one line of each status, computed by the same engine a pasted job goes through.
+const SAMPLE_RESULT = matchJob(SAMPLE_JOB);
+const SAMPLE_ROWS = ['evidence', 'adjacent', 'discuss']
+  .map((status) => SAMPLE_RESULT.requirements.find((item, index) => item.status === status && (status !== 'evidence' || index > 0)))
+  .filter(Boolean);
 
 const COPY = {
   en: {
     title: '#askToTPM',
-    hint: 'My agent answers only from my CV. If it cannot back something up, it says so.',
-    inputLabel: 'Your question or job description',
-    placeholderAsk: 'Paste a job description to check the fit, or ask about my work',
+    headline: ['Paste your job description.', 'See how I fit.'],
+    lede: '#askToTPM checks each requirement against my CV, links the proof and flags what to discuss, so you can decide faster.',
+    trust: 'It runs in your browser: the job description stays with you, and answers come only from my CV.',
+    inputLabel: 'Job description or question',
+    placeholderAsk: 'Paste the job description here, or ask about my work',
     placeholderMatch: 'Paste the job description. One requirement per line works best.',
     ask: 'Ask',
-    check: 'Check the fit',
-    sample: 'Use a sample job',
-    switchToMatch: 'Paste a job description',
+    check: 'Check my fit',
+    sample: 'Try a sample job',
     switchToAsk: 'Ask a question instead',
+    askAbout: 'Or ask about',
     missions: [
-      { id: 'match', label: 'Check fit for a job' },
       { id: 'applied-ai', label: 'Applied AI work', question: focusRoles[0].question },
       { id: 'tpm', label: 'Agentic TPM delivery', question: focusRoles[1].question },
       { id: 'payments', label: 'Payments data results', question: 'What has he done with payments data?' },
       { id: 'founder', label: 'Founder of DataSocIAl', question: 'What is DataSocIAl and what did he build as founder?' },
       { id: 'cv', label: 'Get the CV', question: 'Can I get an updated CV in ATS format?' },
     ],
+    previewTitle: 'What you get, on a sample job',
+    previewTotal: (evidence, total, overall) => `${evidence} of ${total} requirements with evidence, ${overall}% fit.`,
+    previewMore: 'Plus a summary to paste into your ATS and the CV that fits the role.',
+    previewRun: 'See the full sample report',
+    sampleNote: 'This was a sample job. Paste yours in the box to check your role.',
     stepNames: { plan: 'Plan', retrieve: 'Retrieve', verify: 'Verify', answer: 'Answer' },
     traceLabel: 'What #askToTPM did',
     youAsked: 'You asked',
@@ -51,12 +55,13 @@ const COPY = {
     fewerPoints: 'Show fewer points',
     downloadCv: (label) => `Download ${label} (PDF)`,
     matchHeadline: (evidence, total) => `${evidence} of ${total} requirements have direct evidence in my CV`,
-    fit: (overall) => `Overall fit ${overall}%. Adjacent experience counts half.`,
+    coverage: (counts) => `${counts.evidence} with evidence, ${counts.adjacent} adjacent, ${counts.discuss} to discuss`,
+    fit: (overall, counts) => `${overall}% overall fit: ${counts.evidence} with evidence, ${counts.adjacent} adjacent, ${counts.discuss} to discuss. Adjacent experience counts half.`,
     evidence: 'Evidence',
     closest: 'Closest experience',
     discussLine: 'Not in the CV yet. Ask me about it directly.',
     notInCv: 'Not in the CV',
-    copy: 'Copy summary',
+    copy: 'Copy summary for your team',
     copied: 'Summary copied',
     emailRole: 'Email me about this role',
     noRequirements: 'I could not find requirements in that text. Paste the responsibilities and requirements of the job, one per line.',
@@ -77,23 +82,29 @@ const COPY = {
   },
   pt: {
     title: '#askToTPM',
-    hint: 'Meu agente responde só com base no meu CV. Se não houver evidência, ele avisa.',
-    inputLabel: 'Sua pergunta ou descrição da vaga',
-    placeholderAsk: 'Cole a descrição de uma vaga para ver a aderência, ou pergunte sobre o meu trabalho',
+    headline: ['Cole a descrição da vaga', 'e veja minha aderência.'],
+    lede: 'O #askToTPM confere cada requisito no meu CV, mostra a prova e aponta o que vale conversar, para você decidir mais rápido.',
+    trust: 'Roda no seu navegador: a descrição da vaga fica com você, e as respostas vêm só do meu CV.',
+    inputLabel: 'Descrição da vaga ou pergunta',
+    placeholderAsk: 'Cole aqui a descrição da vaga, ou pergunte sobre o meu trabalho',
     placeholderMatch: 'Cole a descrição da vaga. Um requisito por linha funciona melhor.',
     ask: 'Perguntar',
-    check: 'Ver aderência',
-    sample: 'Usar uma vaga de exemplo',
-    switchToMatch: 'Colar uma descrição de vaga',
+    check: 'Ver minha aderência',
+    sample: 'Testar com uma vaga de exemplo',
     switchToAsk: 'Fazer uma pergunta',
+    askAbout: 'Ou pergunte sobre',
     missions: [
-      { id: 'match', label: 'Ver aderência a uma vaga' },
       { id: 'applied-ai', label: 'Trabalho em IA aplicada', question: focusRoles[0].questionPt },
       { id: 'tpm', label: 'Entrega como Agentic TPM', question: focusRoles[1].questionPt },
       { id: 'payments', label: 'Resultados com dados de pagamentos', question: 'O que ele fez com dados de pagamentos?' },
       { id: 'founder', label: 'Founder da DataSocIAl', question: 'O que é a DataSocIAl e o que ele construiu como founder?' },
       { id: 'cv', label: 'Baixar o CV', question: 'Posso baixar o CV atualizado em formato ATS?' },
     ],
+    previewTitle: 'O que você recebe, numa vaga de exemplo',
+    previewTotal: (evidence, total, overall) => `${evidence} de ${total} requisitos com evidência, aderência de ${overall}%.`,
+    previewMore: 'E ainda um resumo para colar no seu ATS e o CV certo para a vaga.',
+    previewRun: 'Ver o relatório completo do exemplo',
+    sampleNote: 'Esta foi uma vaga de exemplo. Cole a sua na caixa para ver a sua vaga.',
     stepNames: { plan: 'Planejar', retrieve: 'Buscar', verify: 'Verificar', answer: 'Responder' },
     traceLabel: 'O que o #askToTPM fez',
     youAsked: 'Você perguntou',
@@ -104,12 +115,13 @@ const COPY = {
     fewerPoints: 'Mostrar menos pontos',
     downloadCv: (label) => `Baixar ${label} (PDF)`,
     matchHeadline: (evidence, total) => `${evidence} de ${total} requisitos têm evidência direta no meu CV`,
-    fit: (overall) => `Aderência geral ${overall}%. Experiência próxima conta metade.`,
+    coverage: (counts) => `${counts.evidence} com evidência, ${counts.adjacent} próximos, ${counts.discuss} para conversar`,
+    fit: (overall, counts) => `Aderência geral de ${overall}%: ${counts.evidence} com evidência, ${counts.adjacent} próximos, ${counts.discuss} para conversar. Experiência próxima conta metade.`,
     evidence: 'Evidência',
     closest: 'Experiência mais próxima',
     discussLine: 'Ainda não está no CV. Fale comigo sobre isso.',
     notInCv: 'Não está no CV',
-    copy: 'Copiar resumo',
+    copy: 'Copiar resumo para o time',
     copied: 'Resumo copiado',
     emailRole: 'Enviar e-mail sobre a vaga',
     noRequirements: 'Não encontrei requisitos nesse texto. Cole as responsabilidades e os requisitos da vaga, um por linha.',
@@ -238,6 +250,17 @@ function AnswerView({ c, run, onAsk, onOpenSource, onDownload, busy }) {
   );
 }
 
+// How many requirements have evidence, adjacent experience or need a conversation, as one bar.
+function Coverage({ c, counts }) {
+  return (
+    <div className="coverage" role="img" aria-label={c.coverage(counts)}>
+      {['evidence', 'adjacent', 'discuss'].map((status) => (counts[status] ? (
+        <span key={status} className={`coverage-part is-${status}`} style={{ flexGrow: counts[status] }} />
+      ) : null))}
+    </div>
+  );
+}
+
 function MatchView({ c, lang, run, onOpenSource, onDownload, onTrack }) {
   const { result } = run;
   const [copied, setCopied] = React.useState(false);
@@ -266,36 +289,37 @@ function MatchView({ c, lang, run, onOpenSource, onDownload, onTrack }) {
   };
 
   return (
-    <article className="match">
+    // The pasted job description stays out of session replays.
+    <article className="match" data-clarity-mask="true">
+      {run.sample ? <p className="match-sample">{c.sampleNote}</p> : null}
       <h3 className="match-headline">{c.matchHeadline(result.counts.evidence, total)}</h3>
-      <p className="match-fit">{c.fit(result.overall)}</p>
+      <Coverage c={c} counts={result.counts} />
+      <p className="match-fit">{c.fit(result.overall, result.counts)}</p>
       <ul className="match-list">
-        {result.requirements.map((item) => (
-          <li key={item.line} className={`requirement is-${item.status}`}>
-            <span className="requirement-status">{statusLabel(item.status, lang)}</span>
-            <p className="requirement-text">
-              <Highlighted text={item.line} stems={item.matchedStems} near={item.adjacentStems} />
-            </p>
-            {item.evidence.length ? (
-              <p className="requirement-evidence">
-                <span>{c.evidence}:</span>{' '}
-                {item.evidence.map((source) => (
-                  <button key={source.id} type="button" className="link-button" onClick={() => onOpenSource(source)}>{source.title}</button>
-                ))}
+        {result.requirements.map((item) => {
+          // Generic words around a missing technology are not proof, so only synonym-based experience is shown.
+          const sources = item.genericOnly ? item.adjacentEvidence : item.evidence.length ? item.evidence : item.adjacentEvidence;
+          const missing = item.unmatched.map((label) => item.namedGaps?.find((gap) => gap.toLowerCase() === label.toLowerCase()) ?? label);
+          return (
+            <li key={item.line} className={`requirement is-${item.status}`}>
+              <span className="requirement-status">{statusLabel(item.status, lang)}</span>
+              <p className="requirement-text">
+                <Highlighted text={item.line} stems={item.genericOnly ? [] : item.matchedStems} near={item.adjacentStems} />
               </p>
-            ) : item.adjacentEvidence.length ? (
-              <p className="requirement-evidence">
-                <span>{c.closest}:</span>{' '}
-                {item.adjacentEvidence.map((source) => (
-                  <button key={source.id} type="button" className="link-button" onClick={() => onOpenSource(source)}>{source.title}</button>
-                ))}
-              </p>
-            ) : (
-              <p className="requirement-evidence">{c.discussLine}</p>
-            )}
-            {item.unmatched.length ? <p className="requirement-missing">{c.notInCv}: {item.unmatched.join(', ')}</p> : null}
-          </li>
-        ))}
+              {sources.length ? (
+                <p className="requirement-evidence">
+                  <span>{item.status === 'evidence' ? c.evidence : c.closest}:</span>{' '}
+                  {sources.map((source) => (
+                    <button key={source.id} type="button" className="link-button" onClick={() => onOpenSource(source)}>{source.title}</button>
+                  ))}
+                </p>
+              ) : (
+                <p className="requirement-evidence">{c.discussLine}</p>
+              )}
+              {missing.length ? <p className="requirement-missing">{c.notInCv}: {missing.join(', ')}</p> : null}
+            </li>
+          );
+        })}
       </ul>
       <div className="match-actions">
         <a className="button button-primary" href={cvHref(result.cv.fileName)} download onClick={() => onDownload(result.cv, 'job_match')}>
@@ -307,6 +331,50 @@ function MatchView({ c, lang, run, onOpenSource, onDownload, onTrack }) {
         </a>
       </div>
     </article>
+  );
+}
+
+// A sample of the report, shown until the first question: the highlighter runs over each line once it is on screen.
+function FitPreview({ c, lang, busy, onRun }) {
+  const ref = React.useRef(null);
+  const [seen, setSeen] = React.useState(false);
+
+  React.useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setSeen(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSeen(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.3 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <figure ref={ref} className={`fit-preview${seen ? ' is-seen' : ''}`}>
+      <figcaption className="fit-preview-title">{c.previewTitle}</figcaption>
+      <ul className="fit-preview-list">
+        {SAMPLE_ROWS.map((item, index) => (
+          <li key={item.line} className={`requirement is-${item.status}`} style={{ '--i': index }}>
+            <span className="requirement-status">{statusLabel(item.status, lang)}</span>
+            <p className="requirement-text">
+              <Highlighted text={item.line} stems={item.genericOnly ? [] : item.matchedStems} near={item.adjacentStems} />
+            </p>
+            {item.namedGaps.length ? <p className="requirement-missing">{c.notInCv}: {item.namedGaps.join(', ')}</p> : null}
+          </li>
+        ))}
+      </ul>
+      <p className="fit-preview-total">
+        {c.previewTotal(SAMPLE_RESULT.counts.evidence, SAMPLE_RESULT.requirements.length, SAMPLE_RESULT.overall)}
+      </p>
+      <p className="fit-preview-more">{c.previewMore}</p>
+      <button type="button" className="link-button" disabled={busy} onClick={onRun}>{c.previewRun}</button>
+    </figure>
   );
 }
 
@@ -366,7 +434,7 @@ export function useAgentSession({ lang, onTrack }) {
     }
   }, [lang, onTrack, useLocalLlm]);
 
-  const runMatch = React.useCallback(async (text) => {
+  const runMatch = React.useCallback(async (text, { sample = false, surface = 'composer' } = {}) => {
     if (!text.trim() || !begin()) return;
     setMode('match');
     const pause = prefersReducedMotion() ? 0 : 380;
@@ -380,12 +448,14 @@ export function useAgentSession({ lang, onTrack }) {
       await wait(pause);
       setStep('answer');
       await wait(pause / 2);
-      setRun({ kind: 'match', question: text, result });
+      setRun({ kind: 'match', question: text, result, sample });
       onTrack('job_match_run', {
         requirements: result.requirements.length,
         overall: result.overall ?? -1,
         evidence: result.counts.evidence,
         cv: result.cv.id,
+        sample,
+        surface,
         lang,
       });
     } catch {
@@ -404,7 +474,11 @@ function AgentConsole({ session, lang, onLangChange, onOpenSource, onTrack, vari
   const inputRef = React.useRef(null);
   const titleId = `${idPrefix}agent-title`;
   const inputId = `${idPrefix}agent-input`;
-  const wantsMatch = mode === 'match' || looksLikeJobPost(draft);
+  const missionsId = `${idPrefix}agent-missions`;
+  // An empty box invites a job description; a short question turns the button into "Ask".
+  const wantsMatch = mode === 'match' || draft.trim() === '' || looksLikeJobPost(draft);
+  const inPanel = variant === 'panel';
+  const hasRun = Boolean(run || busy || failed);
 
   const onDownload = React.useCallback((cv, section) => {
     onTrack('cv_download_click', { cv_language: cv.label, cv_file: cv.fileName, section });
@@ -412,16 +486,27 @@ function AgentConsole({ session, lang, onLangChange, onOpenSource, onTrack, vari
 
   const submit = (event) => {
     event.preventDefault();
+    if (draft.trim() === '') {
+      setMode('match');
+      inputRef.current?.focus();
+      return;
+    }
     if (wantsMatch) {
-      runMatch(draft);
+      runMatch(draft, { surface: variant });
     } else {
       runAsk(draft);
       setDraft('');
     }
   };
 
-  const inPanel = variant === 'panel';
-  const hasRun = Boolean(run || busy || failed);
+  // The sample runs without filling the box, so the box stays ready for the recruiter's own job.
+  const runSample = (from) => runMatch(SAMPLE_JOB, { sample: true, surface: `${variant}_${from}` });
+
+  const startMission = (mission) => {
+    onTrack('agent_mission', { mission: mission.id, lang, surface: variant });
+    runAsk(mission.question);
+  };
+
   const output = (
     <>
       {run || busy ? <Trace c={c} run={run} busy={busy} step={step} /> : null}
@@ -438,18 +523,13 @@ function AgentConsole({ session, lang, onLangChange, onOpenSource, onTrack, vari
     </>
   );
 
-  const startMission = (mission) => {
-    onTrack('agent_mission', { mission: mission.id, lang, surface: variant });
-    if (mission.id === 'match') {
-      setMode('match');
-      window.setTimeout(() => inputRef.current?.focus(), 0);
-      return;
-    }
-    runAsk(mission.question);
-  };
-
   return (
-    <section id={variant === 'inline' ? 'agent' : undefined} className={`console console-${variant}`} aria-labelledby={titleId} lang={lang}>
+    <section
+      id={variant === 'inline' ? 'agent' : undefined}
+      className={`console console-${variant}${hasRun ? ' has-run' : ''}`}
+      aria-labelledby={titleId}
+      lang={lang}
+    >
       <div className="console-head">
         <h2 id={titleId} className="console-title">{c.title}</h2>
         <div className="console-tools">
@@ -473,52 +553,61 @@ function AgentConsole({ session, lang, onLangChange, onOpenSource, onTrack, vari
           ) : null}
         </div>
       </div>
-      {inPanel && hasRun ? null : <p className="console-hint">{c.hint}</p>}
 
+      {inPanel && hasRun ? null : (
+        <div className="console-intro">
+          <p className="console-headline">{c.headline.map((part) => <span key={part}>{part} </span>)}</p>
+          <p className="console-lede">{c.lede}</p>
+        </div>
+      )}
+
+      {/* In the panel the answer comes first and the composer follows it, like a chat. */}
       {inPanel ? output : null}
 
-      <form className="console-form" onSubmit={submit}>
-        <label htmlFor={inputId} className="visually-hidden">{c.inputLabel}</label>
-        <textarea
-          id={inputId}
-          ref={inputRef}
-          value={draft}
-          rows={mode === 'match' ? 7 : 2}
-          maxLength={mode === 'match' ? 6000 : 600}
-          placeholder={mode === 'match' ? c.placeholderMatch : c.placeholderAsk}
-          onChange={(event) => setDraft(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.shiftKey && !wantsMatch) submit(event);
-          }}
-        />
-        <div className="console-actions">
-          <button type="submit" className="button button-primary" disabled={busy || draft.trim() === ''}>
-            {wantsMatch ? c.check : c.ask}
-          </button>
-          {mode === 'match' ? (
-            <>
-              <button type="button" className="button" disabled={busy} onClick={() => { setDraft(SAMPLE_JOB); runMatch(SAMPLE_JOB); }}>{c.sample}</button>
-              <button type="button" className="link-button" onClick={() => setMode('ask')}>{c.switchToAsk}</button>
-            </>
-          ) : (
-            <button type="button" className="link-button" onClick={() => { setMode('match'); inputRef.current?.focus(); }}>{c.switchToMatch}</button>
-          )}
-        </div>
-      </form>
+      <div className="console-main">
+        <div className="console-compose">
+          <form className="console-form" onSubmit={submit}>
+            <label htmlFor={inputId} className="visually-hidden">{c.inputLabel}</label>
+            <textarea
+              id={inputId}
+              ref={inputRef}
+              value={draft}
+              // A big paste area until there is a report to read; after it, the box stays small until something is pasted.
+              rows={mode === 'match' && (draft !== '' || !run) ? 7 : 3}
+              maxLength={mode === 'match' ? 6000 : 600}
+              placeholder={mode === 'match' ? c.placeholderMatch : c.placeholderAsk}
+              data-clarity-mask="true"
+              onChange={(event) => setDraft(event.target.value)}
+              onPaste={(event) => {
+                if (looksLikeJobPost(event.clipboardData?.getData('text') ?? '')) setMode('match');
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && !event.shiftKey && !wantsMatch) submit(event);
+              }}
+            />
+            <div className="console-actions">
+              <button type="submit" className="button button-primary" disabled={busy}>
+                {wantsMatch ? c.check : c.ask}
+              </button>
+              <button type="button" className="button" disabled={busy} onClick={() => runSample('button')}>{c.sample}</button>
+              {mode === 'match' ? (
+                <button type="button" className="link-button" onClick={() => setMode('ask')}>{c.switchToAsk}</button>
+              ) : null}
+            </div>
+          </form>
+          <p className="console-trust">{c.trust}</p>
 
-      {/* In the panel the missions follow the answer, so a chip that was just used keeps its place and focus. */}
-      <div className="missions" role="group" aria-label={c.title}>
-        {c.missions.map((mission) => (
-          <button
-            key={mission.id}
-            type="button"
-            className={`chip${mission.id === 'match' ? ' chip-primary' : ''}`}
-            disabled={busy}
-            onClick={() => startMission(mission)}
-          >
-            {mission.label}
-          </button>
-        ))}
+          <div className="missions" role="group" aria-labelledby={missionsId}>
+            <span id={missionsId} className="missions-label">{c.askAbout}</span>
+            {c.missions.map((mission) => (
+              <button key={mission.id} type="button" className="chip" disabled={busy} onClick={() => startMission(mission)}>
+                {mission.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {hasRun ? null : <FitPreview c={c} lang={lang} busy={busy} onRun={() => runSample('preview')} />}
       </div>
 
       {inPanel ? null : output}

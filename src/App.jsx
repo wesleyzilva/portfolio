@@ -130,6 +130,16 @@ function App() {
     setPanelOpen(true);
     trackEvent('agent_panel_open', { trigger });
     if (question) session.runAsk(question);
+    // The corner button says "Check my fit": with nothing asked yet, it opens ready for a job description.
+    else if (!session.run) session.setMode('match');
+  };
+
+  // The hero button goes to the agent on the page, ready for a job description.
+  const startFitCheck = (surface) => {
+    trackEvent('agent_cta', { surface });
+    session.setMode('match');
+    scrollToId('agent');
+    window.setTimeout(() => document.getElementById('agent-input')?.focus({ preventScroll: true }), reducedMotion() ? 0 : 450);
   };
 
   const closePanel = React.useCallback((how) => {
@@ -184,8 +194,11 @@ function App() {
                 </p>
                 <div className="hero-actions">
                   <a className="button button-primary" href={cvHref(primaryCv.fileName)} download onClick={() => trackCv(primaryCv, 'hero')}>Download CV</a>
-                  <a className="button" href={emailHref} onClick={() => trackLink('Email', 'mailto', 'hero')}>Email me</a>
-                  <a href={contactLinks.linkedin} target="_blank" rel="noreferrer" onClick={() => trackLink('LinkedIn', contactLinks.linkedin, 'hero')}>LinkedIn</a>
+                  <button type="button" className="button button-agent" onClick={() => startFitCheck('hero')}>Check my fit with #askToTPM</button>
+                  <span className="hero-links">
+                    <a href={emailHref} onClick={() => trackLink('Email', 'mailto', 'hero')}>Email me</a>
+                    <a href={contactLinks.linkedin} target="_blank" rel="noreferrer" onClick={() => trackLink('LinkedIn', contactLinks.linkedin, 'hero')}>LinkedIn</a>
+                  </span>
                 </div>
               </div>
               <div className="hero-proof">
@@ -262,7 +275,7 @@ function App() {
                     </li>
                   ))}
                 </ul>
-                <button type="button" className="button" onClick={() => askAgentAbout(lang === 'pt' ? role.questionPt : role.question, `role_${role.id}`)}>
+                <button type="button" className="button button-agent" onClick={() => askAgentAbout(lang === 'pt' ? role.questionPt : role.question, `role_${role.id}`)}>
                   Ask #askToTPM about this
                 </button>
               </article>
@@ -326,7 +339,7 @@ function App() {
                         </div>
                       </div>
                       <p className="work-tags">{project.tags.join(', ')}. Location: {project.location.join(', ')}. Evidence: {project.status.toLowerCase()}.</p>
-                      <button type="button" className="button" onClick={() => askAgentAbout(`Tell me about ${project.title}`, 'project')}>Ask #askToTPM about this project</button>
+                      <button type="button" className="button button-agent" onClick={() => askAgentAbout(`Tell me about ${project.title}`, 'project')}>Ask #askToTPM about this project</button>
                     </div>
                   ) : null}
                 </li>
@@ -461,8 +474,9 @@ function App() {
 
       {/* Stays mounted under the open panel, so focus can return to it on close. */}
       {pastConsole ? (
-        <button type="button" className="agent-launcher" aria-label="Open #askToTPM, my agent" aria-haspopup="dialog" onClick={() => openPanel('launcher')}>
-          #askToTPM
+        <button type="button" className="agent-launcher" aria-haspopup="dialog" onClick={() => openPanel('launcher')}>
+          <span className="agent-launcher-name">#askToTPM</span>
+          <span className="agent-launcher-action">{lang === 'pt' ? 'Ver minha aderência' : 'Check my fit'}</span>
         </button>
       ) : null}
 
