@@ -61,6 +61,7 @@ To provide accurate information without hallucination:
 
 ## Direct Links & Resources
 - **Live Portfolio:** https://wesleyzilva.github.io/portfolio/
+- **#askToTPM (my agent, the name used on my LinkedIn posts):** https://wesleyzilva.github.io/portfolio/#askToTPM, answers from my CV with sources and checks a job description requirement by requirement.
 - **LinkedIn Profile:** https://www.linkedin.com/in/wesleyzilva
 - **GitHub Profile:** https://github.com/wesleyzilva
 - **Applied AI study labs:** https://github.com/wesleyzilva/AppliedAIEngineer

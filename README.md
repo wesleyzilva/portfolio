@@ -10,7 +10,7 @@ https://wesleyzilva.github.io/portfolio/
 
 The site is one page, English first, with these sections:
 
-- **Agent** (home): ask about the work or paste a job description. The agent shows each step (plan, retrieve, verify, answer), highlights the words the CV confirmed and links every claim to its source. An EN/PT switch answers in Portuguese; a question written in Portuguese is answered in Portuguese too.
+- **#askToTPM** (home), the agent named after the hashtag on Wesley's LinkedIn posts: ask about the work or paste a job description. It shows each step (plan, retrieve, verify, answer), highlights the words the CV confirmed and links every claim to its source. An EN/PT switch answers in Portuguese; a question written in Portuguese is answered in Portuguese too.
 - **Results**: the LinkedIn headline numbers as a ledger, each line linked to the work behind it.
 - **Two roles**: Applied AI Engineer and Agentic TPM, every line linked to its proof.
 - **Work**: 14 case studies with filters (Applied AI, program delivery, data platforms, engineering, founder), payments data first.
@@ -84,9 +84,9 @@ python scripts/cv/generate_ats_cvs.py --check   # --check validates the text lay
 
 The GitHub Pages workflow regenerates (and validates) both PDFs on every deploy, so the published CVs always match the script. The chat offers them when a recruiter asks for a CV or resume, and they are listed first in the Contact section's CV downloads.
 
-## The agent (#askToTPM_agentic)
+## #askToTPM, the agent
 
-The home page is the agent: a recruiter asks a question such as "Does he know AWS projects?" or pastes a job description. It runs 100% in the browser, so it works on GitHub Pages with no backend. Retrieval is deterministic, with an optional on-device LLM (WebGPU) to phrase answers:
+The home page is #askToTPM (direct link: `https://wesleyzilva.github.io/portfolio/#askToTPM`): a recruiter asks a question such as "Does he know AWS projects?" or pastes a job description. It runs 100% in the browser, so it works on GitHub Pages with no backend. Retrieval is deterministic, with an optional on-device LLM (WebGPU) to phrase answers:
 
 - `src/data/cvData.js` is the single source of CV content, shared by the page and the chat.
 - `src/chat/knowledge.js` turns that content into retrievable chunks (projects, skills, career, availability, contact, impact highlights, the LatAm.AIgile brand and Wesley's personal curiosities). Chunks of type `interest` are presented as interests, never as CV skills: no match badge and no "Yes" opening.

@@ -1,7 +1,7 @@
 // src/chat/agent.js
 import { canonicalNames, cvDownloadOptions, followUpsFor, knowledgeBase, suggestedQuestions } from './knowledge.js';
 
-export const AGENT_NAME = '#askToTPM_agentic';
+export const AGENT_NAME = '#askToTPM';
 
 const STOPWORDS = new Set((
   'a an and are as at be been but by can could did do does for from had has have how i if in into is it its of on or ' +

@@ -491,7 +491,7 @@ export const focusRoles = [
     points: [
       { text: 'An LLM-based recommendation system that anticipates the customer journey, with 20% fewer checkout drop-offs.', proof: 'project-applied-ai-journey-payments' },
       { text: 'Journey analytics on Databricks, Amplitude and Datadog to find where users drop off in B2B payment flows.', proof: 'project-applied-ai-journey-payments' },
-      { text: 'Retrieval and agents: the agent on this page answers only from my CV, with sources and guardrails.', proof: 'profile-agentic' },
+      { text: 'Retrieval and agents: #askToTPM, the agent on this page, answers only from my CV, with sources and guardrails.', proof: 'profile-agentic' },
       { text: 'AI search and triage for LegalTech that cut the legal operation SLA by 12%.', proof: 'project-applied-ai' },
       { text: 'TensorFlow.js labs for my postgraduate in AI Engineering: a recommender system and YOLO computer vision.', href: 'https://github.com/wesleyzilva/AppliedAIEngineer' },
     ],

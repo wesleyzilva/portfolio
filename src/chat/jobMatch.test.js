@@ -56,6 +56,7 @@ test('the summary lists every requirement with its status and the CV link', () =
   const summary = summarizeMatch(result);
   assert.match(summary, /requirements with direct evidence/);
   assert.match(summary, /CV_ATS_AgenticTPM_WesleySilva\.pdf/);
+  assert.match(summary, /Checked with #askToTPM: https:\/\/wesleyzilva\.github\.io\/portfolio\/#askToTPM/);
   assert.equal(summary.split('\n').filter((line) => line.startsWith('- [')).length, result.requirements.length);
   assert.match(summarizeMatch(result, { lang: 'pt' }), /requisitos com evidência direta/);
 });

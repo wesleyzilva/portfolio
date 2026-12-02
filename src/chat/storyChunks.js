@@ -84,7 +84,7 @@ export const storyChunks = [
       'Situation: third-party developers needed about 6 months to onboard because access and knowledge were fragmented.',
       'Action: fed a local AI (RAG) with the Confluence repositories and built a cybersecurity Q&A assistant that trained the developers.',
       'Result: onboarding dropped to 3 months for 150+ developers, and his own knowledge scaled through automation.',
-      'Principle: Invent and Simplify. This is also the idea behind the #askToTPM_agentic chat.',
+      'Principle: Invent and Simplify. This is also the idea behind #askToTPM, the agent on his portfolio.',
     ],
     maxBullets: 4,
     keywords: 'simple solution complex problem simplify invent rag local ai assistant bot chatbot confluence documentation onboarding developers third-party learning curve training cybersecurity knowledge automation scale scaled',

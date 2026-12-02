@@ -270,7 +270,7 @@ test('agentic questions summarize what Wesley knows and the related projects', a
   for (const question of ['What does he know about agentic delivery?', 'agentic projects']) {
     const answer = await ask(question);
     assert.equal(answer.sources[0].id, 'profile-agentic', question);
-    for (const needle of [/MCP/, /Claude/, /LegalTech/, /askToTPM_agentic/, /LatAm\.AIgile/]) {
+    for (const needle of [/MCP/, /Claude/, /LegalTech/, /#askToTPM/, /LatAm\.AIgile/]) {
       assert.ok(answer.bullets.some((line) => needle.test(line)), `${question}: ${needle}`);
     }
   }
