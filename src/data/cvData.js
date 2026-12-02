@@ -473,10 +473,10 @@ export const workFilters = [
 
 // Same facts as the LinkedIn profile (source of truth) and the ATS CVs.
 export const resultsLedger = [
-  { period: 'Aug 2026 – present', what: 'Checkout transaction drop-offs in enterprise utility billing flows', result: '−20%', proof: 'project-applied-ai-journey-payments' },
+  { period: 'Aug 2026 – present', what: 'Checkout transaction drop-offs in enterprise utility billing flows', result: '−20%', proof: 'project-applied-ai-journey-payments', hero: true, short: 'checkout drop-offs in B2B payment journeys' },
   { period: 'Aug 2026 – present', what: 'Feature definition and PRD delivery cycle time, with GenAI workflows', result: '−35%', proof: 'project-applied-ai-journey-payments' },
-  { period: 'Nov 2024 – Aug 2026', what: 'Payment flows a month on a Databricks/Spark lakehouse, at 100% transactional accuracy', result: 'R$500M+', proof: 'project-data-modernization' },
-  { period: 'Nov 2024 – Aug 2026', what: 'Security risk across 100+ applications in 6 months, 1,200+ vulnerabilities eliminated', result: '−90%', proof: 'project-security-compliance' },
+  { period: 'Nov 2024 – Aug 2026', what: 'Payment flows a month on a Databricks/Spark lakehouse, at 100% transactional accuracy', result: 'R$500M+', proof: 'project-data-modernization', hero: true, short: 'a month in payment flows at 100% accuracy' },
+  { period: 'Nov 2024 – Aug 2026', what: 'Security risk across 100+ applications in 6 months, 1,200+ vulnerabilities eliminated', result: '−90%', proof: 'project-security-compliance', hero: true, short: 'security risk across 100+ apps in 6 months' },
   { period: 'Apr 2021 – Nov 2024', what: 'SDLC delivery speed after the GitHub Copilot and GenAI rollout', result: 'up to +45%', proof: 'career' },
   { period: 'Apr 2021 – Nov 2024', what: 'International squads synchronized in SAFe PI Planning', result: '5 squads, 35+ people', proof: 'career' },
 ];

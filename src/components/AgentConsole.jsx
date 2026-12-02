@@ -1,5 +1,6 @@
 // src/components/AgentConsole.jsx
-// The home of the site: an agent that answers from the CV, or checks a job description requirement by requirement.
+// #askToTPM: an agent that answers from the CV, or checks a job description requirement by requirement.
+// It sits below the first screen and, on request, in a panel; both show the same conversation.
 import React from 'react';
 import { askAgent } from '../chat/agent.js';
 import { knowledgeBase } from '../chat/knowledge.js';
@@ -23,9 +24,9 @@ const SAMPLE_JOB = `Applied AI Engineer, Payments
 const COPY = {
   en: {
     title: '#askToTPM',
-    hint: 'My agent answers only from my CV and project cards. Anything it cannot back up is marked to discuss, never invented.',
+    hint: 'My agent answers only from my CV. If it cannot back something up, it says so.',
     inputLabel: 'Your question or job description',
-    placeholderAsk: 'Ask about my work, or paste a job description to check the fit',
+    placeholderAsk: 'Paste a job description to check the fit, or ask about my work',
     placeholderMatch: 'Paste the job description. One requirement per line works best.',
     ask: 'Ask',
     check: 'Check the fit',
@@ -42,7 +43,6 @@ const COPY = {
     ],
     stepNames: { plan: 'Plan', retrieve: 'Retrieve', verify: 'Verify', answer: 'Answer' },
     traceLabel: 'What #askToTPM did',
-    example: 'Example question',
     youAsked: 'You asked',
     covers: (percent) => `Your question is ${percent}% covered by the CV. Adjacent experience counts half.`,
     sources: 'Sources in the CV',
@@ -61,6 +61,7 @@ const COPY = {
     emailRole: 'Email me about this role',
     noRequirements: 'I could not find requirements in that text. Paste the responsibilities and requirements of the job, one per line.',
     language: 'Language',
+    close: 'Close',
     llm: 'Phrase answers with an on-device LLM (WebGPU, downloads a small model the first time)',
     error: '#askToTPM could not finish that search. Try again, or email me at wesley.zilva@gmail.com.',
     trace: {
@@ -76,9 +77,9 @@ const COPY = {
   },
   pt: {
     title: '#askToTPM',
-    hint: 'Meu agente responde só com base no meu CV e nos projetos. O que não tiver evidência aparece como para conversar, nunca inventado.',
+    hint: 'Meu agente responde só com base no meu CV. Se não houver evidência, ele avisa.',
     inputLabel: 'Sua pergunta ou descrição da vaga',
-    placeholderAsk: 'Pergunte sobre o meu trabalho, ou cole a descrição de uma vaga para ver a aderência',
+    placeholderAsk: 'Cole a descrição de uma vaga para ver a aderência, ou pergunte sobre o meu trabalho',
     placeholderMatch: 'Cole a descrição da vaga. Um requisito por linha funciona melhor.',
     ask: 'Perguntar',
     check: 'Ver aderência',
@@ -95,7 +96,6 @@ const COPY = {
     ],
     stepNames: { plan: 'Planejar', retrieve: 'Buscar', verify: 'Verificar', answer: 'Responder' },
     traceLabel: 'O que o #askToTPM fez',
-    example: 'Pergunta de exemplo',
     youAsked: 'Você perguntou',
     covers: (percent) => `O CV cobre ${percent}% da sua pergunta. Experiência próxima conta metade.`,
     sources: 'Fontes no CV',
@@ -114,6 +114,7 @@ const COPY = {
     emailRole: 'Enviar e-mail sobre a vaga',
     noRequirements: 'Não encontrei requisitos nesse texto. Cole as responsabilidades e os requisitos da vaga, um por linha.',
     language: 'Idioma',
+    close: 'Fechar',
     llm: 'Redigir respostas com um LLM no navegador (WebGPU, baixa um modelo pequeno na primeira vez)',
     error: 'O #askToTPM não conseguiu concluir a busca. Tente de novo ou escreva para wesley.zilva@gmail.com.',
     trace: {
@@ -182,7 +183,7 @@ function AnswerView({ c, run, onAsk, onOpenSource, onDownload, busy }) {
   return (
     <article className="answer">
       <p className="answer-question">
-        <span>{run.example ? c.example : c.youAsked}:</span> {run.question}
+        <span>{c.youAsked}:</span> {run.question}
       </p>
       <p className="answer-lead"><Highlighted text={answer.text} stems={stems} /></p>
       {typeof answer.matchPercent === 'number' ? <p className="answer-fit">{c.covers(answer.matchPercent)}</p> : null}
@@ -309,8 +310,8 @@ function MatchView({ c, lang, run, onOpenSource, onDownload, onTrack }) {
   );
 }
 
-function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
-  const c = COPY[lang] ?? COPY.en;
+// Shared conversation state, so the agent on the page and the #askToTPM panel show the same run.
+export function useAgentSession({ lang, onTrack }) {
   const [mode, setMode] = React.useState('ask');
   const [draft, setDraft] = React.useState('');
   const [run, setRun] = React.useState(null);
@@ -318,40 +319,38 @@ function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
   const [step, setStep] = React.useState(null);
   const [failed, setFailed] = React.useState(false);
   const [useLocalLlm, setUseLocalLlm] = React.useState(false);
-  const [history, setHistory] = React.useState([]);
-  const inputRef = React.useRef(null);
-  const rootRef = React.useRef(null);
+  const historyRef = React.useRef([]);
+  const busyRef = React.useRef(false);
 
-  const onDownload = React.useCallback((cv, section) => {
-    onTrack('cv_download_click', { cv_language: cv.label, cv_file: cv.fileName, section });
-  }, [onTrack]);
+  const begin = () => {
+    if (busyRef.current) return false;
+    busyRef.current = true;
+    setBusy(true);
+    setFailed(false);
+    return true;
+  };
 
-  // Example run so the first screen already shows what the agent does.
-  React.useEffect(() => {
-    let active = true;
-    const question = lang === 'pt' ? focusRoles[0].questionPt : focusRoles[0].question;
-    askAgent(question, { latency: 0, lang }).then((result) => {
-      if (active) setRun((current) => (current && !current.example ? current : { kind: 'answer', question, result, example: true }));
-    });
-    return () => { active = false; };
-  }, [lang]);
+  const finish = () => {
+    busyRef.current = false;
+    setBusy(false);
+    setStep(null);
+  };
 
   const runAsk = React.useCallback(async (raw) => {
     const question = raw.trim();
-    if (!question || busy) return;
-    setBusy(true);
-    setFailed(false);
+    if (!question || !begin()) return;
+    setMode('ask');
     setStep('plan');
     try {
       const result = await askAgent(question, {
         lang,
-        history,
+        history: historyRef.current,
         useLocalLlm,
         latency: prefersReducedMotion() ? 0 : 0.55,
         onStep: setStep,
       });
-      setRun({ kind: 'answer', question, result, example: false });
-      setHistory((items) => [...items, question]);
+      setRun({ kind: 'answer', question, result });
+      historyRef.current = [...historyRef.current, question];
       onTrack('chat_question', {
         question_length: question.length,
         confidence: result.confidence,
@@ -363,15 +362,13 @@ function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
     } catch {
       setFailed(true);
     } finally {
-      setBusy(false);
-      setStep(null);
+      finish();
     }
-  }, [busy, history, lang, onTrack, useLocalLlm]);
+  }, [lang, onTrack, useLocalLlm]);
 
   const runMatch = React.useCallback(async (text) => {
-    if (!text.trim() || busy) return;
-    setBusy(true);
-    setFailed(false);
+    if (!text.trim() || !begin()) return;
+    setMode('match');
     const pause = prefersReducedMotion() ? 0 : 380;
     try {
       setStep('plan');
@@ -383,7 +380,7 @@ function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
       await wait(pause);
       setStep('answer');
       await wait(pause / 2);
-      setRun({ kind: 'match', question: text, result, example: false });
+      setRun({ kind: 'match', question: text, result });
       onTrack('job_match_run', {
         requirements: result.requirements.length,
         overall: result.overall ?? -1,
@@ -394,15 +391,28 @@ function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
     } catch {
       setFailed(true);
     } finally {
-      setBusy(false);
-      setStep(null);
+      finish();
     }
-  }, [busy, lang, onTrack]);
+  }, [lang, onTrack]);
+
+  return { mode, setMode, draft, setDraft, run, busy, step, failed, useLocalLlm, setUseLocalLlm, runAsk, runMatch };
+}
+
+function AgentConsole({ session, lang, onLangChange, onOpenSource, onTrack, variant = 'inline', idPrefix = '', onClose, quiet = false }) {
+  const c = COPY[lang] ?? COPY.en;
+  const { mode, setMode, draft, setDraft, run, busy, step, failed, useLocalLlm, setUseLocalLlm, runAsk, runMatch } = session;
+  const inputRef = React.useRef(null);
+  const titleId = `${idPrefix}agent-title`;
+  const inputId = `${idPrefix}agent-input`;
+  const wantsMatch = mode === 'match' || looksLikeJobPost(draft);
+
+  const onDownload = React.useCallback((cv, section) => {
+    onTrack('cv_download_click', { cv_language: cv.label, cv_file: cv.fileName, section });
+  }, [onTrack]);
 
   const submit = (event) => {
     event.preventDefault();
-    if (mode === 'match' || looksLikeJobPost(draft)) {
-      setMode('match');
+    if (wantsMatch) {
       runMatch(draft);
     } else {
       runAsk(draft);
@@ -410,52 +420,67 @@ function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
     }
   };
 
+  const inPanel = variant === 'panel';
+  const hasRun = Boolean(run || busy || failed);
+  const output = (
+    <>
+      {run || busy ? <Trace c={c} run={run} busy={busy} step={step} /> : null}
+      {/* While the panel is open, only the panel announces new answers. */}
+      <div className="console-output" aria-live={quiet ? 'off' : 'polite'} aria-busy={busy}>
+        {failed ? <p className="answer-lead">{c.error}</p> : null}
+        {!failed && run?.kind === 'answer' ? (
+          <AnswerView key={run.question} c={c} run={run} busy={busy} onAsk={runAsk} onOpenSource={onOpenSource} onDownload={onDownload} />
+        ) : null}
+        {!failed && run?.kind === 'match' ? (
+          <MatchView key={run.question} c={c} lang={lang} run={run} onOpenSource={onOpenSource} onDownload={onDownload} onTrack={onTrack} />
+        ) : null}
+      </div>
+    </>
+  );
+
   const startMission = (mission) => {
-    onTrack('agent_mission', { mission: mission.id, lang });
+    onTrack('agent_mission', { mission: mission.id, lang, surface: variant });
     if (mission.id === 'match') {
       setMode('match');
       window.setTimeout(() => inputRef.current?.focus(), 0);
       return;
     }
-    setMode('ask');
     runAsk(mission.question);
   };
 
-  // Questions sent from elsewhere on the page ("Ask #askToTPM about this").
-  React.useEffect(() => {
-    if (!request) return;
-    rootRef.current?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-    setMode('ask');
-    runAsk(request.question);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [request]);
-
   return (
-    <section id="agent" className="console" ref={rootRef} aria-labelledby="agent-title">
+    <section id={variant === 'inline' ? 'agent' : undefined} className={`console console-${variant}`} aria-labelledby={titleId} lang={lang}>
       <div className="console-head">
-        <h2 id="agent-title" className="console-title">{c.title}</h2>
-        <div className="lang-switch" role="group" aria-label={c.language}>
-          {['en', 'pt'].map((code) => (
-            <button
-              key={code}
-              type="button"
-              aria-pressed={lang === code}
-              onClick={() => {
-                if (code !== lang) onTrack('agent_language', { lang: code });
-                onLangChange(code);
-              }}
-            >
-              {code.toUpperCase()}
-            </button>
-          ))}
+        <h2 id={titleId} className="console-title">{c.title}</h2>
+        <div className="console-tools">
+          <div className="lang-switch" role="group" aria-label={c.language}>
+            {['en', 'pt'].map((code) => (
+              <button
+                key={code}
+                type="button"
+                aria-pressed={lang === code}
+                onClick={() => {
+                  if (code !== lang) onTrack('agent_language', { lang: code });
+                  onLangChange(code);
+                }}
+              >
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          {onClose ? (
+            <button type="button" className="button button-small" onClick={() => onClose('button')}>{c.close}</button>
+          ) : null}
         </div>
       </div>
-      <p className="console-hint">{c.hint}</p>
+      {inPanel && hasRun ? null : <p className="console-hint">{c.hint}</p>}
+
+      {inPanel ? output : null}
 
       <form className="console-form" onSubmit={submit}>
-        <label htmlFor="agent-input" className="visually-hidden">{c.inputLabel}</label>
+        <label htmlFor={inputId} className="visually-hidden">{c.inputLabel}</label>
         <textarea
-          id="agent-input"
+          id={inputId}
           ref={inputRef}
           value={draft}
           rows={mode === 'match' ? 7 : 2}
@@ -463,12 +488,12 @@ function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
           placeholder={mode === 'match' ? c.placeholderMatch : c.placeholderAsk}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.shiftKey && mode === 'ask' && !looksLikeJobPost(draft)) submit(event);
+            if (event.key === 'Enter' && !event.shiftKey && !wantsMatch) submit(event);
           }}
         />
         <div className="console-actions">
           <button type="submit" className="button button-primary" disabled={busy || draft.trim() === ''}>
-            {mode === 'match' || looksLikeJobPost(draft) ? c.check : c.ask}
+            {wantsMatch ? c.check : c.ask}
           </button>
           {mode === 'match' ? (
             <>
@@ -481,25 +506,22 @@ function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
         </div>
       </form>
 
+      {/* In the panel the missions follow the answer, so a chip that was just used keeps its place and focus. */}
       <div className="missions" role="group" aria-label={c.title}>
         {c.missions.map((mission) => (
-          <button key={mission.id} type="button" className="chip" disabled={busy} onClick={() => startMission(mission)}>
+          <button
+            key={mission.id}
+            type="button"
+            className={`chip${mission.id === 'match' ? ' chip-primary' : ''}`}
+            disabled={busy}
+            onClick={() => startMission(mission)}
+          >
             {mission.label}
           </button>
         ))}
       </div>
 
-      <Trace c={c} run={run} busy={busy} step={step} />
-
-      <div className="console-output" aria-live="polite" aria-busy={busy}>
-        {failed ? <p className="answer-lead">{c.error}</p> : null}
-        {!failed && run?.kind === 'answer' ? (
-          <AnswerView key={`${run.question}-${run.example}`} c={c} run={run} busy={busy} onAsk={runAsk} onOpenSource={onOpenSource} onDownload={onDownload} />
-        ) : null}
-        {!failed && run?.kind === 'match' ? (
-          <MatchView key={run.question} c={c} lang={lang} run={run} onOpenSource={onOpenSource} onDownload={onDownload} onTrack={onTrack} />
-        ) : null}
-      </div>
+      {inPanel ? null : output}
 
       {hasWebGpu() ? (
         <label className="llm-toggle">
@@ -508,6 +530,72 @@ function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
         </label>
       ) : null}
     </section>
+  );
+}
+
+const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+// The #askToTPM panel: opened only by the visitor, closes with Esc, keeps focus inside and returns it on close.
+export function AgentPanel({ open, onClose, labelledBy, children }) {
+  const panelRef = React.useRef(null);
+
+  React.useEffect(() => {
+    if (!open) return undefined;
+    const panel = panelRef.current;
+    const previous = document.activeElement;
+    const { overflow, paddingRight } = document.body.style;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+
+    // With a mouse, the visitor can type at once. On touch screens the keyboard would cover the answer, so focus the panel.
+    const input = panel?.querySelector('textarea');
+    if (input && window.matchMedia?.('(pointer: fine)').matches) input.focus({ preventScroll: true });
+    else panel?.focus({ preventScroll: true });
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose('escape');
+        return;
+      }
+      if (event.key !== 'Tab' || !panel) return;
+      const items = [...panel.querySelectorAll(FOCUSABLE)].filter((item) => item.offsetParent !== null);
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (!panel.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && (active === first || active === panel)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = overflow;
+      document.body.style.paddingRight = paddingRight;
+      // preventScroll: when the visitor picked a source, the page is about to move to it.
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true });
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <>
+      <div className="agent-panel-backdrop" aria-hidden="true" onClick={() => onClose('backdrop')} />
+      <div className="agent-panel" role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1} ref={panelRef}>
+        {children}
+      </div>
+    </>
   );
 }
 

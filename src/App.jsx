@@ -1,6 +1,6 @@
 import React from 'react';
 
-import AgentConsole, { cvHref } from './components/AgentConsole.jsx';
+import AgentConsole, { AgentPanel, cvHref, useAgentSession } from './components/AgentConsole.jsx';
 import {
   atsCvDownloads,
   certifications,
@@ -19,6 +19,8 @@ import {
 const SITE_SOURCE = 'https://github.com/wesleyzilva/portfolio';
 const founderCard = projectCards.find((project) => project.id === 'datasocial-onganizator');
 const primaryCv = atsCvDownloads.find((cv) => cv.id === 'agentic-tpm') ?? atsCvDownloads[0];
+const heroProof = resultsLedger.filter((row) => row.hero);
+const emailHref = `mailto:${contactLinks.email}?subject=${encodeURIComponent('Role for Wesley Silva')}`;
 
 const trackEvent = (eventName, params = {}) => {
   if (typeof window === 'undefined') return;
@@ -53,7 +55,9 @@ function App() {
   const [lang, setLang] = React.useState('en');
   const [filter, setFilter] = React.useState('all');
   const [openProject, setOpenProject] = React.useState(null);
-  const [agentRequest, setAgentRequest] = React.useState(null);
+  const [panelOpen, setPanelOpen] = React.useState(false);
+  const [pastConsole, setPastConsole] = React.useState(false);
+  const session = useAgentSession({ lang, onTrack: trackEvent });
 
   const scrollToId = React.useCallback((id) => {
     const element = document.getElementById(id);
@@ -68,6 +72,48 @@ function App() {
     if (hash) window.requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
   }, []);
 
+  // The #askToTPM button appears only after the visitor has scrolled past the agent on the page.
+  // A scroll check, not an IntersectionObserver: a jump from above the agent to below it never crosses it.
+  React.useEffect(() => {
+    const element = document.getElementById('agent');
+    const header = document.querySelector('.site-header');
+    if (!element) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setPastConsole(element.getBoundingClientRect().bottom < (header?.offsetHeight ?? 0));
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  // An answer asked from the panel also grows the agent at the top of the page. Chrome, Edge and Firefox keep the
+  // visitor in place (scroll anchoring); Safari does not, so there the page is moved by the same height.
+  React.useEffect(() => {
+    if (typeof CSS !== 'undefined' && CSS.supports?.('overflow-anchor', 'auto')) return undefined;
+    const element = document.getElementById('agent');
+    if (!element || !('ResizeObserver' in window)) return undefined;
+    let height = element.offsetHeight;
+    const observer = new ResizeObserver(() => {
+      const next = element.offsetHeight;
+      const delta = next - height;
+      height = next;
+      const bottomBefore = element.getBoundingClientRect().top + next - delta;
+      if (delta !== 0 && bottomBefore <= 0) window.scrollBy(0, delta);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   const openSource = React.useCallback((source) => {
     trackEvent('chat_source_click', { source_id: source.id, section: source.section ?? 'proof' });
     const target = targetForSource(source.id);
@@ -75,13 +121,28 @@ function App() {
       setFilter('all');
       setOpenProject(target.project);
       trackEvent('project_detail_view', { project_id: target.project, trigger: 'evidence' });
-      window.requestAnimationFrame(() => scrollToId(`project-${target.project}`));
-    } else {
-      scrollToId(target.section);
     }
+    // Next frame: the project is open and, when the source came from the panel, the panel has closed.
+    window.requestAnimationFrame(() => scrollToId(target.project ? `project-${target.project}` : target.section));
   }, [scrollToId]);
 
-  const askAgentAbout = (question) => setAgentRequest({ question, nonce: Date.now() });
+  const openPanel = (trigger, question) => {
+    setPanelOpen(true);
+    trackEvent('agent_panel_open', { trigger });
+    if (question) session.runAsk(question);
+  };
+
+  const closePanel = React.useCallback((how) => {
+    setPanelOpen(false);
+    trackEvent('agent_panel_close', { how });
+  }, []);
+
+  const openSourceFromPanel = (source) => {
+    closePanel('source');
+    openSource(source);
+  };
+
+  const askAgentAbout = (question, trigger) => openPanel(trigger, question);
 
   const trackLink = (label, url, section) => trackEvent('external_link_click', { link_label: label, link_url: url, section });
   const trackCv = (cv, section) => trackEvent('cv_download_click', { cv_language: cv.label, cv_file: cv.fileName, section });
@@ -110,26 +171,44 @@ function App() {
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-top">
-          <h1 id="hero-title" className="hero-title">
-            <span>Applied AI Engineer</span>
-            <span>&amp; Agentic TPM</span>
-          </h1>
-          <div className="hero-intro">
-            <img className="hero-photo" src={`${import.meta.env.BASE_URL}assets/profile.png?v=3`} alt="Wesley Silva" width="88" height="88" />
-            <div>
-              <p className="lede">
-                I&apos;m Wesley Silva. I build AI on payments data at Serasa Experian and run agentic delivery for engineering
-                squads across LATAM, the US, the UK, South Africa and India.
-              </p>
-              <p className="hero-availability">
-                14+ years, PSM III. Remote from Brazil (UTC−3), open to nearshore, offshore and international roles.
-              </p>
+            <h1 id="hero-title" className="hero-title">
+              <span>Applied AI Engineer</span>
+              <span>&amp; Agentic TPM</span>
+            </h1>
+            <div className="hero-body">
+              <div className="hero-main">
+                <p className="lede">I build AI on payments data and run agentic delivery for global engineering squads.</p>
+                <p className="hero-facts">
+                  Now <strong>Applied AI Engineer | Payments Data</strong> at Serasa Experian. 14+ years, PSM III, remote from
+                  Brazil (UTC−3), open to nearshore, offshore and international roles.
+                </p>
+                <div className="hero-actions">
+                  <a className="button button-primary" href={cvHref(primaryCv.fileName)} download onClick={() => trackCv(primaryCv, 'hero')}>Download CV</a>
+                  <a className="button" href={emailHref} onClick={() => trackLink('Email', 'mailto', 'hero')}>Email me</a>
+                  <a href={contactLinks.linkedin} target="_blank" rel="noreferrer" onClick={() => trackLink('LinkedIn', contactLinks.linkedin, 'hero')}>LinkedIn</a>
+                </div>
+              </div>
+              <div className="hero-proof">
+                <h2 className="visually-hidden">Key results</h2>
+                <ul className="proof-list">
+                  {heroProof.map((row) => (
+                    <li key={row.what}>
+                      <button type="button" className="proof-row" onClick={() => openSource({ id: row.proof })}>
+                        <span className="proof-figure">{row.result}</span>
+                        <span className="proof-text">{row.short}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <a className="proof-more" href="#results" onClick={(event) => { event.preventDefault(); scrollToId('results'); }}>
+                  See all results and the work behind them
+                </a>
+              </div>
             </div>
-          </div>
           </div>
           {/* #askToTPM is the agent's name on LinkedIn posts; …/portfolio/#askToTPM lands here. */}
           <span id="askToTPM" className="anchor-alias" aria-hidden="true" />
-          <AgentConsole lang={lang} onLangChange={setLang} onOpenSource={openSource} onTrack={trackEvent} request={agentRequest} />
+          <AgentConsole session={session} lang={lang} onLangChange={setLang} onOpenSource={openSource} onTrack={trackEvent} quiet={panelOpen} />
         </section>
 
         <section id="results" className="section results" aria-labelledby="results-title">
@@ -183,7 +262,7 @@ function App() {
                     </li>
                   ))}
                 </ul>
-                <button type="button" className="button" onClick={() => askAgentAbout(lang === 'pt' ? role.questionPt : role.question)}>
+                <button type="button" className="button" onClick={() => askAgentAbout(lang === 'pt' ? role.questionPt : role.question, `role_${role.id}`)}>
                   Ask #askToTPM about this
                 </button>
               </article>
@@ -247,7 +326,7 @@ function App() {
                         </div>
                       </div>
                       <p className="work-tags">{project.tags.join(', ')}. Location: {project.location.join(', ')}. Evidence: {project.status.toLowerCase()}.</p>
-                      <button type="button" className="button" onClick={() => askAgentAbout(`Tell me about ${project.title}`)}>Ask #askToTPM about this project</button>
+                      <button type="button" className="button" onClick={() => askAgentAbout(`Tell me about ${project.title}`, 'project')}>Ask #askToTPM about this project</button>
                     </div>
                   ) : null}
                 </li>
@@ -379,6 +458,26 @@ function App() {
           </div>
         </section>
       </main>
+
+      {/* Stays mounted under the open panel, so focus can return to it on close. */}
+      {pastConsole ? (
+        <button type="button" className="agent-launcher" aria-label="Open #askToTPM, my agent" aria-haspopup="dialog" onClick={() => openPanel('launcher')}>
+          #askToTPM
+        </button>
+      ) : null}
+
+      <AgentPanel open={panelOpen} onClose={closePanel} labelledBy="panel-agent-title">
+        <AgentConsole
+          session={session}
+          lang={lang}
+          onLangChange={setLang}
+          onOpenSource={openSourceFromPanel}
+          onTrack={trackEvent}
+          onClose={closePanel}
+          variant="panel"
+          idPrefix="panel-"
+        />
+      </AgentPanel>
 
       <footer className="site-footer">
         <p>

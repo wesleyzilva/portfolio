@@ -1,6 +1,6 @@
 # Wesley Silva | Portfolio
 
-A Vite + React portfolio for Wesley Silva, **Applied AI Engineer & Agentic TPM**, built as a mobile-first, recruiter-friendly showcase. The home page is an agent that answers from the CV with sources and checks a job description requirement by requirement.
+A Vite + React portfolio for Wesley Silva, **Applied AI Engineer & Agentic TPM**, built as a mobile-first, recruiter-friendly showcase. The first screen says who he is, the current role and three results, with the CV and email one click away; right below it, an agent answers from the CV with sources and checks a job description requirement by requirement.
 
 ## What this project is
 
@@ -10,7 +10,9 @@ https://wesleyzilva.github.io/portfolio/
 
 The site is one page, English first, with these sections:
 
-- **#askToTPM** (home), the agent named after the hashtag on Wesley's LinkedIn posts: ask about the work or paste a job description. It shows each step (plan, retrieve, verify, answer), highlights the words the CV confirmed and links every claim to its source. An EN/PT switch answers in Portuguese; a question written in Portuguese is answered in Portuguese too.
+- **First screen**: the title, the current role (Applied AI Engineer | Payments Data at Serasa Experian), three LinkedIn results linked to their proof, Download CV and Email.
+- **#askToTPM**, the agent named after the hashtag on Wesley's LinkedIn posts: paste a job description to check the fit (the highlighted first option) or ask about the work. It shows each step (plan, retrieve, verify, answer) once you ask, highlights the words the CV confirmed and links every claim to its source. An EN/PT switch answers in Portuguese; a question written in Portuguese is answered in Portuguese too.
+- **#askToTPM button**: after you scroll past the agent, a button in the corner opens the same conversation in a side panel (a bottom sheet on phones). It never opens by itself. The "Ask #askToTPM about this" buttons on roles and projects open the panel without moving the page; Esc, the Close button or a click outside closes it and returns focus to where you were.
 - **Results**: the LinkedIn headline numbers as a ledger, each line linked to the work behind it.
 - **Two roles**: Applied AI Engineer and Agentic TPM, every line linked to its proof.
 - **Work**: 14 case studies with filters (Applied AI, program delivery, data platforms, engineering, founder), payments data first.
@@ -27,7 +29,7 @@ The LinkedIn profile ([linkedin.com/in/wesleyzilva](https://www.linkedin.com/in/
 3. `public/llms.txt` and the metadata in `index.html` repeat the headline and the key facts for search engines and AI assistants.
 4. The GitHub profile overview ([github.com/wesleyzilva](https://github.com/wesleyzilva)) links every claim back to this site.
 
-`src/data/sync.test.js` runs with `npm test` and fails when a LinkedIn role or date in the ATS generator is missing from the site timeline, when the headline differs between the page, `llms.txt` and the ATS CV, when the payments data project is not the first card, or when an interviewer search term (Agentic TPM, TPM, Applied AI Engineer, Payments Data, Engineer & Founder, DataSocIAl, AI Engineering, Databricks, PSM III) has no evidence in the chat or in `llms.txt`.
+`src/data/sync.test.js` runs with `npm test` and fails when a LinkedIn role or date in the ATS generator is missing from the site timeline, when the headline differs between the page, `llms.txt` and the ATS CV, when the payments data project is not the first card, or when an interviewer search term (#askToTPM, Agentic TPM, TPM, Applied AI Engineer, Payments Data, Engineer & Founder, DataSocIAl, AI Engineering, Databricks, AWS, Kubernetes, Terraform, PSM III) has no evidence in the chat or in `llms.txt`.
 
 When LinkedIn changes, update the ATS generator first, then `cvData.js`, then `llms.txt` and `index.html`, and run `npm test`.
 
@@ -86,7 +88,7 @@ The GitHub Pages workflow regenerates (and validates) both PDFs on every deploy,
 
 ## #askToTPM, the agent
 
-The home page is #askToTPM (direct link: `https://wesleyzilva.github.io/portfolio/#askToTPM`): a recruiter asks a question such as "Does he know AWS projects?" or pastes a job description. It runs 100% in the browser, so it works on GitHub Pages with no backend. Retrieval is deterministic, with an optional on-device LLM (WebGPU) to phrase answers:
+#askToTPM sits right below the first screen (direct link: `https://wesleyzilva.github.io/portfolio/#askToTPM`) and in the corner panel: a recruiter asks a question such as "Does he know AWS projects?" or pastes a job description. It runs 100% in the browser, so it works on GitHub Pages with no backend. Retrieval is deterministic, with an optional on-device LLM (WebGPU) to phrase answers:
 
 - `src/data/cvData.js` is the single source of CV content, shared by the page and the chat.
 - `src/chat/knowledge.js` turns that content into retrievable chunks (projects, skills, career, availability, contact, impact highlights, the LatAm.AIgile brand and Wesley's personal curiosities). Chunks of type `interest` are presented as interests, never as CV skills: no match badge and no "Yes" opening.
@@ -96,7 +98,7 @@ The home page is #askToTPM (direct link: `https://wesleyzilva.github.io/portfoli
 - TPM interview coverage (`src/chat/tpmChunks.js`): career milestones, how he plans and tracks milestones, stakeholder management, risks and dependencies, delivery metrics, prioritization, team and vendor leadership, TPM role fit, a STAR-style story and agentic guardrails. Every bullet reuses facts already in the CV or project cards; add new facts there first, never invent them here.
 - Behavioral stories (`src/chat/storyChunks.js`) follow Amazon-style Leadership Principles (Deliver Results, Dive Deep, Invent and Simplify, Highest Standards, Bias for Action, Think Big). Only result-backed stories are public; interview feedback, interviewer names and weak answers stay out, and a test enforces it.
 - `src/chat/jobMatch.js` checks a job description requirement by requirement: each line is scored against the whole CV (found counts fully, adjacent counts half, personal interests never count), marked "Evidence in CV", "Adjacent experience" or "To discuss", and the report recommends the right ATS CV and builds a summary to copy or email. Tests cover the honesty rules (technology that is not in the CV is never evidence).
-- `src/components/AgentConsole.jsx` is the UI: missions, the step trace, answers with highlighted evidence and the job match report. `src/lib/highlight.jsx` draws the highlights.
+- `src/components/AgentConsole.jsx` is the UI: missions, the step trace, answers with highlighted evidence and the job match report. `useAgentSession` keeps one conversation for the agent on the page and the panel; `AgentPanel` is the dialog (focus trap, Esc, focus returned on close). `src/lib/highlight.jsx` draws the highlights.
 
 To plug in a real RAG/LLM later, replace the body of `askAgent` in `src/chat/agent.js`. It only has to return `{ text, bullets, sources, confidence, trace }`.
 
