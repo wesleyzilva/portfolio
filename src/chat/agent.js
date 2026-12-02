@@ -7,7 +7,7 @@ const STOPWORDS = new Set((
   'a an and are as at be been but by can could did do does for from had has have how i if in into is it its of on or ' +
   'me my our please so than that the their them then there these they this to us was we were what when where which who whom why will with would you your ' +
   'o os um uma uns umas de do da dos das em no na nos nas por para com sem como que qual quais когда onde quem porque ' +
-  'ele ela dele dela voce seu sua seus suas sobre tem teve pode fazer faz foi sao esta mais muito'
+  'ele ela dele dela voce seu sua seus suas sobre tem teve pode fazer faz foi sao esta mais muito e'
 ).split(' '));
 
 // Words that are conversational glue, not evidence the CV must contain.
@@ -15,9 +15,9 @@ const GENERIC_TERMS = new Set((
   'he him his wesley candidate know knows knew experience experienced work worked working project projects tell about any much many ' +
   'tool tools stack skill skills good great strong ever yet also really well proficient familiar familiarity hands-on handson ' +
   'let say give show share example examples detail details more lot big biggest best top main key recruiter team teams ' +
-  'deliver delivered delivery handle handled use used using led ' +
+  'deliver delivered delivery handle handled use used using led build built done ' +
   'conhece sabe experiencia trabalhou trabalha projeto projetos fale conte diga exemplo exemplos detalhe detalhes ' +
-  'ferramenta ferramentas habilidade habilidades time times equipe equipes liderou entrega entregas'
+  'ferramenta ferramentas habilidade habilidades time times equipe equipes liderou entrega entregas fez construiu'
 ).split(' '));
 
 // Tech names stay checkable even though they also act as synonym keys.
@@ -174,7 +174,8 @@ const expandAliases = (text) => {
   Object.entries(ALIASES).forEach(([alias, replacement]) => {
     output = output.split(alias).join(` ${replacement.join(' ')} `);
   });
-  return output;
+  // "IA" is the Portuguese acronym for AI; whole word only, so "experiencia" is untouched.
+  return output.replace(/\bia\b/g, ' ai ');
 };
 
 export const tokenize = (text) => expandAliases(text)
@@ -369,13 +370,13 @@ const cvAnswer = (question, asked, isPt = false) => {
       ? [
           ...ordered.map((cv) => `${cv.label}: ${cv.description}`),
           'Ambos são PDFs de 2 páginas em inglês, construídos a partir do perfil atual dele.',
-          'Precisa do CV em Português ou outro idioma? A seção de Contato possui versões em 6 idiomas.',
+          'Precisa do CV em Português ou outro idioma? A seção de Contato possui versões em 7 idiomas.',
           CONTACT_LINE_PT,
         ]
       : [
           ...ordered.map((cv) => `${cv.label}: ${cv.description}`),
           'Both are 2-page PDFs in English, built from his current profile.',
-          'Need another language? The classic CV comes in 6 languages in the Contact section.',
+          'Need another language? The classic CV comes in 7 languages in the Contact section.',
           CONTACT_LINE,
         ],
     downloads: ordered.map(({ id, label, fileName }) => ({ id, label, fileName })),
@@ -389,9 +390,12 @@ const cvAnswer = (question, asked, isPt = false) => {
 
 const toSource = (chunk) => ({ id: chunk.id, title: chunk.title, section: chunk.section, type: chunk.type });
 
-export const composeAnswer = (question, results, { asked = [] } = {}) => {
+// lang: 'en' (default) answers in English unless the question is written in Portuguese; 'pt' always answers in Portuguese.
+export const answersInPortuguese = (question, lang = 'en') => lang === 'pt' || detectPortuguese(question.trim());
+
+export const composeAnswer = (question, results, { asked = [], lang = 'en' } = {}) => {
   const trimmed = question.trim();
-  const isPt = detectPortuguese(trimmed);
+  const isPt = answersInPortuguese(trimmed, lang);
 
   if (GREETING.test(trimmed)) {
     return {
@@ -523,6 +527,63 @@ export const composeAnswer = (question, results, { asked = [] } = {}) => {
     matchPercent,
     confidence: matchPercent === null || matchPercent >= 100 ? 'high' : 'partial',
     lang: isPt ? 'pt' : 'en',
+    trace: {
+      terms: labels(terms),
+      matched: labels(matched),
+      adjacent: labels([...adjacent.keys()]),
+      unmatched: labels(unmatched),
+      // Only terms the CV confirmed are highlighted in the answer.
+      highlight: [...new Set([...matched, ...adjacent.keys()])].filter((term) => term.length >= 2),
+    },
+  };
+};
+
+// Best non-personal chunk that contains a term, for requirement-by-requirement evidence.
+const bestEvidenceFor = (term) => {
+  let best = null;
+  index.docs.forEach((doc) => {
+    if (doc.chunk.type === 'interest') return;
+    const frequency = doc.weighted.get(term);
+    if (frequency && (!best || frequency > best.frequency)) best = { chunk: doc.chunk, frequency };
+  });
+  return best?.chunk ?? null;
+};
+
+// Scores one requirement (for example a line of a job description) against the whole CV.
+// A term found in the CV counts fully, adjacent experience counts half, and personal interests never count.
+export const assessRequirement = (text, { ignore = new Set() } = {}) => {
+  const terms = specificTerms(text).filter((term) => !ignore.has(term));
+  const matched = new Map();
+  const adjacent = new Map();
+  const unmatched = [];
+
+  terms.forEach((term) => {
+    const evidence = bestEvidenceFor(term);
+    if (evidence) {
+      matched.set(term, evidence);
+      return;
+    }
+    const near = findAdjacent(term, new Set());
+    if (near && near.type !== 'interest') adjacent.set(term, near);
+    else unmatched.push(term);
+  });
+
+  const hits = new Map();
+  matched.forEach((chunk) => hits.set(chunk.id, { chunk, count: (hits.get(chunk.id)?.count ?? 0) + 1 }));
+  const evidence = [...hits.values()].sort((a, b) => b.count - a.count).slice(0, 2).map((entry) => toSource(entry.chunk));
+  const adjacentEvidence = [...new Map([...adjacent.values()].map((chunk) => [chunk.id, chunk])).values()].slice(0, 1).map(toSource);
+
+  return {
+    termCount: terms.length,
+    terms: terms.map((term) => labelFor(term, text)),
+    matched: [...matched.keys()].map((term) => labelFor(term, text)),
+    adjacent: [...adjacent.keys()].map((term) => labelFor(term, text)),
+    unmatched: unmatched.map((term) => labelFor(term, text)),
+    matchedStems: [...matched.keys()],
+    adjacentStems: [...adjacent.keys()],
+    score: terms.length === 0 ? null : (matched.size + 0.5 * adjacent.size) / terms.length,
+    evidence,
+    adjacentEvidence,
   };
 };
 
@@ -541,13 +602,15 @@ const getLlmWorker = () => {
   return llmWorker;
 };
 
-export const askAgent = async (question, { onStatus, latency = 1, history = [], useLocalLlm = false } = {}) => {
-  const isPt = detectPortuguese(question);
+export const askAgent = async (question, { onStatus, onStep, latency = 1, history = [], useLocalLlm = false, lang = 'en' } = {}) => {
+  const isPt = answersInPortuguese(question, lang);
 
+  onStep?.('plan');
   onStatus?.(isPt ? 'Buscando no currículo do Wesley…' : 'Searching Wesley\'s CV…');
   await wait(450 * latency);
 
   const results = retrieve(question);
+  onStep?.('retrieve');
   onStatus?.(
     isPt
       ? `Lendo ${results.length} trecho${results.length === 1 ? '' : 's'}…`
@@ -555,10 +618,24 @@ export const askAgent = async (question, { onStatus, latency = 1, history = [], 
   );
   await wait(500 * latency);
 
+  onStep?.('verify');
   onStatus?.(isPt ? 'Elaborando resposta…' : 'Drafting answer…');
   await wait(350 * latency);
 
-  const baseAnswer = composeAnswer(question, results, { asked: history });
+  const composed = composeAnswer(question, results, { asked: history, lang });
+  const baseAnswer = {
+    ...composed,
+    trace: {
+      terms: [],
+      matched: [],
+      adjacent: [],
+      unmatched: [],
+      highlight: [],
+      ...composed.trace,
+      retrieved: results.map((entry) => ({ ...toSource(entry.chunk), score: Math.round(entry.score * 10) / 10 })),
+    },
+  };
+  onStep?.('answer');
 
   const worker = useLocalLlm ? getLlmWorker() : null;
   if (!worker || results.length === 0 || baseAnswer.confidence === 'smalltalk' || baseAnswer.downloads) {

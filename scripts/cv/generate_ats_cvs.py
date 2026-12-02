@@ -38,9 +38,9 @@ CONTACT = {
 
 EDUCATION = [
     {
-        "school": "Postgraduate Program",
+        "school": "Centro Universitário Plínio Leite",
         "detail": "Postgraduate in AI Engineering (in progress)",
-        "dates": "Expected 2027",
+        "dates": "Oct 2026 - Expected 2027",
     },
     {
         "school": "Federal University of São Carlos",
@@ -87,7 +87,7 @@ XBOT = {
 }
 
 BERNARDIN = {
-    "title": "International Consultant (French Contractor)",
+    "title": "International Consultant (French Contractor) | Brazilian Tender",
     "company": "Bernardin Consultants",
     "place": "Cotia, SP",
     "dates": "Jan 2010 - Dec 2010",
@@ -110,52 +110,53 @@ AMDOCS = {
 CVS = [
     {
         "file": "CV_ATS_AgenticTPM_WesleySilva.pdf",
-        "title": "Wesley Gomes da Silva - Agentic Project Manager - CV",
-        "keywords": "Agentic Project Manager, Technical Program Manager, Agentic Product Owner, AI agents, MCP, GitHub Copilot, DevSecOps, Databricks, SAFe, PSM III",
-        "headline": "Agentic Project Manager | Technical Program Manager | PSM III",
+        "title": "Wesley Gomes da Silva - Applied AI Engineer and Agentic TPM - CV",
+        "keywords": "TPM, Technical Program Manager, Tech Project Manager, Applied AI Engineer, Payments Data, LLM, Recommendation Systems, Agentic AI, MCP, Databricks, Amplitude, Datadog, GitHub Copilot, DevSecOps, SAFe, PSM III, DataSocIAl",
+        "headline": "Applied AI Engineer & Agentic TPM | Payments Data | AI & Data Products (Databricks, Cloud) | PSM III",
         "summary": (
-            "Senior Project Manager and Product Delivery Lead with 14+ years managing global engineering squads and delivering 20+ "
-            "mission-critical initiatives across LATAM, US, UK, South Africa and India. Leads Agile delivery, PI Planning and "
-            "cross-functional technical alignment across enterprise cloud migrations, Databricks/Spark data lakehouses, DevSecOps "
-            "governance and AI-driven SDLC acceleration. Builds agentic delivery workflows with MCP, Databricks, Amplitude, Datadog and "
-            "GenAI tools (Claude, ChatGPT, Cursor, GitHub Copilot). Industries: Payments, HR Tech, Legal Tech, Billing, Low-Code, "
-            "Cybersecurity, 24/7 Support, Customer Success and data, cloud, legacy and mainframe migrations. Open to nearshore, offshore "
-            "and international roles."
+            "Applied AI Engineer and Agentic TPM focused on payments data, with 14+ years managing global engineering squads and executing 20+ "
+            "mission-critical initiatives across LATAM, US, UK, South Africa and India. Currently Applied AI Engineer for payments data "
+            "at Serasa Experian (Flexpag): LLM-based recommendations, journey analytics with Databricks, Amplitude and Datadog, and GenAI "
+            "workflows for high-volume B2B payment flows. Leads Agile delivery, PI Planning and cross-functional technical alignment across "
+            "enterprise cloud migrations, Databricks/Spark lakehouses, DevSecOps governance, AI-driven SDLC acceleration and hub "
+            "integrations. Engineer & Founder of DataSocIAl and Postgraduate in AI Engineering (expected 2027). Open to nearshore, "
+            "offshore and international roles."
         ),
         "highlights": [
-            "Boosted SDLC delivery speed by up to 45% by scaling GitHub Copilot and GenAI workspaces across engineering teams.",
-            "Eliminated 1,200+ vulnerabilities and cut active security risk by 90% in 6 months across 100+ applications (Veracode, Rapid7, Wiz) while maintaining PCI-DSS and LGPD compliance.",
+            "Reduced checkout transaction drop-offs by 20% and improved payment conversion across enterprise utility billing flows with data-driven discovery and an LLM-based recommendation system.",
+            "Cut feature definition and PRD delivery cycle times by 35% by integrating GenAI workflows (Claude, ChatGPT, Cursor, GitHub Copilot) into discovery and refinement.",
             "Delivered 100% transactional accuracy for R$500M+ per month in payment flows through a Databricks/Spark lakehouse migration with MLOps under BACEN and FEBRABAN rules.",
-            "Managed 5 distributed international squads (35+ members), synchronizing PI Planning and aligning C-level OKRs.",
+            "Reduced security risk by 90% by eliminating 1,200+ vulnerabilities in 6 months across 100+ applications, and boosted SDLC delivery speed by up to 45% with GitHub Copilot and GenAI.",
         ],
         "competencies": [
-            ("Program and Project Management", "Technical Program Management, Agile Delivery, PI Planning, SAFe, OKRs, Roadmaps, Fixed-Scope Delivery Governance, Vendor Management, Insourcing, Remote Team Management, Executive Alignment, Digital Transformation, SDLC"),
-            ("AI and Agentic Delivery", "Agentic Workflows, MCP (Model Context Protocol), Generative AI, Claude, ChatGPT, Cursor, GitHub Copilot, AI-Accelerated SDLC, Amplitude"),
+            ("Applied AI and Payments Data", "LLM-based Recommendation Systems, Model Fine-Tuning, Payment Journey Analytics, Checkout Conversion, Agentic Workflows, MCP (Model Context Protocol), Generative AI, Claude, ChatGPT, Cursor, GitHub Copilot, TensorFlow.js, RAG, Amplitude, Datadog"),
+            ("Program and Project Management", "Technical Program Management, Agile Delivery, PI Planning, SAFe, OKRs, Roadmaps, Fixed-Scope Delivery Governance, Vendor Management, Insourcing, Remote Team Management, Executive Alignment, Hub Integrations, SDLC"),
             ("Agile, Delivery and Operations", "Scrum (PSM III), SAFe, Kanban, DORA Metrics, Jira, Azure DevOps, Monday.com, Confluence, Notion, Figma, Lean Six Sigma Yellow Belt, ITIL, 24/7 L3 Incident Management, MTTR, ServiceNow"),
             ("Data and Engineering", "Databricks, Apache Spark, MLOps, Data Lakehouse, Java, Spring Boot, Angular, JavaScript, .NET, OutSystems (Low-Code), Salesforce, Shell Script, PL/SQL, Oracle"),
             ("Cloud, Security and Observability", "AWS (migration), Azure, GCP, Docker, Kubernetes, CI/CD, DevSecOps, Veracode, Rapid7, Wiz, Checkmarx, PCI-DSS, LGPD, BACEN, FEBRABAN, Datadog, Dynatrace"),
         ],
         "experience": [
             {
-                "title": "Agentic Product Owner | Data Centric",
-                "company": "Serasa Experian",
+                "title": "Applied AI Engineer | Payments Data",
+                "company": "Serasa Experian (Flexpag)",
                 "place": "Pato Branco, PR",
                 "dates": "Aug 2026 - Present",
                 "bullets": [
-                    "Orchestrate technical product discovery and execution for B2B payment flows, using agentic workflows with MCP, Databricks, Amplitude and Datadog to map real user friction points.",
-                    "Accelerate engineering and product definition cycles with GenAI tools (Claude, ChatGPT, Cursor, GitHub Copilot).",
-                    "Optimize usability and payment recurrence with an essentialist approach, focusing strictly on data-backed features that resolve real usability problems.",
+                    "Lead key engineering projects for a digital payments and billing fintech without a formal Product Owner, including a Hub integration with a White Label frontend and API integrations with clients.",
+                    "Lead technical product discovery and backlog execution for high-volume B2B payment flows, using Databricks, Amplitude and Datadog to map user friction points and reduce drop-off rates.",
+                    "Spearheaded the architecture and fine-tuning of an LLM-based recommendation system that anticipates the customer journey, increasing payment intent and engagement.",
+                    "Integrated GenAI workflows (Claude, ChatGPT, Cursor, GitHub Copilot) into discovery and refinement loops, cutting feature definition and PRD delivery cycle times by 35%.",
+                    "Streamlined payment recurrence with an essentialist usability framework, reducing checkout transaction drop-offs by 20% across enterprise utility billing flows.",
                 ],
             },
             {
-                "title": "IT Coordinator | Agentic Tech Project Manager",
+                "title": "IT Coordinator | Tech Project Manager",
                 "company": "Serasa Experian (Flexpag)",
                 "place": "Recife, PE",
                 "dates": "Nov 2024 - Aug 2026",
                 "bullets": [
-                    "Led key engineering projects for a digital payments and billing fintech, managing technical backlogs in lean environments without a formal Product Owner, including a Hub integration with a White Label frontend and API integrations with clients.",
-                    "Built and ran a DevSecOps guardrail framework across 100+ applications with Veracode, Rapid7 and Wiz as part of a cybersecurity remediation and AWS cloud migration program, eliminating 1,200+ vulnerabilities and reducing security risk by 90% in 6 months.",
-                    "Orchestrated end-to-end migration of legacy analytics to Databricks and Apache Spark with MLOps (data lakehouse), delivering 100% transactional accuracy for R$500M+ per month under BACEN and FEBRABAN regulation.",
+                    "Built and executed a DevSecOps guardrail framework across 100+ applications with Veracode, Rapid7 and Wiz within a cybersecurity remediation and AWS cloud migration program, reducing security risk by 90% by eliminating 1,200+ vulnerabilities in 6 months.",
+                    "Orchestrated end-to-end modernization of legacy analytics to Databricks and Apache Spark with MLOps (data lakehouse), delivering 100% transactional accuracy for R$500M+ per month under BACEN and FEBRABAN regulation.",
                 ],
             },
             {
@@ -166,8 +167,7 @@ CVS = [
                 "bullets": [
                     "Coordinated PI Planning and SAFe governance across 5 international squads (35+ members) in LATAM, US, UK and South Africa, synchronizing C-level OKRs and optimizing flow metrics (velocity, throughput, lead time, dependencies).",
                     "Led rollout, training and enablement of GitHub Copilot and GenAI workspaces across engineering units, accelerating SDLC delivery speed by up to 45%.",
-                    "Managed backlog, scope baseline and execution of AI-driven Legal Tech applications under fixed-scope contracts, automating legal document reviews and cutting processing time.",
-                    "Led squads and vendor hiring under fixed-scope contracts for enterprise HR platforms (HCM, total compensation, OutSystems low-code), eliminating third-party dependencies.",
+                    "Managed backlogs and vendor execution under fixed-scope contracts for Legal Tech AI automation and enterprise HR platforms (HCM, total compensation) on OutSystems low-code, eliminating vendor lock-in.",
                     "Oversaw high-volume billing platforms and 24/7 Level 3 ITIL incident management with 100% transactional accuracy and reduced MTTR; directed Customer Success portals and a design system with Figma.",
                 ],
             },
@@ -177,8 +177,7 @@ CVS = [
                 "place": "São Carlos, SP",
                 "dates": "Mar 2016 - Apr 2021",
                 "bullets": [
-                    "Delivered full-stack Java, Spring and cloud engineering and mainframe migration for enterprise billing and CRM platforms in the Core Financial Operations unit.",
-                    "Led modernization of legacy mainframe components into cloud-native microservices (Java, Spring Boot, .NET) with CI/CD pipelines and automated security checks in release flows.",
+                    "Delivered full-stack Java, Spring and cloud engineering for billing and CRM platforms in Core Financial Operations, modernizing mainframe components into cloud-native microservices (Java, Spring Boot, .NET) with CI/CD and automated security checks.",
                     "Provided 24/7 L3 support with Dynatrace and Datadog observability, keeping 100% transactional billing accuracy and reducing MTTR.",
                     "Built self-service portals integrated with Salesforce and OutSystems, and executed a vendor-to-internal insourcing transition for core operations, eliminating vendor lock-in.",
                 ],
@@ -188,14 +187,16 @@ CVS = [
             BERNARDIN,
         ],
         "projects": [
-            "AI portfolio chat (#askToTPM_agentic): CV-grounded Q&A prototype that offers this CV for download (React, Vite, GitHub Pages).",
+            "DataSocIAl (Engineer & Founder, 2025 - Present): ONGanizator, a social-impact governance and fundraising platform (Next.js, NestJS). Live MVP: wesleyzilva.github.io/ONGanizator",
+            "AI portfolio chat (#askToTPM_agentic): CV-grounded Q&A prototype that offers this CV for download (React, Vite).",
+            "AppliedAIEngineer: AI Engineering postgraduate labs in TensorFlow.js (recommender system, YOLO computer vision).",
         ],
     },
     {
         "file": "CV_ATS_ITCoordinator_WesleySilva.pdf",
         "title": "Wesley Gomes da Silva - IT Coordinator - CV",
-        "keywords": "IT Coordinator, Agentic Tech Project Manager, ITIL, ITSM, DevSecOps, Databricks, Incident Management, Vendor Management, SAFe, PSM III",
-        "headline": "IT Coordinator | Delivery, Data and DevSecOps | PSM III",
+        "keywords": "IT Coordinator, Tech Project Manager, Applied AI Engineer, Payments Data, ITIL, ITSM, DevSecOps, Databricks, Incident Management, Vendor Management, SAFe, PSM III",
+        "headline": "IT Coordinator | Tech Project Manager | Payments, Data and DevSecOps | PSM III",
         "summary": (
             "IT Coordinator and Senior Project Manager with 14+ years in mission-critical systems for payments, billing, HR Tech, Legal "
             "Tech and telecom. Coordinates engineering squads and vendors end to end across LATAM, US, UK, South Africa and India: "
@@ -218,22 +219,21 @@ CVS = [
         ],
         "experience": [
             {
-                "title": "Agentic Product Owner | Data Centric",
-                "company": "Serasa Experian",
+                "title": "Applied AI Engineer | Payments Data",
+                "company": "Serasa Experian (Flexpag)",
                 "place": "Pato Branco, PR",
                 "dates": "Aug 2026 - Present",
                 "bullets": [
-                    "Own technical product discovery and execution for B2B payment flows, using Databricks, Amplitude and Datadog data to map real user friction points and prioritize data-backed features.",
-                    "Speed up engineering and product definition cycles with GenAI tools (Claude, ChatGPT, Cursor, GitHub Copilot).",
+                    "Lead key engineering projects for a digital payments and billing fintech without a formal Product Owner, including a Hub integration with a White Label frontend and API integrations with clients.",
+                    "Own technical product discovery for high-volume B2B payment flows with Databricks, Amplitude and Datadog, reducing checkout transaction drop-offs by 20% and cutting PRD delivery cycles by 35% with GenAI workflows.",
                 ],
             },
             {
-                "title": "IT Coordinator | Agentic Tech Project Manager",
+                "title": "IT Coordinator | Tech Project Manager",
                 "company": "Serasa Experian (Flexpag)",
                 "place": "Recife, PE",
                 "dates": "Nov 2024 - Aug 2026",
                 "bullets": [
-                    "Led key engineering projects for a digital payments and billing fintech, managing technical backlogs in lean environments without a formal Product Owner, including a Hub integration with a White Label frontend and API integrations with clients.",
                     "Built and ran a DevSecOps guardrail framework across 100+ applications with Veracode, Rapid7 and Wiz within a cybersecurity remediation and AWS cloud migration program, eliminating 1,200+ vulnerabilities and reducing security risk by 90% in 6 months while maintaining PCI-DSS and LGPD compliance.",
                     "Orchestrated end-to-end migration of legacy analytics to Databricks and Apache Spark with MLOps, delivering 100% transactional accuracy for R$500M+ per month under strict BACEN and FEBRABAN constraints.",
                 ],

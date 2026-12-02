@@ -3,8 +3,8 @@ export const tabs = [
     id: 'about',
     label: '1. About',
     title: 'About',
-    summary: '10+ years. 3 continents. Technical enough to architect. Senior enough to own the outcome.',
-    points: ['Global delivery leadership', 'Product strategy and execution', 'Applied AI Engineer for user-journey and payments data', 'Engineer & Founder of DataSocIAl (ONGanizator)','Executive communication and alignment'],
+    summary: '14+ years across LATAM, the US, the UK, South Africa and India. Technical enough to architect. Senior enough to own the outcome.',
+    points: ['Applied AI Engineer & Agentic TPM', 'AI & data products (Databricks, Cloud)', 'Global delivery leadership across 20+ initiatives', 'Engineer & Founder of DataSocIAl (ONGanizator)', 'Executive communication and alignment'],
   },
   {
     id: 'last-two-years',
@@ -38,23 +38,34 @@ export const tabs = [
 
 export const projectCards = [
   {
-    id: 'security-compliance',
+    id: 'applied-ai-journey-payments',
+    focus: ['applied-ai', 'data'],
     number: '01',
-    category: 'Security & Compliance',
-    title: 'Vulnerability Reduction Across 110 Java/Angular Applications',
-    location: ['India', 'Costa Rica'],
-    duration: '9 months',
+    category: 'Applied AI and Payments Data',
+    title: 'Applied AI Engineer | Payments Data: Data-Driven B2B Payment Journeys',
+    location: ['Pato Branco, Brazil', 'Remote'],
+    duration: 'Aug 2026 – present',
     status: 'Measured',
-    summary: 'Led a DevSecOps remediation stream that reduced vulnerabilities and built a repeatable compliance baseline for a large application estate.',
-    context: 'A third-party delivery squad needed a fixed-deadline security remediation program without losing business continuity.',
-    role: 'IT Manager and technical lead for the DevSecOps delivery stream.',
-    actions: ['Structured backlog by risk, severity and dependency.', 'Implemented continuous flow with Veracode, Rapid7 and CI/CD.', 'Led agile rituals and executive reporting without a dedicated Scrum Master.'],
-    results: ['1200 → 300 total vulnerabilities in 9 months.', '47 → 3 critical/high findings in the main cycle.', 'Established a continuous compliance baseline with zero internal critical findings.'],
-    references: ['Veracode', 'Rapid7', 'CI/CD delivery governance'],
-    tags: ['Java', 'Angular', 'DevSecOps', 'Veracode'],
+    summary: 'Leads data-driven discovery for high-volume B2B payment journeys at Flexpag (Serasa Experian), combining journey analytics, an LLM-based recommendation system and GenAI workflows to cut friction and lift payment conversion.',
+    context: 'High-volume B2B payment flows for enterprise utility billing showed drop-offs across the payment journey, while slow feature definition and PRD cycles delayed the response.',
+    role: 'Applied AI Engineer | Payments Data: technical product discovery, backlog execution and the AI architecture behind the payment journey.',
+    actions: [
+      'Mapped user friction points and drop-offs across payment journeys with Databricks, Amplitude and Datadog, using agentic workflows connected through MCP.',
+      'Spearheaded the architecture and fine-tuning of an LLM-based recommendation system that anticipates the customer journey and delivers personalized touchpoints.',
+      'Integrated GenAI workflows (Claude, ChatGPT, Cursor, GitHub Copilot) into discovery and refinement loops.',
+      'Streamlined payment recurrence with an essentialist usability framework: only data-backed features that solve real usability problems.',
+    ],
+    results: [
+      '20% fewer checkout transaction drop-offs, with higher payment conversion across enterprise utility billing flows.',
+      '35% shorter feature definition and PRD delivery cycles.',
+      'Higher user payment intent and engagement through personalized, LLM-driven touchpoints.',
+    ],
+    references: ['LinkedIn: Project 21', 'Flexpag (Serasa Experian)', 'Databricks', 'Amplitude', 'Datadog'],
+    tags: ['Applied AI', 'Payments Data', 'LLM', 'Recommender systems', 'MCP', 'Databricks', 'Amplitude'],
   },
   {
     id: 'data-engineering',
+    focus: ['data', 'delivery'],
     number: '02',
     category: 'Data Engineering',
     title: 'Data Management Implementation in M&A Context',
@@ -71,6 +82,7 @@ export const projectCards = [
   },
   {
     id: 'data-modernization',
+    focus: ['data', 'delivery'],
     number: '03',
     category: 'Data Modernization',
     title: 'Pentaho → Databricks and Tableau → Power BI Migration',
@@ -86,8 +98,26 @@ export const projectCards = [
     tags: ['Databricks', 'Power BI', 'Pentaho', 'Tableau'],
   },
   {
-    id: 'agile-transformation',
+    id: 'security-compliance',
+    focus: ['delivery', 'engineering'],
     number: '04',
+    category: 'Security & Compliance',
+    title: 'Vulnerability Reduction Across 110 Java/Angular Applications',
+    location: ['India', 'Costa Rica'],
+    duration: '9 months',
+    status: 'Measured',
+    summary: 'Led a DevSecOps remediation stream that reduced vulnerabilities and built a repeatable compliance baseline for a large application estate.',
+    context: 'A third-party delivery squad needed a fixed-deadline security remediation program without losing business continuity.',
+    role: 'IT Manager and technical lead for the DevSecOps delivery stream.',
+    actions: ['Structured backlog by risk, severity and dependency.', 'Implemented continuous flow with Veracode, Rapid7 and CI/CD.', 'Led agile rituals and executive reporting without a dedicated Scrum Master.'],
+    results: ['1200 → 300 total vulnerabilities in 9 months.', '47 → 3 critical/high findings in the main cycle.', 'Established a continuous compliance baseline with zero internal critical findings.'],
+    references: ['Veracode', 'Rapid7', 'CI/CD delivery governance'],
+    tags: ['Java', 'Angular', 'DevSecOps', 'Veracode'],
+  },
+  {
+    id: 'agile-transformation',
+    focus: ['delivery'],
+    number: '05',
     category: 'Agile Transformation',
     title: 'B2B Digital Transformation with Agile Metrics',
     location: ['London'],
@@ -103,7 +133,8 @@ export const projectCards = [
   },
   {
     id: 'applied-ai',
-    number: '05',
+    focus: ['applied-ai'],
+    number: '06',
     category: 'Applied AI',
     title: 'AI for LegalTech — Smart Search & Triage',
     location: ['Remote'],
@@ -119,7 +150,8 @@ export const projectCards = [
   },
   {
     id: 'operations-product',
-    number: '06',
+    focus: ['delivery'],
+    number: '07',
     category: 'Operations & Product',
     title: 'Customer Care with Synchronized Backlog',
     location: ['Remote'],
@@ -135,7 +167,8 @@ export const projectCards = [
   },
   {
     id: 'customer-experience',
-    number: '07',
+    focus: ['data', 'delivery'],
+    number: '08',
     category: 'Customer Experience',
     title: 'Digital Journey Evolution Driven by Analytics',
     location: ['USA', 'India'],
@@ -151,7 +184,8 @@ export const projectCards = [
   },
   {
     id: 'application-modernization',
-    number: '08',
+    focus: ['engineering'],
+    number: '09',
     category: 'Application Modernization',
     title: '.NET Legacy Migration to Angular/Java Architecture',
     location: ['Remote'],
@@ -167,7 +201,8 @@ export const projectCards = [
   },
   {
     id: 'operational-excellence',
-    number: '09',
+    focus: ['delivery'],
+    number: '10',
     category: 'Operational Excellence',
     title: 'Empower Program with Six Sigma Yellow Belt',
     location: ['Remote'],
@@ -183,7 +218,8 @@ export const projectCards = [
   },
   {
     id: 'global-leadership',
-    number: '10',
+    focus: ['delivery'],
+    number: '11',
     category: 'Global Leadership',
     title: 'International Mentoring for Agile Culture',
     location: ['Africa', 'Colombia'],
@@ -199,7 +235,8 @@ export const projectCards = [
   },
   {
     id: 'critical-support',
-    number: '11',
+    focus: ['engineering'],
+    number: '12',
     category: 'Critical Support',
     title: 'Firefighters for Legacy CRM/Billing (Telco)',
     location: ['India', 'Brazil'],
@@ -215,7 +252,8 @@ export const projectCards = [
   },
   {
     id: 'knowledge-transfer',
-    number: '12',
+    focus: ['delivery', 'engineering'],
+    number: '13',
     category: 'Knowledge Transfer',
     title: 'Technical Internalization in São Carlos Operation',
     location: ['São Carlos, Brazil'],
@@ -230,31 +268,8 @@ export const projectCards = [
     tags: ['Documentation', 'Onboarding', 'Knowledge transfer', 'Agile'],
   },
   {
-    id: 'applied-ai-journey-payments',
-    number: '13',
-    category: 'Applied AI Engineering',
-    title: 'Applied AI Engineer: User-Journey & Payments Data',
-    location: ['Remote'],
-    duration: 'Aug 2026 – present',
-    status: 'Qualitative',
-    summary: 'Applies AI agents to user-journey and payments data, turning product analytics, lakehouse data and observability signals into product discovery for B2B payment flows.',
-    context: 'Product discovery for B2B payment flows needed evidence of real user friction, with signals spread across product analytics, data platform and observability tools.',
-    role: 'Applied AI Engineer and data-centric product owner for the discovery workflow.',
-    actions: [
-      'Built agentic workflows with MCP connections to Databricks, Amplitude and Datadog to bring business context into discovery.',
-      'Used user-journey and payments data to map where users face friction in B2B payment flows.',
-      'Accelerated engineering and product definition with GenAI tools: Claude, ChatGPT, Cursor and GitHub Copilot.',
-    ],
-    results: [
-      'Product discovery grounded in journey and payments data instead of opinion.',
-      'Faster path from a product question to an evidence-backed answer.',
-      'A reusable agentic workflow for technical discovery across payment journeys.',
-    ],
-    references: ['Databricks', 'Amplitude', 'Datadog', 'MCP'],
-    tags: ['Applied AI', 'MCP', 'Databricks', 'Amplitude', 'Datadog', 'Payments', 'User journey'],
-  },
-  {
     id: 'datasocial-onganizator',
+    focus: ['founder', 'engineering'],
     number: '14',
     category: 'Founder & Social Impact',
     title: 'DataSocIAl: ONGanizator, a Social Impact Platform',
@@ -272,7 +287,7 @@ export const projectCards = [
       'Wrote AI guardrails for the product: AI output is a suggestion for human decision, never the single source of truth, and its use must be auditable.',
     ],
     results: [
-      'Live MVP demo covering 30+ routes and six user profiles, running on mock data.',
+      'Live MVP demo with role-based journeys for six user profiles, running on mock data.',
       'One platform for onboarding, diagnostic, marketplace, matching and impact reporting.',
       'Documented architecture trade-offs, benchmark and one-page thesis ready for funder conversations.',
     ],
@@ -331,10 +346,10 @@ export const skillGroups = [
 
 export const chronologyEntries = [
   {
-    year: 'Present',
-    title: 'LATAM Agile Project Delivery | AI Agents',
-    company: 'Contractor / Part Time · Global',
-    text: 'Running distributed teams with an AI-powered squad framework and supporting global stakeholders from LATAM with async-first delivery.',
+    year: 'Aug 2026 – present',
+    title: 'Applied AI Engineer | Payments Data',
+    company: 'Serasa Experian (Flexpag) · Pato Branco, Brazil',
+    text: 'Leads key engineering projects at Flexpag (digital payments and billing), including a hub integration with a white-label frontend and client API integrations. Data-driven B2B payment journeys with Databricks, Amplitude and Datadog, an LLM-based recommendation system that anticipates the customer journey, GenAI workflows that cut feature definition and PRD cycles by 35%, and essentialist usability that reduced checkout drop-offs by 20%.',
   },
   {
     year: '2025 – present',
@@ -343,46 +358,46 @@ export const chronologyEntries = [
     text: 'Founded DataSocIAl and built ONGanizator, a governance, fundraising and impact-monitoring platform for social-impact organizations and their funders (Next.js, NestJS, TypeScript). Live demo: wesleyzilva.github.io/ONGanizator.',
   },
   {
-    year: 'Aug 2026 – present',
-    title: 'Agentic Product Owner | Applied AI Engineer (Data Centric)',
-    company: 'Serasa Experian · Brazil',
-    text: 'Works as an Applied AI Engineer on user-journey and payments data. Orchestrates technical product discovery and execution for B2B payment flows, using agentic workflows with MCP, Databricks, Amplitude and Datadog to map real user friction, and accelerating delivery with GenAI tools such as Claude, ChatGPT, Cursor and GitHub Copilot.',
+    year: 'Present',
+    title: 'LATAM Agile Project Delivery | AI Agents',
+    company: 'Contractor / Part Time · Global',
+    text: 'Running distributed teams with an AI-powered squad framework and supporting global stakeholders from LATAM with async-first delivery.',
   },
   {
     year: 'Nov 2024 – Aug 2026',
-    title: 'IT Coordinator | Agentic Tech Project Manager',
+    title: 'IT Coordinator | Tech Project Manager',
     company: 'Serasa Experian (Flexpag) · Recife, Brazil',
-    text: 'Led engineering projects for a digital payments and billing fintech: a DevSecOps guardrail framework across 100+ applications with Veracode, Rapid7 and Wiz, and a legacy-to-Databricks/Spark migration with MLOps under BACEN and FEBRABAN rules.',
+    text: 'A DevSecOps guardrail framework across 100+ applications with Veracode, Rapid7 and Wiz that cut security risk by 90% by eliminating 1,200+ vulnerabilities in 6 months (PCI-DSS, LGPD), within a cybersecurity remediation and AWS cloud migration; and a legacy-to-Databricks/Spark migration with MLOps delivering 100% transactional accuracy for R$500M+ per month under BACEN and FEBRABAN rules.',
   },
   {
-    year: '2021 – 2024',
-    title: 'Agile Delivery Manager (HR · Legal · CS · Sales · Billing)',
-    company: 'Serasa Experian · UK / Global',
-    text: 'Led five squads and seven engineers, aligned roadmaps with OKRs and drove stakeholder delivery across London and the USA.',
+    year: 'Apr 2021 – Nov 2024',
+    title: 'Agile Delivery Manager',
+    company: 'Serasa Experian (Shared Services) · São Carlos, Brazil',
+    text: 'Managed global delivery across the UK, the US and LATAM: SAFe PI Planning for 5 international squads (35+ members), GitHub Copilot and GenAI rollout (up to 45% faster SDLC), Customer Success portals and a design system with Figma, 24/7 Level 3 ITIL billing operations with 100% transactional accuracy, and fixed-scope Legal Tech AI and HR platforms on OutSystems.',
   },
   {
-    year: '2016 – 2021',
-    title: 'Full Stack Developer – Billing, ITIL & Observability',
-    company: 'Serasa Experian · USA / India / Costa Rica',
-    text: 'Built full-stack solutions on core Billing and CRM systems, led observability efforts with Datadog and Dynatrace and improved reliability at scale.',
+    year: 'Mar 2016 – Apr 2021',
+    title: 'Full Stack Engineer',
+    company: 'Serasa Experian · São Carlos, Brazil',
+    text: 'Core Financial Operations: full-stack Java, Spring and cloud engineering for billing and CRM platforms, mainframe modernization into cloud-native microservices (Java, Spring Boot, .NET) with CI/CD and automated security checks, self-service portals with CRM integration, 24/7 L3 support with Dynatrace and Datadog, and a vendor-to-internal insourcing transition.',
   },
   {
-    year: '2013 – 2016',
+    year: 'Jul 2013 – Mar 2016',
     title: 'Technical Support Specialist',
-    company: 'Amdocs Studios · USA / India',
-    text: 'Unix/OracleDB DBA. Shell Script and PL/SQL automation, middleware administration and incident management across an India–Brazil–USA shift model.',
+    company: 'Amdocs · São Carlos, Brazil',
+    text: 'Telecom BSS/OSS platforms: global Tier 2/3 incident management with engineering hubs in India and the US (Remedy, Clarify CRM), Shell Script and PL/SQL automation for OracleDB batch tuning, and Tuxedo and WebLogic middleware tuning for high availability.',
   },
   {
-    year: '2011 – 2013',
-    title: 'Product Owner',
-    company: 'XBot · Brazil',
-    text: 'Led 12 sales and partner teams across Brazil, focusing on technological education, robotics, energy systems, security and simulation solutions.',
+    year: 'Nov 2010 – Jul 2013',
+    title: 'Product Owner | EdTech Startup',
+    company: 'XBot · São Carlos, Brazil',
+    text: 'Product ownership for educational robotics and logic tools and for industrial safety simulators, plus go-to-market across 12 distributed sales teams in Brazil, generating R$4 million in sales over 3 years.',
   },
   {
-    year: '2010',
-    title: 'International Consultant (France Contractor)',
-    company: 'Bernardin Consultants · France',
-    text: 'Bridge between French/Swiss high-tech manufacturers and the Brazilian market. Sectors: security and defense, precision industry, aviation and military.',
+    year: 'Jan 2010 – Dec 2010',
+    title: 'International Consultant (French Contractor) | Brazilian Tender',
+    company: 'Bernardin Consultants · Cotia, Brazil',
+    text: 'B2B market prospecting and financial feasibility for European corporations entering Latin America, and technical and commercial liaison with Brazilian entities in defense, precision industry and military aviation.',
   },
 ];
 
@@ -410,8 +425,8 @@ export const lastTwoYearsFocus = [
 ];
 
 export const recruiterQuickRead = [
-  'Led 20+ projects across 6+ countries in 10 years. English-first. Async-ready. Timezone-compatible with US and Europe.',
-  '1200 → 300 vulnerabilities. 80M+ transactions/day. 40% ETL reduction. Real numbers, not estimates.',
+  'Applied AI Engineer & Agentic TPM: 14+ years and 20+ mission-critical initiatives across LATAM, the US, the UK, South Africa and India. English-first, async-ready, US and Europe overlap.',
+  'Payments data: 20% fewer checkout drop-offs, R$500M+ per month at 100% transactional accuracy, 80M+ transactions/day. Plus 90% less security risk and up to 45% faster SDLC. Real numbers, not estimates.',
   'Bridges CTO-level strategy and squad-level execution without losing either end.',
   'Available for nearshore, offshore and international full-time roles — starting conversation now.',
 ];
@@ -435,14 +450,98 @@ export const certifications = [
 export const atsCvDownloads = [
   {
     id: 'agentic-tpm',
-    label: 'ATS CV · Agentic TPM',
+    label: 'ATS CV: Applied AI Engineer & Agentic TPM',
     fileName: 'CV_ATS_AgenticTPM_WesleySilva.pdf',
-    description: 'Agentic Project Manager / Technical Program Manager: AI-enabled delivery, MCP, GenAI, DevSecOps, Databricks, SAFe.',
+    description: 'Applied AI on payments data, agentic delivery, MCP, GenAI, Databricks, DevSecOps and SAFe.',
   },
   {
     id: 'it-coordinator',
-    label: 'ATS CV · IT Coordinator',
+    label: 'ATS CV: IT Coordinator',
     fileName: 'CV_ATS_ITCoordinator_WesleySilva.pdf',
     description: 'IT Coordinator: squad and vendor coordination, ITIL/ITSM operations, DevSecOps compliance, data platforms.',
   },
 ];
+
+export const workFilters = [
+  { id: 'all', label: 'All work', labelPt: 'Tudo' },
+  { id: 'applied-ai', label: 'Applied AI', labelPt: 'IA aplicada' },
+  { id: 'delivery', label: 'Program delivery', labelPt: 'Entrega de programas' },
+  { id: 'data', label: 'Data platforms', labelPt: 'Plataformas de dados' },
+  { id: 'engineering', label: 'Engineering and operations', labelPt: 'Engenharia e operações' },
+  { id: 'founder', label: 'Founder', labelPt: 'Founder' },
+];
+
+// Same facts as the LinkedIn profile (source of truth) and the ATS CVs.
+export const resultsLedger = [
+  { period: 'Aug 2026 – present', what: 'Checkout transaction drop-offs in enterprise utility billing flows', result: '−20%', proof: 'project-applied-ai-journey-payments' },
+  { period: 'Aug 2026 – present', what: 'Feature definition and PRD delivery cycle time, with GenAI workflows', result: '−35%', proof: 'project-applied-ai-journey-payments' },
+  { period: 'Nov 2024 – Aug 2026', what: 'Payment flows a month on a Databricks/Spark lakehouse, at 100% transactional accuracy', result: 'R$500M+', proof: 'project-data-modernization' },
+  { period: 'Nov 2024 – Aug 2026', what: 'Security risk across 100+ applications in 6 months, 1,200+ vulnerabilities eliminated', result: '−90%', proof: 'project-security-compliance' },
+  { period: 'Apr 2021 – Nov 2024', what: 'SDLC delivery speed after the GitHub Copilot and GenAI rollout', result: 'up to +45%', proof: 'career' },
+  { period: 'Apr 2021 – Nov 2024', what: 'International squads synchronized in SAFe PI Planning', result: '5 squads, 35+ people', proof: 'career' },
+];
+
+export const focusRoles = [
+  {
+    id: 'applied-ai',
+    title: 'Applied AI Engineer',
+    summary: 'AI that ships on payments data: models, retrieval and agents grounded in real journeys.',
+    question: 'What has he built as an Applied AI Engineer?',
+    questionPt: 'O que ele construiu como Applied AI Engineer?',
+    points: [
+      { text: 'An LLM-based recommendation system that anticipates the customer journey, with 20% fewer checkout drop-offs.', proof: 'project-applied-ai-journey-payments' },
+      { text: 'Journey analytics on Databricks, Amplitude and Datadog to find where users drop off in B2B payment flows.', proof: 'project-applied-ai-journey-payments' },
+      { text: 'Retrieval and agents: the agent on this page answers only from my CV, with sources and guardrails.', proof: 'profile-agentic' },
+      { text: 'AI search and triage for LegalTech that cut the legal operation SLA by 12%.', proof: 'project-applied-ai' },
+      { text: 'TensorFlow.js labs for my postgraduate in AI Engineering: a recommender system and YOLO computer vision.', href: 'https://github.com/wesleyzilva/AppliedAIEngineer' },
+    ],
+  },
+  {
+    id: 'agentic-tpm',
+    title: 'Agentic TPM',
+    summary: 'Technical programs run with AI agents in the loop and people accountable for the outcome.',
+    question: 'What does he know about agentic delivery?',
+    questionPt: 'O que ele sabe sobre entrega agentic e IA?',
+    points: [
+      { text: 'SAFe PI Planning for 5 international squads (35+ people), aligned with C-level OKRs.', proof: 'career' },
+      { text: 'GitHub Copilot and GenAI rollout across engineering teams: up to 45% faster SDLC.', proof: 'career' },
+      { text: 'Agentic workflows with MCP and GenAI in discovery: 35% shorter feature definition and PRD cycles.', proof: 'project-applied-ai-journey-payments' },
+      { text: 'DevSecOps program across 100+ applications: 90% less security risk in 6 months.', proof: 'project-security-compliance' },
+      { text: 'Databricks/Spark lakehouse migration with MLOps: 100% transactional accuracy for R$500M+ a month.', proof: 'project-data-modernization' },
+    ],
+  },
+];
+
+export const education = [
+  { school: 'Centro Universitário Plínio Leite', program: 'Postgraduate in AI Engineering', period: 'Oct 2026 – 2027 (expected)' },
+  { school: 'Federal University of São Carlos (UFSCar)', program: 'Postgraduate in Software Engineering, Web, Java and Databases', period: '2018 – 2019' },
+  { school: 'Centro Universitário Central Paulista (UNICEP)', program: "Bachelor's Degree in Electrical Engineering", period: '2005 – 2011' },
+];
+
+export const languages = [
+  { name: 'English', level: 'Full professional' },
+  { name: 'Spanish', level: 'Elementary' },
+  { name: 'Chinese', level: 'Elementary' },
+  { name: 'Portuguese', level: 'Native' },
+];
+
+export const classicCvDownloads = [
+  { label: 'English', fileName: 'CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'Português', fileName: 'CV_PT_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'Español', fileName: 'CV_ES_WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'Français', fileName: 'CV_FR_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'العربية', fileName: 'CV_ARABIC_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: 'हिंदी', fileName: 'CV_HINDI_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+  { label: '中文', fileName: 'CV_CH_ WesleySilva_GlobalAgileDeliveryManager.pdf' },
+];
+
+export const contactLinks = {
+  email: 'wesley.zilva@gmail.com',
+  phone: '+5516997212966',
+  whatsapp: 'https://wa.me/5516997212966?text=Hi%20Wesley%2C%20I%20found%20your%20portfolio',
+  linkedin: 'https://www.linkedin.com/in/wesleyzilva/',
+  github: 'https://github.com/wesleyzilva',
+  loom: 'https://www.loom.com/share/3d9412b9affd42d4b438aa9bb0d58c21',
+  onganizator: 'https://wesleyzilva.github.io/ONGanizator/',
+  onganizatorCode: 'https://github.com/wesleyzilva/ONGanizator',
+};
