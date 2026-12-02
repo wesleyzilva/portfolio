@@ -58,18 +58,22 @@ test('QAWS is expanded into QA and AWS', () => {
   assert.deepEqual(tokenize('QAWS'), ['qa', 'aws']);
 });
 
+const AWS_EVIDENCE = (source) => source.id === 'project-cloud-migration' || source.id.startsWith('skills-cloud');
+
 test('"he know QAWS projects?" shows a match percentage and QA-adjacent evidence', async () => {
   const answer = await ask('he know QAWS projects?');
   assert.equal(answer.matchPercent, 75);
-  assert.match(answer.text, /^Yes, AWS/);
-  assert.ok(answer.sources.some((source) => source.id.startsWith('skills-cloud')));
+  assert.match(answer.text, /^Yes(,| for) AWS/);
+  assert.ok(answer.sources.some(AWS_EVIDENCE));
   assert.ok(answer.sources.some((source) => source.id === 'profile-quality'));
 });
 
-test('tool questions answer from the skills chunk with a yes and 100% match', async () => {
+test('tool questions answer with a yes, 100% match and the project where the tool was used', async () => {
   const answer = await ask('Does he know AWS?');
-  assert.match(answer.text, /^Yes, AWS/);
+  assert.match(answer.text, /^Yes/);
+  assert.match(answer.text, /AWS/);
   assert.equal(answer.matchPercent, 100);
+  assert.ok(AWS_EVIDENCE(answer.sources[0]), answer.sources[0].id);
 });
 
 test('"service now" resolves to ServiceNow in ITSM skills', async () => {

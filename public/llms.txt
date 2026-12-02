@@ -3,7 +3,7 @@
 > 14+ years leading global technical programs and 20+ mission-critical initiatives. Today: Applied AI Engineer for payments data, with AI & data products on Databricks and cloud.
 
 ## Executive Summary
-Wesley Gomes da Silva (Wesley Silva) is an Applied AI Engineer & Agentic TPM focused on payments data, with 14+ years managing global engineering squads and executing 20+ mission-critical initiatives across LATAM, the US, the UK, South Africa, and India. Since August 2026 he is Applied AI Engineer | Payments Data at Serasa Experian (Flexpag), leading data-driven discovery for high-volume B2B payment journeys and an LLM-based recommendation system. He also brings Agile delivery, PI Planning, enterprise cloud migrations, Databricks/Spark lakehouses, DevSecOps governance, AI-driven SDLC acceleration and hub integrations. He is Engineer & Founder of DataSocIAl and a Postgraduate student in AI Engineering.
+Wesley Gomes da Silva (Wesley Silva) is an Applied AI Engineer & Agentic TPM focused on payments data, with 14+ years managing global engineering squads and executing 20+ mission-critical initiatives across LATAM, the US, the UK, South Africa, and India. Since August 2026 he is Applied AI Engineer | Payments Data at Serasa Experian (Flexpag), leading data-driven discovery for high-volume B2B payment journeys and an LLM-based recommendation system. He also brings Agile delivery, PI Planning, enterprise cloud migrations, Databricks/Spark lakehouses, DevSecOps governance, AI-driven SDLC acceleration and hub integrations. He is Engineer & Founder of DataSocIAl and a Postgraduate student in AI Engineering. He has delivered 20+ projects and keeps 10 ready to present in an interview; his last four were a cloud migration, a data migration, a security program and, now, payments-journey data with AI agents and skills built inside the lakehouse, all in a post-M&A payments environment.
 
 ## Core Roles
 - Applied AI Engineer & Agentic TPM (current focus, payments data)
@@ -22,6 +22,13 @@ Wesley Gomes da Silva (Wesley Silva) is an Applied AI Engineer & Agentic TPM foc
 - **High-Volume Reliability:** Maintained 99.9% uptime in critical billing systems and monitored 80M+ daily transactions in 24/7 ITIL Level 3 operations.
 - **Fixed-Scope & Vendor Governance:** Structured vendor-to-internal insourcing frameworks across HR Tech, Legal Tech AI, and EdTech, eliminating vendor lock-in; cut third-party developer onboarding from 6 to 3 months with a RAG knowledge base.
 
+## Last Four Projects (of 20+)
+- **Now, payments-journey data:** AI agents and agent skills built inside the Databricks lakehouse ecosystem after the M&A, with 20% fewer checkout drop-offs.
+- **Security:** 90% less security risk, with 1,200+ vulnerabilities eliminated across 100+ applications in 6 months.
+- **Data migration:** legacy analytics to a Databricks/Spark lakehouse, with 100% transactional accuracy for R$500M+ a month in payment flows.
+- **Cloud migration:** AWS with Kubernetes and Terraform (infrastructure as code), in a post-acquisition program delivered in 1.5 years against a 2-year plan.
+- The portfolio shows the 10 projects he keeps ready to present, each with context, role, actions and results.
+
 ## Core Technical & Leadership Stack
 - **Applied AI:** LLM-based recommendation systems, model fine-tuning, agentic workflows, MCP (Model Context Protocol), RAG, TensorFlow.js, Claude, ChatGPT, Cursor, GitHub Copilot.
 - **Data & Analytics:** Databricks, Apache Spark, Data Lakehouse (Medallion Architecture), MLOps, Amplitude, Datadog, Dynatrace, Power BI.
@@ -30,9 +37,18 @@ Wesley Gomes da Silva (Wesley Silva) is an Applied AI Engineer & Agentic TPM foc
 - **Methodologies & Frameworks:** PSM III (Professional Scrum Master III), SAFe PI Planning, OKRs, Lean Six Sigma Yellow Belt, DORA metrics, ITIL.
 - **Languages & Frameworks:** Java, Spring Boot, .NET, Angular, JavaScript, TypeScript, Python, SQL, PL/SQL, REST APIs.
 
+## Hands-on (each technology with where it was used)
+- **Databricks, Spark SQL, Python:** maps friction and drop-offs in the payment-journey data on Databricks himself, and builds the AI agents and agent skills that run inside the lakehouse ecosystem.
+- **LLMs, RAG, MCP, agents:** connects agents to Databricks, Amplitude and Datadog through MCP; built #askToTPM, the agent on the portfolio (retrieval, job matching, optional on-device LLM). Code: https://github.com/wesleyzilva/portfolio/tree/main/src/chat
+- **AWS, Kubernetes, Terraform:** hands-on in the post-acquisition cloud migration (workloads on Kubernetes in AWS, infrastructure as code with Terraform, zero-downtime criteria and automated rollback).
+- **Veracode, Rapid7, Wiz, CI/CD:** built the DevSecOps guardrails and ran the remediation of 1,200+ vulnerabilities across 100+ applications.
+- **Java, Spring Boot, Angular, .NET:** five years as a full stack engineer on billing and CRM platforms (2016 – 2021); Certified Angular and JavaScript developer.
+- **Oracle, PL/SQL, Shell, Unix/Linux:** Shell Script and PL/SQL automation for OracleDB batch tuning on telecom BSS/OSS platforms (Amdocs, 2013 – 2016).
+- **Next.js, NestJS, TypeScript:** built ONGanizator end to end as founder of DataSocIAl. Code: https://github.com/wesleyzilva/ONGanizator
+
 ## Verified Enterprise History (from LinkedIn)
 - **Serasa Experian (10+ years):**
-  - *Applied AI Engineer | Payments Data (Aug 2026 – Present), Flexpag, Pato Branco, Brazil:* Key engineering projects for digital payments and billing, including a hub integration with a white-label frontend and client API integrations. Data-driven B2B payment journeys (Databricks, Amplitude, Datadog), an LLM-based recommendation system, 35% shorter PRD cycles and 20% fewer checkout drop-offs.
+  - *Applied AI Engineer | Payments Data (Aug 2026 – Present), Flexpag, Pato Branco, Brazil:* Key engineering projects for digital payments and billing, including a hub integration with a white-label frontend and client API integrations. AI agents and agent skills built inside the lakehouse ecosystem to evolve the payment-journey data after the M&A. Data-driven B2B payment journeys (Databricks, Amplitude, Datadog), an LLM-based recommendation system, 35% shorter PRD cycles and 20% fewer checkout drop-offs.
   - *IT Coordinator | Tech Project Manager (Nov 2024 – Aug 2026), Flexpag, Recife, Brazil:* DevSecOps governance, cybersecurity remediation and an AWS cloud migration with Kubernetes and Terraform; legacy to Databricks migration with MLOps.
   - *Agile Delivery Manager (Apr 2021 – Nov 2024), Shared Services, São Carlos, Brazil:* Global delivery across the UK, the US and LATAM: SAFe PI Planning for 5 squads, GitHub Copilot and GenAI rollout, Customer Success portals, 24/7 billing operations, fixed-scope Legal Tech AI and HR platforms.
   - *Full Stack Engineer (Mar 2016 – Apr 2021), São Carlos, Brazil:* Full-stack Java/Spring/cloud and mainframe modernization for billing and CRM platforms, 24/7 L3 support, vendor-to-internal insourcing.

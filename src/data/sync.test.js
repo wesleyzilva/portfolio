@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { chronologyEntries, projectCards } from './cvData.js';
+import { chronologyEntries, lastFourProjects, projectCards } from './cvData.js';
 import { knowledgeBase } from '../chat/knowledge.js';
 import { askAgent } from '../chat/agent.js';
 
@@ -26,6 +26,7 @@ const SEARCH_TERMS = [
   'Kubernetes',
   'Terraform',
   'PSM III',
+  'Hands-on',
 ];
 
 const ats = fs.readFileSync('scripts/cv/generate_ats_cvs.py', 'utf8');
@@ -55,9 +56,18 @@ test('the headline is the same on the page, in llms.txt and on the ATS CV', () =
 
 test('the payments data project leads the portfolio and cards are numbered in order', () => {
   assert.equal(projectCards[0].id, 'applied-ai-journey-payments');
+  // The 10 projects ready to present come first, the last four leading.
+  assert.equal(projectCards.filter((project) => project.featured).length, 10);
+  assert.ok(projectCards.slice(0, 10).every((project) => project.featured));
+  assert.deepEqual(lastFourProjects.map((row) => row.id), projectCards.slice(0, 4).map((project) => project.id));
   projectCards.forEach((project, index) => {
     assert.equal(project.number, String(index + 1).padStart(2, '0'), project.id);
   });
+});
+
+test('#askToTPM talks about Wesley in the third person, also on the hands-on lines', () => {
+  const handsOnChunk = knowledgeBase.find((chunk) => chunk.id === 'profile-hands-on');
+  handsOnChunk.bullets.forEach((line) => assert.doesNotMatch(line, /\b(I|my|myself)\b/, line));
 });
 
 test('every interviewer search term has evidence in llms.txt and in the chat knowledge base', () => {
@@ -74,6 +84,10 @@ test('the chat answers the headline questions from the matching evidence', async
     ['What has he done with payments data?', ['project-applied-ai-journey-payments', 'profile-current-role']],
     ['Is he a founder?', ['brand-datasocial', 'project-datasocial-onganizator']],
     ['What does he do currently?', ['profile-current-role']],
+    ['How hands-on is he with the technologies he lists?', ['profile-hands-on', 'story-technical-depth']],
+    ['What were his last four projects?', ['profile-projects']],
+    ['Quais foram os últimos quatro projetos dele?', ['profile-projects']],
+    ['Does he know Terraform and Kubernetes?', ['project-cloud-migration', 'profile-hands-on', 'skills-cloud-infrastructure']],
   ];
   for (const [question, expected] of cases) {
     const answer = await askAgent(question, { latency: 0 });
