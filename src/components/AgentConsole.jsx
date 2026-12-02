@@ -22,8 +22,8 @@ const SAMPLE_JOB = `Applied AI Engineer, Payments
 
 const COPY = {
   en: {
-    title: 'Ask my agent',
-    hint: 'It answers only from my CV and project cards. Anything it cannot back up is marked to discuss, never invented.',
+    title: '#askToTPM',
+    hint: 'My agent answers only from my CV and project cards. Anything it cannot back up is marked to discuss, never invented.',
     inputLabel: 'Your question or job description',
     placeholderAsk: 'Ask about my work, or paste a job description to check the fit',
     placeholderMatch: 'Paste the job description. One requirement per line works best.',
@@ -41,7 +41,7 @@ const COPY = {
       { id: 'cv', label: 'Get the CV', question: 'Can I get an updated CV in ATS format?' },
     ],
     stepNames: { plan: 'Plan', retrieve: 'Retrieve', verify: 'Verify', answer: 'Answer' },
-    traceLabel: 'What the agent did',
+    traceLabel: 'What #askToTPM did',
     example: 'Example question',
     youAsked: 'You asked',
     covers: (percent) => `Your question is ${percent}% covered by the CV. Adjacent experience counts half.`,
@@ -62,7 +62,7 @@ const COPY = {
     noRequirements: 'I could not find requirements in that text. Paste the responsibilities and requirements of the job, one per line.',
     language: 'Language',
     llm: 'Phrase answers with an on-device LLM (WebGPU, downloads a small model the first time)',
-    error: 'The agent could not finish that search. Try again, or email me at wesley.zilva@gmail.com.',
+    error: '#askToTPM could not finish that search. Try again, or email me at wesley.zilva@gmail.com.',
     trace: {
       planAsk: (terms) => (terms.length ? `Looked for ${terms.join(', ')}` : 'Read the question'),
       planMatch: (count) => `Split the post into ${count} requirements`,
@@ -75,8 +75,8 @@ const COPY = {
     },
   },
   pt: {
-    title: 'Pergunte ao meu agente',
-    hint: 'Ele responde só com base no meu CV e nos projetos. O que não tiver evidência aparece como para conversar, nunca inventado.',
+    title: '#askToTPM',
+    hint: 'Meu agente responde só com base no meu CV e nos projetos. O que não tiver evidência aparece como para conversar, nunca inventado.',
     inputLabel: 'Sua pergunta ou descrição da vaga',
     placeholderAsk: 'Pergunte sobre o meu trabalho, ou cole a descrição de uma vaga para ver a aderência',
     placeholderMatch: 'Cole a descrição da vaga. Um requisito por linha funciona melhor.',
@@ -94,7 +94,7 @@ const COPY = {
       { id: 'cv', label: 'Baixar o CV', question: 'Posso baixar o CV atualizado em formato ATS?' },
     ],
     stepNames: { plan: 'Planejar', retrieve: 'Buscar', verify: 'Verificar', answer: 'Responder' },
-    traceLabel: 'O que o agente fez',
+    traceLabel: 'O que o #askToTPM fez',
     example: 'Pergunta de exemplo',
     youAsked: 'Você perguntou',
     covers: (percent) => `O CV cobre ${percent}% da sua pergunta. Experiência próxima conta metade.`,
@@ -115,7 +115,7 @@ const COPY = {
     noRequirements: 'Não encontrei requisitos nesse texto. Cole as responsabilidades e os requisitos da vaga, um por linha.',
     language: 'Idioma',
     llm: 'Redigir respostas com um LLM no navegador (WebGPU, baixa um modelo pequeno na primeira vez)',
-    error: 'O agente não conseguiu concluir a busca. Tente de novo ou escreva para wesley.zilva@gmail.com.',
+    error: 'O #askToTPM não conseguiu concluir a busca. Tente de novo ou escreva para wesley.zilva@gmail.com.',
     trace: {
       planAsk: (terms) => (terms.length ? `Procurou ${terms.join(', ')}` : 'Leu a pergunta'),
       planMatch: (count) => `Dividiu a vaga em ${count} requisitos`,
@@ -421,7 +421,7 @@ function AgentConsole({ lang, onLangChange, onOpenSource, onTrack, request }) {
     runAsk(mission.question);
   };
 
-  // Questions sent from elsewhere on the page ("Ask the agent about this").
+  // Questions sent from elsewhere on the page ("Ask #askToTPM about this").
   React.useEffect(() => {
     if (!request) return;
     rootRef.current?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });

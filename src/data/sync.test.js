@@ -13,6 +13,7 @@ const HEADLINE = 'Applied AI Engineer & Agentic TPM';
 
 // Terms interviewers search for. Each one needs evidence the chat can retrieve and a line in llms.txt.
 const SEARCH_TERMS = [
+  '#askToTPM',
   'Agentic TPM',
   'TPM',
   'Applied AI Engineer',

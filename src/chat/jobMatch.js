@@ -109,6 +109,7 @@ export const summarizeMatch = (result, { lang = 'en', siteUrl = 'https://wesleyz
     '',
     `${isPt ? 'CV recomendado' : 'Recommended CV'}: ${result.cv.label} (${siteUrl}${encodeURIComponent(result.cv.fileName)})`,
     `${isPt ? 'Portfólio' : 'Portfolio'}: ${siteUrl}`,
+    `${isPt ? 'Verificado com o #askToTPM' : 'Checked with #askToTPM'}: ${siteUrl}#askToTPM`,
     'Contact: wesley.zilva@gmail.com',
   ];
   return lines.join('\n');

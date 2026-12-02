@@ -41,7 +41,7 @@ const targetForSource = (id) => {
 };
 
 const NAV = [
-  { id: 'agent', label: 'Agent' },
+  { id: 'agent', label: '#askToTPM' },
   { id: 'results', label: 'Results' },
   { id: 'work', label: 'Work' },
   { id: 'career', label: 'Career' },
@@ -90,7 +90,7 @@ function App() {
 
   return (
     <>
-      <a className="skip-link" href="#agent">Skip to the agent</a>
+      <a className="skip-link" href="#agent">Skip to #askToTPM</a>
 
       <header className="site-header">
         <a className="wordmark" href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }); }}>
@@ -127,6 +127,8 @@ function App() {
             </div>
           </div>
           </div>
+          {/* #askToTPM is the agent's name on LinkedIn posts; …/portfolio/#askToTPM lands here. */}
+          <span id="askToTPM" className="anchor-alias" aria-hidden="true" />
           <AgentConsole lang={lang} onLangChange={setLang} onOpenSource={openSource} onTrack={trackEvent} request={agentRequest} />
         </section>
 
@@ -182,7 +184,7 @@ function App() {
                   ))}
                 </ul>
                 <button type="button" className="button" onClick={() => askAgentAbout(lang === 'pt' ? role.questionPt : role.question)}>
-                  Ask the agent about this
+                  Ask #askToTPM about this
                 </button>
               </article>
             ))}
@@ -193,7 +195,7 @@ function App() {
           <span id="portfolio" className="anchor-alias" aria-hidden="true" />
           <div className="section-head">
             <h2 id="work-title">Work</h2>
-            <p className="section-lede">{projectCards.length} case studies with context, role, actions and results. The numbers match my CV and the agent.</p>
+            <p className="section-lede">{projectCards.length} case studies with context, role, actions and results. The numbers match my CV and #askToTPM.</p>
           </div>
           <div className="filters" role="group" aria-label="Filter work">
             {workFilters.map((item) => {
@@ -245,7 +247,7 @@ function App() {
                         </div>
                       </div>
                       <p className="work-tags">{project.tags.join(', ')}. Location: {project.location.join(', ')}. Evidence: {project.status.toLowerCase()}.</p>
-                      <button type="button" className="button" onClick={() => askAgentAbout(`Tell me about ${project.title}`)}>Ask the agent about this project</button>
+                      <button type="button" className="button" onClick={() => askAgentAbout(`Tell me about ${project.title}`)}>Ask #askToTPM about this project</button>
                     </div>
                   ) : null}
                 </li>
@@ -380,7 +382,7 @@ function App() {
 
       <footer className="site-footer">
         <p>
-          The agent on this page runs in your browser and answers from my CV and project data.{' '}
+          #askToTPM, the agent on this page, runs in your browser and answers from my CV and project data.{' '}
           <a href={`${import.meta.env.BASE_URL}llms.txt`}>Machine-readable profile</a>.{' '}
           <a href={SITE_SOURCE} target="_blank" rel="noreferrer">Source on GitHub</a>.
         </p>

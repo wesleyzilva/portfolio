@@ -385,7 +385,7 @@ const recruiterChunks = [
       'AI for LegalTech: smart search and triage workflow that cut legal operation SLA by 12%.',
       'Payments data results: 20% fewer checkout drop-offs and 35% shorter feature definition and PRD cycles.',
       'Local AI (RAG) assistant over Confluence docs: onboarding of 150+ third-party developers dropped from 6 to 3 months.',
-      'This chat (#askToTPM_agentic): a CV-grounded Q&A prototype built with React and Vite, designed to swap in a real RAG backend.',
+      'This agent (#askToTPM): answers from the CV with sources and checks job descriptions requirement by requirement; built with React and Vite, designed to swap in a real RAG backend.',
       'Building the LatAm.AIgile brand: agent-powered project delivery with a people-first focus.',
     ],
     maxBullets: 8,

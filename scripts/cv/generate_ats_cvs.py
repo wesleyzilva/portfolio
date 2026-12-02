@@ -189,7 +189,7 @@ CVS = [
         ],
         "projects": [
             "DataSocIAl (Engineer & Founder, 2025 - Present): ONGanizator, a social-impact governance and fundraising platform (Next.js, NestJS). Live MVP: wesleyzilva.github.io/ONGanizator",
-            "AI portfolio chat (#askToTPM_agentic): CV-grounded Q&A prototype that offers this CV for download (React, Vite).",
+            "#askToTPM: CV-grounded agent on my portfolio that answers with sources and checks job descriptions (React, Vite).",
             "AppliedAIEngineer: AI Engineering postgraduate labs in TensorFlow.js (recommender system, YOLO computer vision).",
         ],
     },
