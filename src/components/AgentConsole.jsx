@@ -194,6 +194,8 @@ const VISIBLE_POINTS = 4;
 
 function AnswerView({ c, run, onAsk, onOpenSource, onDownload, busy }) {
   const answer = run.result;
+  // CV buttons speak the language of the answer, so a question in Portuguese gets "Baixar…" even with the console in English.
+  const said = COPY[answer.lang] ?? c;
   const stems = answer.trace?.highlight ?? [];
   const [expanded, setExpanded] = React.useState(false);
   const points = answer.bullets ?? [];
@@ -209,14 +211,14 @@ function AnswerView({ c, run, onAsk, onOpenSource, onDownload, busy }) {
         <div className="answer-downloads">
           {answer.downloads.map((cv) => (
             <a key={cv.fileName} className="button button-primary" href={cvHref(cv.fileName)} download onClick={() => onDownload(cv, 'agent')}>
-              {c.downloadCv(cv.label)}
+              {said.downloadCv(cv.label)}
             </a>
           ))}
         </div>
       ) : null}
       {answer.alsoIn?.length ? (
         <div className="answer-row">
-          <span className="answer-row-label">{c.alsoIn}</span>
+          <span className="answer-row-label">{said.alsoIn}</span>
           <div className="answer-row-items">
             {answer.alsoIn.map((cv) => (
               <a
@@ -225,7 +227,7 @@ function AnswerView({ c, run, onAsk, onOpenSource, onDownload, busy }) {
                 href={cvHref(cv.fileName)}
                 download
                 lang={cv.lang}
-                aria-label={c.downloadCv(cv.label)}
+                aria-label={said.downloadCv(cv.label)}
                 onClick={() => onDownload(cv, 'agent_also_in')}
               >
                 {cv.language}
