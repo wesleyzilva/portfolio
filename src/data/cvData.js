@@ -330,7 +330,7 @@ export const skillGroups = [
   {
     title: 'Cloud & Infrastructure (PM Level)',
     description: 'Platform governance and delivery readiness on enterprise-grade cloud environments.',
-    items: ['AWS', 'Azure', 'GCP', 'Docker / Kubernetes'],
+    items: ['AWS', 'Azure', 'GCP', 'Docker / Kubernetes', 'Terraform'],
   },
   {
     title: 'Security, Compliance & Governance',
@@ -367,7 +367,7 @@ export const chronologyEntries = [
     year: 'Nov 2024 – Aug 2026',
     title: 'IT Coordinator | Tech Project Manager',
     company: 'Serasa Experian (Flexpag) · Recife, Brazil',
-    text: 'A DevSecOps guardrail framework across 100+ applications with Veracode, Rapid7 and Wiz that cut security risk by 90% by eliminating 1,200+ vulnerabilities in 6 months (PCI-DSS, LGPD), within a cybersecurity remediation and AWS cloud migration; and a legacy-to-Databricks/Spark migration with MLOps delivering 100% transactional accuracy for R$500M+ per month under BACEN and FEBRABAN rules.',
+    text: 'A DevSecOps guardrail framework across 100+ applications with Veracode, Rapid7 and Wiz that cut security risk by 90% by eliminating 1,200+ vulnerabilities in 6 months (PCI-DSS, LGPD), within a cybersecurity remediation and an AWS cloud migration with Kubernetes and Terraform (infrastructure as code); and a legacy-to-Databricks/Spark migration with MLOps delivering 100% transactional accuracy for R$500M+ per month under BACEN and FEBRABAN rules.',
   },
   {
     year: 'Apr 2021 – Nov 2024',

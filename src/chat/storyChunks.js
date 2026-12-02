@@ -48,12 +48,12 @@ export const storyChunks = [
     lead: 'Wesley turned an unstructured M&A integration into a plan with three fronts, rigorous deadlines and measurable progress.',
     bullets: [
       'Situation: after the acquisition, cybersecurity, cloud migration and data all needed to move at once, with ambiguity on scope.',
-      'Action: structured 3 workstreams (cybersecurity, cloud migration and data), used agile processes to measure throughput and kept deadlines realistic.',
+      'Action: structured 3 workstreams (cybersecurity, an AWS cloud migration with Kubernetes and Terraform, and data), used agile processes to measure throughput and kept deadlines realistic.',
       'Result: 1200 to 300 vulnerabilities and the full program delivered in 1.5 years against a 2-year plan.',
       'Principles: Deliver Results and Are Right, A Lot, with realistic deadlines and tangible numbers.',
     ],
     maxBullets: 4,
-    keywords: 'complex program end to end ambiguity ambiguous unstructured m&a merger acquisition cloud migration cybersecurity data workstreams fronts deadlines milestones dependencies throughput progress leadership communicate delivered early ahead schedule plan',
+    keywords: 'complex program end to end ambiguity ambiguous unstructured m&a merger acquisition cloud migration aws kubernetes terraform infrastructure code iac cybersecurity data workstreams fronts deadlines milestones dependencies throughput progress leadership communicate delivered early ahead schedule plan',
   },
   {
     id: 'story-ai-adoption',

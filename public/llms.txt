@@ -25,7 +25,7 @@ Wesley Gomes da Silva (Wesley Silva) is an Applied AI Engineer & Agentic TPM foc
 ## Core Technical & Leadership Stack
 - **Applied AI:** LLM-based recommendation systems, model fine-tuning, agentic workflows, MCP (Model Context Protocol), RAG, TensorFlow.js, Claude, ChatGPT, Cursor, GitHub Copilot.
 - **Data & Analytics:** Databricks, Apache Spark, Data Lakehouse (Medallion Architecture), MLOps, Amplitude, Datadog, Dynatrace, Power BI.
-- **Architecture & Cloud:** AWS, Azure, GCP, Cloud Native Microservices, Kafka, Backend-for-Frontend (BFF), Docker, Kubernetes.
+- **Architecture & Cloud:** AWS, Kubernetes, Terraform (infrastructure as code), Azure, GCP, Cloud Native Microservices, Kafka, Backend-for-Frontend (BFF), Docker.
 - **Security & Compliance:** Veracode, Rapid7, Wiz, Checkmarx, PCI-DSS, LGPD, BACEN, FEBRABAN.
 - **Methodologies & Frameworks:** PSM III (Professional Scrum Master III), SAFe PI Planning, OKRs, Lean Six Sigma Yellow Belt, DORA metrics, ITIL.
 - **Languages & Frameworks:** Java, Spring Boot, .NET, Angular, JavaScript, TypeScript, Python, SQL, PL/SQL, REST APIs.
@@ -33,7 +33,7 @@ Wesley Gomes da Silva (Wesley Silva) is an Applied AI Engineer & Agentic TPM foc
 ## Verified Enterprise History (from LinkedIn)
 - **Serasa Experian (10+ years):**
   - *Applied AI Engineer | Payments Data (Aug 2026 – Present), Flexpag, Pato Branco, Brazil:* Key engineering projects for digital payments and billing, including a hub integration with a white-label frontend and client API integrations. Data-driven B2B payment journeys (Databricks, Amplitude, Datadog), an LLM-based recommendation system, 35% shorter PRD cycles and 20% fewer checkout drop-offs.
-  - *IT Coordinator | Tech Project Manager (Nov 2024 – Aug 2026), Flexpag, Recife, Brazil:* DevSecOps governance, cybersecurity remediation and AWS cloud migration; legacy to Databricks migration with MLOps.
+  - *IT Coordinator | Tech Project Manager (Nov 2024 – Aug 2026), Flexpag, Recife, Brazil:* DevSecOps governance, cybersecurity remediation and an AWS cloud migration with Kubernetes and Terraform; legacy to Databricks migration with MLOps.
   - *Agile Delivery Manager (Apr 2021 – Nov 2024), Shared Services, São Carlos, Brazil:* Global delivery across the UK, the US and LATAM: SAFe PI Planning for 5 squads, GitHub Copilot and GenAI rollout, Customer Success portals, 24/7 billing operations, fixed-scope Legal Tech AI and HR platforms.
   - *Full Stack Engineer (Mar 2016 – Apr 2021), São Carlos, Brazil:* Full-stack Java/Spring/cloud and mainframe modernization for billing and CRM platforms, 24/7 L3 support, vendor-to-internal insourcing.
 - **Amdocs:** *Technical Support Specialist (Jul 2013 – Mar 2016):* Global Tier 2/3 support and database tuning for telecom BSS/OSS platforms with hubs in India and the US.
