@@ -55,6 +55,8 @@ const COPY = {
     morePoints: (count) => `Show all ${count} points`,
     fewerPoints: 'Show fewer points',
     downloadCv: (label) => `Download ${label} (PDF)`,
+    alsoIn: 'Also in',
+    cvIn: (cvLang) => (cvLang === 'pt' ? 'CV in Portuguese' : 'CV in English'),
     matchHeadline: (evidence, total) => `${evidence} of ${total} requirements have direct evidence in my CV`,
     coverage: (counts) => `${counts.evidence} with evidence, ${counts.adjacent} adjacent, ${counts.discuss} to discuss`,
     fit: (overall, counts) => `${overall}% overall fit: ${counts.evidence} with evidence, ${counts.adjacent} adjacent, ${counts.discuss} to discuss. Adjacent experience counts half.`,
@@ -116,6 +118,8 @@ const COPY = {
     morePoints: (count) => `Mostrar os ${count} pontos`,
     fewerPoints: 'Mostrar menos pontos',
     downloadCv: (label) => `Baixar ${label} (PDF)`,
+    alsoIn: 'Também em',
+    cvIn: (cvLang) => (cvLang === 'pt' ? 'CV em português' : 'CV em inglês'),
     matchHeadline: (evidence, total) => `${evidence} de ${total} requisitos têm evidência direta no meu CV`,
     coverage: (counts) => `${counts.evidence} com evidência, ${counts.adjacent} próximos, ${counts.discuss} para conversar`,
     fit: (overall, counts) => `Aderência geral de ${overall}%: ${counts.evidence} com evidência, ${counts.adjacent} próximos, ${counts.discuss} para conversar. Experiência próxima conta metade.`,
@@ -204,10 +208,30 @@ function AnswerView({ c, run, onAsk, onOpenSource, onDownload, busy }) {
       {answer.downloads?.length ? (
         <div className="answer-downloads">
           {answer.downloads.map((cv) => (
-            <a key={cv.id} className="button button-primary" href={cvHref(cv.fileName)} download onClick={() => onDownload(cv, 'agent')}>
+            <a key={cv.fileName} className="button button-primary" href={cvHref(cv.fileName)} download onClick={() => onDownload(cv, 'agent')}>
               {c.downloadCv(cv.label)}
             </a>
           ))}
+        </div>
+      ) : null}
+      {answer.alsoIn?.length ? (
+        <div className="answer-row">
+          <span className="answer-row-label">{c.alsoIn}</span>
+          <div className="answer-row-items">
+            {answer.alsoIn.map((cv) => (
+              <a
+                key={cv.fileName}
+                className="link-button"
+                href={cvHref(cv.fileName)}
+                download
+                lang={cv.lang}
+                aria-label={c.downloadCv(cv.label)}
+                onClick={() => onDownload(cv, 'agent_also_in')}
+              >
+                {cv.language}
+              </a>
+            ))}
+          </div>
         </div>
       ) : null}
       {points.length ? (
@@ -325,8 +349,13 @@ function MatchView({ c, lang, run, onOpenSource, onDownload, onTrack }) {
       </ul>
       <div className="match-actions">
         <a className="button button-primary" href={cvHref(result.cv.fileName)} download onClick={() => onDownload(result.cv, 'job_match')}>
-          {c.downloadCv(result.cv.label)}
+          {c.downloadCv(lang === 'pt' ? result.cv.labelPt : result.cv.label)}
         </a>
+        {result.cvAlt ? (
+          <a className="button" href={cvHref(result.cvAlt.fileName)} download lang={result.cvAlt.lang} onClick={() => onDownload(result.cvAlt, 'job_match_alt')}>
+            {c.cvIn(result.cvAlt.lang)}
+          </a>
+        ) : null}
         <button type="button" className="button" onClick={copy} aria-live="polite">{copied ? c.copied : c.copy}</button>
         <a className="button" href={mailto} onClick={() => onTrack('external_link_click', { link_label: 'Email about role', link_url: 'mailto', section: 'job_match' })}>
           {c.emailRole}
@@ -456,6 +485,7 @@ export function useAgentSession({ lang, onTrack }) {
         overall: result.overall ?? -1,
         evidence: result.counts.evidence,
         cv: result.cv.id,
+        cv_lang: result.cv.lang,
         sample,
         surface,
         lang,
@@ -483,7 +513,7 @@ function AgentConsole({ session, lang, onLangChange, onOpenSource, onTrack, vari
   const hasRun = Boolean(run || busy || failed);
 
   const onDownload = React.useCallback((cv, section) => {
-    onTrack('cv_download_click', { cv_language: cv.label, cv_file: cv.fileName, section });
+    onTrack('cv_download_click', { cv_language: cv.lang ?? cv.label, cv_file: cv.fileName, section });
   }, [onTrack]);
 
   const submit = (event) => {

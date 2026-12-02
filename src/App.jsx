@@ -2,11 +2,12 @@ import React from 'react';
 
 import AgentConsole, { AgentPanel, cvHref, useAgentSession } from './components/AgentConsole.jsx';
 import {
-  atsCvDownloads,
   certifications,
   chronologyEntries,
-  classicCvDownloads,
   contactLinks,
+  cvFiles,
+  cvFor,
+  cvLanguages,
   education,
   focusRoles,
   handsOn,
@@ -21,7 +22,11 @@ import {
 
 const SITE_SOURCE = 'https://github.com/wesleyzilva/portfolio';
 const founderCard = projectCards.find((project) => project.id === 'datasocial-onganizator');
-const primaryCv = atsCvDownloads.find((cv) => cv.id === 'agentic-tpm') ?? atsCvDownloads[0];
+// English and Portuguese carry both CV profiles; the other languages carry the Applied AI Engineer & Agentic TPM CV.
+const MAIN_CV_LANGUAGES = ['en', 'pt'];
+const otherCvLanguages = cvLanguages.filter((item) => !MAIN_CV_LANGUAGES.includes(item.lang));
+const otherCvs = otherCvLanguages.map((item) => cvFor(item.lang));
+const otherCvNames = `${otherCvLanguages.slice(0, -1).map((item) => item.name).join(', ')} and ${otherCvLanguages.at(-1).name}`;
 // Sets the parts of a line wrapped in **…** in bold.
 const withBold = (text) => text.split('**').map((part, index) => (index % 2 ? <strong key={part}>{part}</strong> : part));
 const emailHref = `mailto:${contactLinks.email}?subject=${encodeURIComponent('Role for Wesley Silva')}`;
@@ -162,7 +167,11 @@ function App() {
   const askAgentAbout = (question, trigger) => openPanel(trigger, question);
 
   const trackLink = (label, url, section) => trackEvent('external_link_click', { link_label: label, link_url: url, section });
-  const trackCv = (cv, section) => trackEvent('cv_download_click', { cv_language: cv.label, cv_file: cv.fileName, section });
+  const trackCv = (cv, section) => trackEvent('cv_download_click', { cv_language: cv.lang, cv_profile: cv.id, cv_file: cv.fileName, section });
+  // The CV buttons follow the language picked in #askToTPM; the other main language stays one link away.
+  const primaryCv = cvFor(lang === 'pt' ? 'pt' : 'en');
+  const secondCv = cvFor(lang === 'pt' ? 'en' : 'pt');
+  const downloadLabel = lang === 'pt' ? 'Baixar CV' : 'Download CV';
 
   const visibleProjects = filter === 'all' ? projectCards : projectCards.filter((project) => project.focus.includes(filter));
 
@@ -231,7 +240,7 @@ function App() {
             </a>
           ))}
         </nav>
-        <a className="button button-small" href={cvHref(primaryCv.fileName)} download onClick={() => trackCv(primaryCv, 'header')}>Download CV</a>
+        <a className="button button-small" href={cvHref(primaryCv.fileName)} download lang={primaryCv.lang} onClick={() => trackCv(primaryCv, 'header')}>{downloadLabel}</a>
       </header>
 
       <main id="top">
@@ -249,9 +258,12 @@ function App() {
                   PSM III, remote from Brazil (UTC−3), open to nearshore, offshore and international roles.
                 </p>
                 <div className="hero-actions">
-                  <a className="button button-primary" href={cvHref(primaryCv.fileName)} download onClick={() => trackCv(primaryCv, 'hero')}>Download CV</a>
+                  <a className="button button-primary" href={cvHref(primaryCv.fileName)} download lang={primaryCv.lang} onClick={() => trackCv(primaryCv, 'hero')}>{downloadLabel}</a>
                   <button type="button" className="button button-agent" onClick={() => startFitCheck('hero')}>Check my fit with #askToTPM</button>
                   <span className="hero-links">
+                    <a href={cvHref(secondCv.fileName)} download lang={secondCv.lang} onClick={() => trackCv(secondCv, 'hero')}>
+                      {secondCv.lang === 'pt' ? 'CV em português' : 'CV in English'}
+                    </a>
                     <a href={emailHref} onClick={() => trackLink('Email', 'mailto', 'hero')}>Email me</a>
                     <a href={contactLinks.linkedin} target="_blank" rel="noreferrer" onClick={() => trackLink('LinkedIn', contactLinks.linkedin, 'hero')}>LinkedIn</a>
                   </span>
@@ -513,27 +525,37 @@ function App() {
             <li><a href={contactLinks.github} target="_blank" rel="noreferrer" onClick={() => trackLink('GitHub', contactLinks.github, 'contact')}>GitHub</a></li>
             <li><a href={contactLinks.loom} target="_blank" rel="noreferrer" onClick={() => trackEvent('loom_video_intent', { video_title: 'Introduction', section: 'contact' })}>Video introduction on Loom</a></li>
           </ul>
-          <div className="cv-grid">
-            <div>
-              <h3>CVs for applicant tracking systems</h3>
-              <ul className="plain-list">
-                {atsCvDownloads.map((cv) => (
-                  <li key={cv.id}>
-                    <a href={cvHref(cv.fileName)} download onClick={() => trackCv(cv, 'contact')}>{cv.label} (PDF)</a>
-                    <span>{cv.description}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3>Classic CV in {classicCvDownloads.length} languages</h3>
-              <ul className="cv-languages">
-                {classicCvDownloads.map((cv) => (
-                  <li key={cv.fileName}>
-                    <a href={cvHref(cv.fileName)} download onClick={() => trackCv(cv, 'contact')}>{cv.label}</a>
-                  </li>
-                ))}
-              </ul>
+          <div className="cv-block">
+            <h3>Download my CV</h3>
+            <p className="cv-note">
+              Harvard format, ready for applicant tracking systems: one column, standard sections, plain text, 2 pages,
+              with the same roles, dates and numbers as this page and LinkedIn.
+            </p>
+            <div className="cv-grid">
+              {MAIN_CV_LANGUAGES.map((cvLang) => (
+                <div key={cvLang} lang={cvLang}>
+                  <h4>{cvLang === 'pt' ? 'Em português' : 'In English'}</h4>
+                  <ul className="plain-list">
+                    {cvFiles.filter((cv) => cv.lang === cvLang).map((cv) => (
+                      <li key={cv.fileName}>
+                        <a href={cvHref(cv.fileName)} download onClick={() => trackCv(cv, 'contact')}>{cv.title} (PDF)</a>
+                        <span>{cv.description}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <div>
+                <h4>Also in</h4>
+                <ul className="cv-languages">
+                  {otherCvs.map((cv) => (
+                    <li key={cv.fileName}>
+                      <a href={cvHref(cv.fileName)} download lang={cv.lang} onClick={() => trackCv(cv, 'contact')}>{cv.language}</a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="cv-note">{otherCvs[0].title} CV, the same content in {otherCvNames}.</p>
+              </div>
             </div>
           </div>
         </section>

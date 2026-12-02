@@ -1,5 +1,6 @@
 // src/chat/agent.js
-import { canonicalNames, cvDownloadOptions, followUpsFor, knowledgeBase, suggestedQuestions } from './knowledge.js';
+import { canonicalNames, followUpsFor, knowledgeBase, suggestedQuestions } from './knowledge.js';
+import { cvCoverage, cvFor, cvLanguages } from '../data/cvData.js';
 
 export const AGENT_NAME = '#askToTPM';
 
@@ -138,7 +139,18 @@ const SYNONYMS = {
 
 const GREETING = /^\s*(hi|hello|hey|hola|oi|olá|ola|bom dia|boa tarde|boa noite|good (morning|afternoon|evening))\b[\s!.,?]*$/i;
 const THANKS = /^\s*(thanks|thank you|thx|cheers|great,? thanks|obrigado|obrigada|valeu|muito obrigado)\b[\s!.,?]*$/i;
-const CV_REQUEST = /\b(cv|resume|résumé|curriculum|curriculo|currículo|ats)\b/i;
+// "CV", "resume" and their translations. \b only knows ASCII letters, so accented words and other scripts stand alone.
+const CV_REQUEST = /\b(cvs?|resumes?|curriculum|curriculo|ats)\b|résumé|currículo|currículum|hoja de vida|简历|履历|السيرة الذاتية|سيرة ذاتية|बायोडाटा|रिज़्यूमे|रिज्यूमे|सीवी/i;
+// A language or a script named in a CV request; matched without accents.
+const CV_LANGUAGE_CUES = [
+  ['en', /\b(english|ingles|anglais)\b/],
+  ['pt', /\b(portuguese|portugues|portugais|brazilian portuguese)\b/],
+  ['es', /\b(spanish|espanol|espanhol|espagnol|castellano)\b|hoja de vida/],
+  ['fr', /\b(french|frances|francais)\b/],
+  ['zh', /\b(chinese|mandarin|chines|chino|chinois|mandarim)\b|[\u4e00-\u9fff]/],
+  ['ar', /\b(arabic|arabe)\b|[\u0600-\u06ff]/],
+  ['hi', /\bhindi\b|[\u0900-\u097f]/],
+];
 const IT_ROLE = /\bit (coordinator|manager|coordination)\b|coordinator|coordenador|itil|itsm|operations|service desk/i;
 
 const YES_NO_START = /^\s*(does|do|did|has|have|had|is|are|was|can|could|will|would|ele|tem|teve|sabe|conhece|ja|já|pode|foi|é)\b/i;
@@ -357,29 +369,49 @@ const findAdjacent = (term, excludedIds) => {
   return best?.chunk ?? null;
 };
 
+// The CV language a request asks for: the first language or script it names, then the language of the answer.
+export const cvLanguageFor = (question, isPt = false) => {
+  const text = stripAccents(question.toLowerCase());
+  const named = CV_LANGUAGE_CUES
+    .map(([lang, pattern]) => ({ lang, index: text.search(pattern) }))
+    .filter((cue) => cue.index >= 0)
+    .sort((a, b) => a.index - b.index)[0];
+  return named?.lang ?? (isPt ? 'pt' : 'en');
+};
+
 const cvAnswer = (question, asked, isPt = false) => {
   const wantsIt = IT_ROLE.test(question);
-  const ordered = wantsIt ? [...cvDownloadOptions].reverse() : cvDownloadOptions;
+  const cvLang = cvLanguageFor(question, isPt);
+  const language = cvLanguages.find((item) => item.lang === cvLang);
+  const profiles = wantsIt ? ['it-coordinator', 'agentic-tpm'] : ['agentic-tpm', 'it-coordinator'];
+  let primary = profiles.map((id) => cvFor(cvLang, id)).filter(Boolean);
+  // The IT Coordinator CV comes in English and Portuguese only.
+  const itElsewhere = wantsIt && !cvFor(cvLang, 'it-coordinator');
+  if (itElsewhere) primary = [cvFor(isPt ? 'pt' : 'en', 'it-coordinator'), ...primary];
+  const alsoIn = cvLanguages
+    .filter((item) => !primary.some((cv) => cv.lang === item.lang))
+    .map((item) => cvFor(item.lang));
   const profile = knowledgeBase.find((chunk) => chunk.id === 'profile-cv');
+  // The Latin-script CVs are the ones drawn for ATS parsers; Chinese, Arabic and Hindi keep the layout and a real text layer.
+  const latin = ['en', 'pt', 'es', 'fr'].includes(cvLang);
+  const inLanguage = isPt
+    ? (['en', 'pt'].includes(cvLang) ? `em ${language.namePt}` : `em ${language.namePt} (${language.native})`)
+    : (['en', 'pt'].includes(cvLang) ? `in ${language.name}` : `in ${language.name} (${language.native})`);
 
   return {
     text: isPt
-      ? 'Com certeza! Aqui está o currículo atualizado do Wesley em formato compatível com ATS: coluna única, texto limpo e seções padronizadas. Escolha a versão mais alinhada à sua vaga.'
-      : "Absolutely! Here is Wesley's latest CV in an ATS-friendly format: single column, plain text and standard sections, so it imports cleanly into any recruiting platform. Pick the version closest to the role you are hiring for.",
-    bullets: isPt
-      ? [
-          ...ordered.map((cv) => `${cv.label}: ${cv.description}`),
-          'Ambos são PDFs de 2 páginas em inglês, construídos a partir do perfil atual dele.',
-          'Precisa do CV em Português ou outro idioma? A seção de Contato possui versões em 7 idiomas.',
-          CONTACT_LINE_PT,
-        ]
-      : [
-          ...ordered.map((cv) => `${cv.label}: ${cv.description}`),
-          'Both are 2-page PDFs in English, built from his current profile.',
-          'Need another language? The classic CV comes in 7 languages in the Contact section.',
-          CONTACT_LINE,
-        ],
-    downloads: ordered.map(({ id, label, fileName }) => ({ id, label, fileName })),
+      ? `Com certeza! Aqui está o currículo do Wesley ${inLanguage}, no formato Harvard e compatível com ATS: coluna única, seções padrão e texto limpo${latin ? ', para importar sem erro em qualquer plataforma de recrutamento' : ''}.${primary.length > 1 ? ' Escolha a versão mais próxima da vaga.' : ''}`
+      : `Absolutely! Here is Wesley's CV ${inLanguage}, in the Harvard format and ATS-friendly: single column, standard sections and plain text${latin ? ', so it imports cleanly into any recruiting platform' : ''}.${primary.length > 1 ? ' Pick the version closest to the role you are hiring for.' : ''}`,
+    bullets: [
+      ...primary.map((cv) => `${cvCoverage(cv, isPt)}.`.replace(/\.\.$/, '.')),
+      isPt
+        ? '2 páginas, com os mesmos cargos, datas e números do LinkedIn. Cada bullet traz o resultado, a medida e como foi feito.'
+        : '2 pages, with the same roles, dates and numbers as LinkedIn. Each bullet states the result, the measure and how it was done.',
+      ...(itElsewhere ? [isPt ? 'O CV de IT Coordinator existe em inglês e em português.' : 'The IT Coordinator CV comes in English and Portuguese.'] : []),
+      isPt ? CONTACT_LINE_PT : CONTACT_LINE,
+    ],
+    downloads: primary.map((cv) => ({ id: cv.id, lang: cv.lang, label: isPt ? cv.labelPt : cv.label, fileName: cv.fileName })),
+    alsoIn: alsoIn.map((cv) => ({ id: cv.id, lang: cv.lang, label: isPt ? cv.labelPt : cv.label, language: cv.language, fileName: cv.fileName })),
     sources: [{ id: profile.id, title: profile.title, section: profile.section, type: profile.type }],
     suggestions: buildFollowUps(question, [profile], asked),
     matchPercent: null,

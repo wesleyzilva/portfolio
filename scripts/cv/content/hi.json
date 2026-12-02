@@ -1,0 +1,130 @@
+{
+  "lang": "hi",
+  "page": "a4",
+  "labels": {
+    "summary": "पेशेवर सारांश",
+    "experience": "पेशेवर अनुभव",
+    "projects": "प्रोजेक्ट",
+    "education": "शिक्षा",
+    "skills": "कौशल, प्रमाणपत्र और भाषाएँ",
+    "certifications": "प्रमाणपत्र",
+    "honors": "सम्मान",
+    "publications": "प्रकाशन",
+    "languages": "भाषाएँ"
+  },
+  "location": "पाटो ब्रैंको, पराना, ब्राज़ील (रिमोट)",
+  "education": [
+    { "school": "Centro Universitário Plínio Leite", "place": "ब्राज़ील", "detail": "AI इंजीनियरिंग में पोस्टग्रेजुएट (जारी)", "dates": "अपेक्षित 2027" },
+    { "school": "Federal University of São Carlos (UFSCar)", "place": "साओ कार्लोस, साओ पाउलो, ब्राज़ील", "detail": "सॉफ़्टवेयर इंजीनियरिंग, वेब, Java और डेटाबेस में पोस्टग्रेजुएट", "dates": "2018 - 2019" },
+    { "school": "Centro Universitário Central Paulista (UNICEP)", "place": "साओ कार्लोस, साओ पाउलो, ब्राज़ील", "detail": "इलेक्ट्रिकल इंजीनियरिंग में स्नातक", "dates": "2005 - 2011" }
+  ],
+  "certifications": "Professional Scrum Master III (PSM III) | Lean Six Sigma Yellow Belt | Certified Angular Developer | Certified JavaScript Developer | Datadog - Tagging Best Practices | Datadog - Dashboards",
+  "honors": "ज्ञान हस्तांतरण और आधुनिकीकरण | IT सिस्टम के सहयोग में एजाइल कार्य के लिए सम्मान | Agile Coach",
+  "publications": "A block programming interface for educational mobile robots | Retrofit of reclosers in electric power grids",
+  "languages": "पुर्तगाली (मातृभाषा), अंग्रेज़ी (पूर्ण पेशेवर), स्पेनिश (प्रारंभिक), चीनी (प्रारंभिक)",
+  "roles": {
+    "amdocs": {
+      "company": "Amdocs",
+      "place": "साओ कार्लोस, साओ पाउलो, ब्राज़ील",
+      "title": "Technical Support Specialist",
+      "dates": "जुलाई 2013 - मार्च 2016",
+      "bullets": [
+        "भारत और अमेरिका के इंजीनियरिंग हब के साथ वैश्विक Tier 2/3 सपोर्ट और रूट कॉज़ एनालिसिस देकर टेलीकॉम BSS/OSS प्लेटफ़ॉर्म पर सख़्त SLA अनुपालन बनाए रखा (Remedy, Clarify CRM)।",
+        "Unix Shell Script और PL/SQL रूटीन को स्वचालित करके Oracle DB बैच प्रोसेसिंग को ऑप्टिमाइज़ किया, और हाई अवेलेबिलिटी के लिए Tuxedo और WebLogic मिडलवेयर को ट्यून किया।"
+      ]
+    },
+    "xbot": {
+      "company": "XBot",
+      "place": "साओ कार्लोस, साओ पाउलो, ब्राज़ील",
+      "title": "Product Owner | EdTech Startup",
+      "dates": "नवंबर 2010 - जुलाई 2013",
+      "bullets": [
+        "शैक्षिक रोबोटिक्स और औद्योगिक सुरक्षा सिमुलेटर के रोडमैप तय करके और ब्राज़ील की 12 सेल्स टीमों के गो-टू-मार्केट को संरेखित करके 3 वर्षों में R$4 मिलियन की बिक्री हासिल की।"
+      ]
+    },
+    "bernardin": {
+      "company": "Bernardin Consultants",
+      "place": "कोटिया, साओ पाउलो, ब्राज़ील",
+      "title": "International Consultant (French Contractor) | Brazilian Tender",
+      "dates": "जनवरी 2010 - दिसंबर 2010",
+      "bullets": [
+        "रक्षा, प्रिसिज़न इंडस्ट्री और सैन्य विमानन से जुड़ी ब्राज़ीलियाई संस्थाओं के साथ संपर्क सूत्र के रूप में, लैटिन अमेरिका में प्रवेश करने वाली यूरोपीय कंपनियों को B2B मार्केट प्रॉस्पेक्टिंग, वित्तीय व्यवहार्यता और प्रतिस्पर्धी विश्लेषण में सहयोग दिया।"
+      ]
+    }
+  },
+  "cvs": [
+    {
+      "profile": "agentic-tpm",
+      "file": "CV_AgenticTPM_WesleySilva_HI.pdf",
+      "legacy": ["CV_HINDI_ WesleySilva_GlobalAgileDeliveryManager.pdf"],
+      "title": "Wesley Gomes da Silva - Applied AI Engineer और Agentic TPM - CV",
+      "keywords": "TPM, टेक्निकल प्रोग्राम मैनेजर, Applied AI Engineer, पेमेंट्स डेटा, Hands-on, LLM, AI एजेंट, एजेंट स्किल्स, MCP, RAG, Databricks, Spark, Python, SQL, AWS, Kubernetes, Terraform, Amplitude, Datadog, GitHub Copilot, DevSecOps, SAFe, PSM III, DataSocIAl",
+      "headline": "Applied AI Engineer & Agentic TPM | पेमेंट्स डेटा | AI और डेटा प्रोडक्ट्स (Databricks, क्लाउड) | PSM III",
+      "summary": "Applied AI Engineer और Agentic TPM, 14+ वर्षों के अनुभव के साथ, जिन्होंने लैटिन अमेरिका, अमेरिका, ब्रिटेन, दक्षिण अफ़्रीका और भारत की वैश्विक इंजीनियरिंग टीमों के साथ 20+ प्रोजेक्ट डिलीवर किए हैं। Databricks, Python, SQL, AI एजेंट (MCP, RAG) और Kubernetes व Terraform के साथ AWS पर हैंड्स-ऑन। आख़िरी चार प्रोजेक्ट: क्लाउड माइग्रेशन, डेटा माइग्रेशन, एक सुरक्षा प्रोग्राम और अब, M&A के बाद के पेमेंट्स माहौल में, लेकहाउस के भीतर AI एजेंट और एजेंट स्किल्स के साथ पेमेंट जर्नी डेटा। DataSocIAl के Engineer & Founder और AI इंजीनियरिंग में पोस्टग्रेजुएट (2027 में पूर्ण होने की उम्मीद)। नियरशोर, ऑफ़शोर और अंतरराष्ट्रीय रिमोट भूमिकाओं के लिए उपलब्ध।",
+      "experience": [
+        {
+          "company": "Serasa Experian (Flexpag)",
+          "place": "पाटो ब्रैंको, पराना, ब्राज़ील",
+          "title": "Applied AI Engineer | Payments Data",
+          "dates": "अगस्त 2026 - वर्तमान",
+          "bullets": [
+            "M&A के बाद पेमेंट जर्नी डेटा को विकसित करने के लिए Databricks लेकहाउस इकोसिस्टम के भीतर हैंड्स-ऑन तरीके से AI एजेंट और एजेंट स्किल्स बना रहे हैं, जो MCP के ज़रिए Databricks, Amplitude और Datadog से जुड़े हैं।",
+            "जर्नी डेटा पर आधारित एसेंशियलिस्ट यूज़ेबिलिटी फ़्रेमवर्क से आवर्ती भुगतान को सरल बनाकर एंटरप्राइज़ यूटिलिटी बिलिंग फ़्लो में चेकआउट ट्रांज़ैक्शन ड्रॉप-ऑफ़ 20% कम किए।",
+            "GenAI वर्कफ़्लो (Claude, ChatGPT, Cursor, GitHub Copilot) को डिस्कवरी और रिफ़ाइनमेंट में जोड़कर फ़ीचर डेफ़िनिशन और PRD डिलीवरी साइकिल 35% छोटी की।",
+            "ग्राहक की यात्रा का पूर्वानुमान लगाने वाले LLM-आधारित रिकमेंडेशन सिस्टम की आर्किटेक्चर और फ़ाइन-ट्यूनिंग करके भुगतान इरादा और एंगेजमेंट बढ़ाया।",
+            "औपचारिक Product Owner के बिना प्रमुख इंजीनियरिंग प्रोजेक्ट्स का नेतृत्व किया, जिसमें White Label फ़्रंटएंड के साथ Hub इंटीग्रेशन और ग्राहकों के साथ API इंटीग्रेशन शामिल हैं।"
+          ]
+        },
+        {
+          "company": "Serasa Experian (Flexpag)",
+          "place": "रेसिफ़े, पेरनामबुको, ब्राज़ील",
+          "title": "IT Coordinator | Tech Project Manager",
+          "dates": "नवंबर 2024 - अगस्त 2026",
+          "bullets": [
+            "Kubernetes और Terraform (इंफ़्रास्ट्रक्चर ऐज़ कोड) के साथ AWS क्लाउड माइग्रेशन का हैंड्स-ऑन नेतृत्व करके, ज़ीरो-डाउनटाइम मानदंड और स्वचालित रोलबैक के साथ, सुरक्षा और डेटा वर्कस्ट्रीम के समानांतर, अधिग्रहण के बाद का प्रोग्राम 2 साल की योजना के मुकाबले 1.5 साल में डिलीवर किया।",
+            "Veracode, Rapid7 और Wiz के साथ DevSecOps गार्डरेल बनाकर, PCI-DSS और LGPD के तहत, 6 महीनों में 100+ एप्लिकेशन में 1,200+ कमज़ोरियाँ दूर कीं और सुरक्षा जोखिम 90% घटाया।",
+            "MLOps के साथ लेगेसी एनालिटिक्स को Databricks/Spark लेकहाउस पर माइग्रेट करके, BACEN और FEBRABAN नियमों के तहत, हर महीने R$500 मिलियन+ के भुगतान प्रवाह के लिए 100% ट्रांज़ैक्शनल सटीकता सुनिश्चित की।"
+          ]
+        },
+        {
+          "company": "Serasa Experian (Shared Services)",
+          "place": "साओ कार्लोस, साओ पाउलो, ब्राज़ील",
+          "title": "Agile Delivery Manager",
+          "dates": "अप्रैल 2021 - नवंबर 2024",
+          "bullets": [
+            "इंजीनियरिंग यूनिटों में GitHub Copilot और GenAI वर्कस्पेस के रोलआउट, प्रशिक्षण और सक्षमता का नेतृत्व करके SDLC डिलीवरी गति 45% तक बढ़ाई।",
+            "फ़्लो मेट्रिक्स (वेलोसिटी, थ्रूपुट, लीड टाइम) के साथ PI Planning और SAFe गवर्नेंस चलाकर लैटिन अमेरिका, अमेरिका, ब्रिटेन और दक्षिण अफ़्रीका की 5 अंतरराष्ट्रीय स्क्वॉड (35+ सदस्य) में शीर्ष प्रबंधन के OKR को एक साथ जोड़ा।",
+            "OutSystems लो-कोड पर निश्चित-दायरे वाले वेंडर कॉन्ट्रैक्ट और बैकलॉग संभालकर Legal Tech AI ऑटोमेशन और एंटरप्राइज़ HR प्लेटफ़ॉर्म (HCM, टोटल कम्पेंसेशन) पर वेंडर लॉक-इन ख़त्म किया।",
+            "24/7 लेवल 3 ITIL इंसिडेंट मैनेजमेंट चलाकर हाई-वॉल्यूम बिलिंग प्लेटफ़ॉर्म पर 100% ट्रांज़ैक्शनल सटीकता बनाए रखी और MTTR घटाया; Customer Success पोर्टल और Figma डिज़ाइन सिस्टम का निर्देशन किया।"
+          ]
+        },
+        {
+          "company": "Serasa Experian",
+          "place": "साओ कार्लोस, साओ पाउलो, ब्राज़ील",
+          "title": "Full Stack Engineer",
+          "dates": "मार्च 2016 - अप्रैल 2021",
+          "bullets": [
+            "बिलिंग और CRM प्लेटफ़ॉर्म पर फ़ुल स्टैक इंजीनियर के रूप में, CI/CD और स्वचालित सुरक्षा जाँच के साथ मेनफ़्रेम कंपोनेंट्स को क्लाउड-नेटिव माइक्रोसर्विसेज़ (Java, Spring Boot, .NET) में आधुनिक बनाया।",
+            "Dynatrace और Datadog ऑब्ज़र्वेबिलिटी के साथ 24/7 L3 सपोर्ट देकर 100% बिलिंग सटीकता बनाए रखी और MTTR घटाया।",
+            "मुख्य संचालन को वेंडर से आंतरिक टीम में स्थानांतरित करके वेंडर लॉक-इन ख़त्म किया, और Salesforce व OutSystems से जुड़े सेल्फ़-सर्विस पोर्टल बनाए।"
+          ]
+        },
+        "@amdocs",
+        "@xbot",
+        "@bernardin"
+      ],
+      "projects": [
+        "DataSocIAl, Engineer & Founder (2025 - वर्तमान): सामाजिक प्रभाव वाले संगठनों के लिए गवर्नेंस और फ़ंडरेज़िंग प्लेटफ़ॉर्म ONGanizator को शुरू से अंत तक बनाया (Next.js, NestJS, TypeScript); MVP: wesleyzilva.github.io/ONGanizator।",
+        "#askToTPM: पोर्टफ़ोलियो पर CV-आधारित AI एजेंट, जो स्रोतों के साथ जवाब देता है और जॉब डिस्क्रिप्शन को हर आवश्यकता के हिसाब से जाँचता है (React, ब्राउज़र में खोज)।",
+        "AppliedAIEngineer: AI इंजीनियरिंग पोस्टग्रेजुएट की TensorFlow.js लैब्स (रिकमेंडेशन सिस्टम, YOLO कंप्यूटर विज़न)।",
+        "पोर्टफ़ोलियो: 20+ में से 10 प्रोजेक्ट, हर एक का संदर्भ, भूमिका, कार्य और परिणाम, wesleyzilva.github.io/portfolio पर।"
+      ],
+      "skills": [
+        ["हैंड्स-ऑन तकनीकी", "Databricks, Apache Spark (SQL), Python, SQL, LLMs, RAG, MCP, AI एजेंट और एजेंट स्किल्स, AWS, Kubernetes, Terraform (IaC), Docker, CI/CD, Java, Spring Boot, Angular, TypeScript, JavaScript, .NET, Next.js, NestJS, Oracle, PL/SQL, Shell Script"],
+        ["एप्लाइड AI और डेटा", "LLM-आधारित रिकमेंडेशन सिस्टम, मॉडल फ़ाइन-ट्यूनिंग, पेमेंट जर्नी एनालिटिक्स, चेकआउट कन्वर्ज़न, एजेंटिक वर्कफ़्लो, Claude, ChatGPT, Cursor, GitHub Copilot, TensorFlow.js, Amplitude, Datadog, MLOps, डेटा लेकहाउस"],
+        ["प्रोग्राम डिलीवरी", "टेक्निकल प्रोग्राम मैनेजमेंट, PI Planning, SAFe, Scrum (PSM III), Kanban, OKR, DORA मेट्रिक्स, निश्चित-दायरे की डिलीवरी गवर्नेंस, वेंडर मैनेजमेंट, इनसोर्सिंग, ITIL, 24/7 L3 इंसिडेंट मैनेजमेंट"],
+        ["सुरक्षा और टूल्स", "DevSecOps, Veracode, Rapid7, Wiz, Checkmarx, PCI-DSS, LGPD, BACEN, FEBRABAN, Dynatrace, Azure, GCP, Jira, Azure DevOps, ServiceNow, Confluence, Figma, OutSystems, Salesforce"]
+      ]
+    }
+  ]
+}

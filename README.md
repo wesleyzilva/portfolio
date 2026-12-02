@@ -18,7 +18,7 @@ The site is one page, English first, with these sections:
 - **Two roles**: Applied AI Engineer and Agentic TPM, every line linked to its proof.
 - **Hands-on, with proof**: each technology on the page with what Wesley did himself and where to check it: a project, the career entry or the code (`handsOn` in `src/data/cvData.js`).
 - **Work**: the 10 projects he keeps ready to present (out of 20+), the last four first, then 5 more projects, with filters (Applied AI, program delivery, data platforms, engineering, founder). The cards marked `featured` in `src/data/cvData.js` are the 10.
-- **Career**, **Founder of DataSocIAl**, **Education and credentials** and **Contact** with the ATS CVs and the classic CV in 7 languages.
+- **Career**, **Founder of DataSocIAl**, **Education and credentials** and **Contact** with the CV downloads: English and Portuguese with both profiles, then Spanish, French, Chinese, Arabic and Hindi.
 
 Old links keep working: `#portfolio`, `#about`, `#last-two-years` and `#skills` land on Work, Career, Results and Credentials.
 
@@ -26,12 +26,12 @@ Old links keep working: `#portfolio`, `#about`, `#last-two-years` and `#skills` 
 
 The LinkedIn profile ([linkedin.com/in/wesleyzilva](https://www.linkedin.com/in/wesleyzilva/)) is the source of truth for roles, dates and headline numbers. Everything else follows it:
 
-1. `scripts/cv/generate_ats_cvs.py` mirrors the LinkedIn roles, dates and highlights for the ATS CVs.
+1. `scripts/cv/content/<lang>.json` mirrors the LinkedIn roles, dates and highlights for the CVs, one file per language.
 2. `src/data/cvData.js` holds the same roles for the site timeline, the project cards and the chat.
 3. `public/llms.txt` and the metadata in `index.html` repeat the headline and the key facts for search engines and AI assistants.
 4. The GitHub profile overview ([github.com/wesleyzilva](https://github.com/wesleyzilva)) links every claim back to this site.
 
-`src/data/sync.test.js` runs with `npm test` and fails when a LinkedIn role or date in the ATS generator is missing from the site timeline, when the headline differs between the page, `llms.txt` and the ATS CV, when the payments data project is not the first card, when the 10 featured projects and the last four are not the first cards, or when an interviewer search term (#askToTPM, Agentic TPM, TPM, Applied AI Engineer, Payments Data, Engineer & Founder, DataSocIAl, AI Engineering, Databricks, AWS, Kubernetes, Terraform, PSM III, Hands-on) has no evidence in the chat or in `llms.txt`.
+`src/data/sync.test.js` runs with `npm test` and fails when a LinkedIn role or date in the English CV is missing from the site timeline, when a CV in another language has different job titles or numbers, when a CV listed on the site is missing from `public/`, the manifest or `llms.txt`, when the headline differs between the page, `llms.txt` and the CV, when the payments data project is not the first card, when the 10 featured projects and the last four are not the first cards, or when an interviewer search term (#askToTPM, Agentic TPM, TPM, Applied AI Engineer, Payments Data, Engineer & Founder, DataSocIAl, AI Engineering, Databricks, AWS, Kubernetes, Terraform, PSM III, Hands-on) has no evidence in the chat or in `llms.txt`.
 
 When LinkedIn changes, update the ATS generator first, then `cvData.js`, then `llms.txt` and `index.html`, and run `npm test`.
 
@@ -59,34 +59,60 @@ npm run preview
 ## Assets
 
 - Profile photo: public/assets/profile.png
-- CV Português: public/CV_PT_ WesleySilva_GlobalAgileDeliveryManager.pdf
-- CV English: public/CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf
-- CV Español: public/CV_ES_WesleySilva_GlobalAgileDeliveryManager.pdf
-- CV Français: public/CV_FR_ WesleySilva_GlobalAgileDeliveryManager.pdf
-- CV العربية: public/CV_ARABIC_ WesleySilva_GlobalAgileDeliveryManager.pdf
-- CV हिंदी: public/CV_HINDI_ WesleySilva_GlobalAgileDeliveryManager.pdf
-- CV 中文: public/CV_CH_ WesleySilva_GlobalAgileDeliveryManager.pdf
+- CVs: see [CVs (PDF)](#cvs-pdf-harvard-format-ats-friendly) below.
 
 ## Deployment notes
 
 - The site is configured for GitHub Pages through the Vite base path.
 - The production bundle is built from the dist folder and published to the Pages branch.
 
-## ATS-friendly CVs (PDF)
+## CVs (PDF): Harvard format, ATS-friendly
 
-Two English CVs designed to import cleanly into any ATS or job platform, built from Wesley's current LinkedIn profile:
+Every CV is built by `scripts/cv/build_cvs.py` from one content file per language in `scripts/cv/content/`, so all of them carry the same headline, roles, dates and numbers as LinkedIn and this site.
 
-- `public/CV_ATS_AgenticTPM_WesleySilva.pdf` (Applied AI Engineer & Agentic TPM)
-- `public/CV_ATS_ITCoordinator_WesleySilva.pdf` (IT Coordinator)
+| Language | Applied AI Engineer & Agentic TPM | IT Coordinator |
+|---|---|---|
+| English | `CV_ATS_AgenticTPM_WesleySilva.pdf` | `CV_ATS_ITCoordinator_WesleySilva.pdf` |
+| Português | `CV_ATS_AgenticTPM_WesleySilva_PT.pdf` | `CV_ATS_ITCoordinator_WesleySilva_PT.pdf` |
+| Español | `CV_AgenticTPM_WesleySilva_ES.pdf` | |
+| Français | `CV_AgenticTPM_WesleySilva_FR.pdf` | |
+| 中文 | `CV_AgenticTPM_WesleySilva_ZH.pdf` | |
+| العربية | `CV_AgenticTPM_WesleySilva_AR.pdf` | |
+| हिंदी | `CV_AgenticTPM_WesleySilva_HI.pdf` | |
 
-They are generated from `scripts/cv/generate_ats_cvs.py`: single column, no tables or images, standard Helvetica font, standard section names, real bullets and plain `Mon YYYY - Mon YYYY` dates, 2 pages. To update the CV, edit the data in the script and regenerate:
+The layout follows the Harvard resume format, and every bullet follows the XYZ formula (accomplished X, as measured by Y, by doing Z):
+
+- name and contact centered on top, then Summary, Professional Experience, Projects, Education and Skills, in reverse chronological order;
+- each job: the company in capitals with the location on the right, the title in italics with the dates on the right;
+- bullets start with a verb and carry no pronouns.
+
+It stays ATS-friendly on purpose:
+
+- one column, no tables, text boxes, images or icons;
+- standard section names, a standard font and a real text layer;
+- plain dates and URLs written out;
+- 2 pages, with the PDF metadata filled in.
+
+English, Portuguese, Spanish and French are drawn with ReportLab in Times. Chinese, Arabic (right to left) and Hindi are printed by Chromium, which shapes those scripts, with the Noto fonts from `node_modules/@fontsource`. The old classic CV file names (`CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf` and the others) still work: each one now gets a copy of the current CV in its language.
+
+To update a CV, edit its content file and rebuild:
 
 ```bash
 pip install -r scripts/cv/requirements.txt
-python scripts/cv/generate_ats_cvs.py --check   # --check validates the text layer an ATS would parse
+pip install playwright && python -m playwright install chromium   # only for zh, ar and hi
+python scripts/cv/build_cvs.py             # every CV into public/
+python scripts/cv/build_cvs.py --lang pt   # one language
+python scripts/cv/build_cvs.py --check     # what CI runs
 ```
 
-The GitHub Pages workflow regenerates (and validates) both PDFs on every deploy, so the published CVs always match the script. The chat offers them when a recruiter asks for a CV or resume, and they are listed first in the Contact section's CV downloads.
+Rebuilds are byte-identical while the content is unchanged (the creation time and a hash of the content live in `scripts/cv/manifest.json`), so git only shows the PDFs whose CV changed. The GitHub Pages workflow rebuilds the English, Portuguese, Spanish and French CVs on every deploy and fails when a Chinese, Arabic or Hindi CV is older than its content.
+
+Where a recruiter finds them:
+
+- the header and hero buttons download the English CV, or the Portuguese one when #askToTPM is set to Portuguese, with the other language one link away;
+- #askToTPM answers a CV request in the language asked: "CV in Spanish", "currículo", "简历", "السيرة الذاتية" or "बायोडाटा" each get that CV, with the others under "Also in";
+- a job description checked with #askToTPM gets the CV in the language of the post;
+- the Contact section lists all of them, and `public/llms.txt` links each one.
 
 ## #askToTPM, the agent
 

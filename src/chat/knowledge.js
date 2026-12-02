@@ -5,6 +5,9 @@ import {
   chronologyEntries,
   certifications,
   atsCvDownloads,
+  cvCoverage,
+  cvFiles,
+  cvLanguages,
   handsOn,
   lastFourProjects,
   projectsDelivered,
@@ -52,14 +55,16 @@ const profileChunks = [
   {
     id: 'profile-cv',
     type: 'profile',
-    title: 'Updated CV (ATS format)',
+    title: 'Updated CV (Harvard format, ATS-friendly)',
     section: 'contact',
-    lead: "Wesley's latest CV is available in an ATS-friendly format, ready to import into any recruiting platform.",
+    lead: "Wesley's CV follows the Harvard resume format and is ATS-friendly: single column, standard sections, plain text and 2 pages, with the same roles, dates and numbers as LinkedIn and this site.",
     bullets: [
-      ...atsCvDownloads.map((cv) => `${cv.label}: ${cv.description}`),
-      'The classic CV is also available in English, Portuguese, Spanish, French, Arabic, Hindi and Chinese from the Contact section.',
+      ...atsCvDownloads.map((cv) => cvCoverage(cv)),
+      'Both profiles also come in Portuguese, built from the same content.',
+      `The ${cvFiles.find((cv) => cv.lang === 'es').title} CV also comes in ${cvLanguages.filter((item) => !['en', 'pt'].includes(item.lang)).map((item) => `${item.name} (${item.native})`).join(', ')}.`,
+      'Every bullet starts with a verb and states the result, the measure and how it was done.',
     ],
-    keywords: 'cv resume curriculum download pdf ats updated latest language languages english portuguese french arabic hindi chinese',
+    keywords: 'cv resume curriculum download pdf ats harvard format updated latest language languages english portuguese spanish french arabic hindi chinese',
   },
   {
     id: 'profile-current-role',
@@ -120,7 +125,7 @@ const profileChunks = [
     plainLead: true,
     title: 'Languages',
     section: 'about',
-    lead: "English is Wesley's working language (Full Professional), and he also speaks Spanish and Chinese at Elementary level.",
+    lead: "Portuguese is Wesley's native language and English his working language (Full Professional); he also speaks Spanish and Chinese at Elementary level.",
     bullets: [
       'Currently improving his English toward C2 level with AI.',
       'Currently learning Chinese with AI.',
@@ -211,7 +216,7 @@ const impactChunk = {
   title: 'Measurable impact highlights',
   section: 'portfolio',
   lead: 'Wesley backs his delivery work with measured numbers. These are the headline results from his LinkedIn profile and project cards, payments data first.',
-  // Same highlights as the LinkedIn profile and the ATS CVs; keep them in sync with scripts/cv/generate_ats_cvs.py.
+  // Same highlights as the LinkedIn profile and the ATS CVs; keep them in sync with scripts/cv/content/<lang>.json.
   bullets: [
     '20% reduction in checkout transaction drop-offs, with higher payment conversion (Applied AI Engineer | Payments Data)',
     '35% reduction in feature definition and PRD delivery cycle times with GenAI workflows (Applied AI Engineer | Payments Data)',
@@ -475,8 +480,6 @@ export const suggestedQuestions = [
   'What AI projects has he delivered?',
   'Is he available for nearshore roles?',
 ];
-
-export const cvDownloadOptions = atsCvDownloads;
 
 const Q = {
   ...tpmQuestions,

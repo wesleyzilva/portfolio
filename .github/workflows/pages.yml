@@ -38,10 +38,12 @@ jobs:
           cache: pip
           cache-dependency-path: scripts/cv/requirements.txt
 
-      - name: Generate ATS CVs
+      # Rebuilds the English, Portuguese, Spanish and French CVs and checks every CV in public/
+      # (zh, ar and hi need Chromium: the check fails when their content changed and the PDF was not rebuilt).
+      - name: Build and check the CVs
         run: |
           pip install -r scripts/cv/requirements.txt
-          python scripts/cv/generate_ats_cvs.py --check
+          python scripts/cv/build_cvs.py --check
 
       - name: Test chat agent
         run: npm test
