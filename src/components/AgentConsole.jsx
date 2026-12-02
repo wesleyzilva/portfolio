@@ -36,7 +36,8 @@ const COPY = {
     missions: [
       { id: 'applied-ai', label: 'Applied AI work', question: focusRoles[0].question },
       { id: 'tpm', label: 'Agentic TPM delivery', question: focusRoles[1].question },
-      { id: 'payments', label: 'Payments data results', question: 'What has he done with payments data?' },
+      { id: 'hands-on', label: 'Hands-on depth', question: 'How hands-on is he with the technologies he lists?' },
+      { id: 'last-four', label: 'Last 4 projects', question: 'What were his last four projects?' },
       { id: 'founder', label: 'Founder of DataSocIAl', question: 'What is DataSocIAl and what did he build as founder?' },
       { id: 'cv', label: 'Get the CV', question: 'Can I get an updated CV in ATS format?' },
     ],
@@ -96,7 +97,8 @@ const COPY = {
     missions: [
       { id: 'applied-ai', label: 'Trabalho em IA aplicada', question: focusRoles[0].questionPt },
       { id: 'tpm', label: 'Entrega como Agentic TPM', question: focusRoles[1].questionPt },
-      { id: 'payments', label: 'Resultados com dados de pagamentos', question: 'O que ele fez com dados de pagamentos?' },
+      { id: 'hands-on', label: 'Profundidade hands-on', question: 'Quão hands-on ele é nas tecnologias que lista?' },
+      { id: 'last-four', label: 'Últimos 4 projetos', question: 'Quais foram os últimos quatro projetos dele?' },
       { id: 'founder', label: 'Founder da DataSocIAl', question: 'O que é a DataSocIAl e o que ele construiu como founder?' },
       { id: 'cv', label: 'Baixar o CV', question: 'Posso baixar o CV atualizado em formato ATS?' },
     ],

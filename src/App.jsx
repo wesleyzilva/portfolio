@@ -9,8 +9,11 @@ import {
   contactLinks,
   education,
   focusRoles,
+  handsOn,
   languages,
+  lastFourProjects,
   projectCards,
+  projectsDelivered,
   resultsLedger,
   skillGroups,
   workFilters,
@@ -19,7 +22,8 @@ import {
 const SITE_SOURCE = 'https://github.com/wesleyzilva/portfolio';
 const founderCard = projectCards.find((project) => project.id === 'datasocial-onganizator');
 const primaryCv = atsCvDownloads.find((cv) => cv.id === 'agentic-tpm') ?? atsCvDownloads[0];
-const heroProof = resultsLedger.filter((row) => row.hero);
+// Sets the parts of a line wrapped in **…** in bold.
+const withBold = (text) => text.split('**').map((part, index) => (index % 2 ? <strong key={part}>{part}</strong> : part));
 const emailHref = `mailto:${contactLinks.email}?subject=${encodeURIComponent('Role for Wesley Silva')}`;
 
 const trackEvent = (eventName, params = {}) => {
@@ -38,6 +42,8 @@ const targetForSource = (id) => {
   if (id.startsWith('skills-') || ['profile-education', 'profile-certifications', 'profile-languages'].includes(id)) return { section: 'credentials' };
   if (['profile-contact', 'profile-calendar', 'profile-compensation', 'profile-availability', 'profile-cv'].includes(id)) return { section: 'contact' };
   if (id === 'brand-datasocial') return { section: 'founder' };
+  if (id === 'profile-hands-on') return { section: 'hands-on' };
+  if (id === 'profile-projects') return { section: 'work' };
   if (id === 'profile-impact' || id === 'recent-journey' || id.startsWith('focus-')) return { section: 'results' };
   return { section: 'roles' };
 };
@@ -45,6 +51,7 @@ const targetForSource = (id) => {
 const NAV = [
   { id: 'agent', label: '#askToTPM' },
   { id: 'results', label: 'Results' },
+  { id: 'hands-on', label: 'Hands-on' },
   { id: 'work', label: 'Work' },
   { id: 'career', label: 'Career' },
   { id: 'founder', label: 'Founder' },
@@ -159,6 +166,55 @@ function App() {
 
   const visibleProjects = filter === 'all' ? projectCards : projectCards.filter((project) => project.focus.includes(filter));
 
+  const renderProject = (project) => {
+    const open = openProject === project.id;
+    return (
+      <li key={project.id} id={`project-${project.id}`} className={`work-item${open ? ' is-open' : ''}`}>
+        <button
+          type="button"
+          className="work-toggle"
+          aria-expanded={open}
+          aria-controls={`project-body-${project.id}`}
+          onClick={() => {
+            setOpenProject(open ? null : project.id);
+            if (!open) trackEvent('project_card_click', { project_id: project.id, project_title: project.title });
+          }}
+        >
+          <span className="work-number">{project.number}</span>
+          <span className="work-heading">
+            <span className="work-title">{project.title}</span>
+            <span className="work-meta">{project.category}, {project.duration}</span>
+          </span>
+          <span className="work-result">{project.results[0]}</span>
+        </button>
+        {open ? (
+          <div id={`project-body-${project.id}`} className="work-body">
+            <p className="work-summary">{project.summary}</p>
+            <dl className="work-facts">
+              <div><dt>Context</dt><dd>{project.context}</dd></div>
+              <div><dt>Role</dt><dd>{project.role}</dd></div>
+            </dl>
+            <div className="work-columns">
+              <div>
+                <h4>What I did</h4>
+                <ul>{project.actions.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+              <div>
+                <h4>Results</h4>
+                <ul>{project.results.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+            </div>
+            <p className="work-tags">{project.tags.join(', ')}. Location: {project.location.join(', ')}. Evidence: {project.status.toLowerCase()}.</p>
+            <button type="button" className="button button-agent" onClick={() => askAgentAbout(`Tell me about ${project.title}`, 'project')}>
+              Ask #askToTPM about this project
+            </button>
+          </div>
+        ) : null}
+      </li>
+    );
+  };
+
+
   return (
     <>
       <a className="skip-link" href="#agent">Skip to #askToTPM</a>
@@ -189,8 +245,8 @@ function App() {
               <div className="hero-main">
                 <p className="lede">I build AI on payments data and run agentic delivery for global engineering squads.</p>
                 <p className="hero-facts">
-                  Now <strong>Applied AI Engineer | Payments Data</strong> at Serasa Experian. 14+ years, PSM III, remote from
-                  Brazil (UTC−3), open to nearshore, offshore and international roles.
+                  Now <strong>Applied AI Engineer | Payments Data</strong> at Serasa Experian. 14+ years, {projectsDelivered} projects,
+                  PSM III, remote from Brazil (UTC−3), open to nearshore, offshore and international roles.
                 </p>
                 <div className="hero-actions">
                   <a className="button button-primary" href={cvHref(primaryCv.fileName)} download onClick={() => trackCv(primaryCv, 'hero')}>Download CV</a>
@@ -202,19 +258,19 @@ function App() {
                 </div>
               </div>
               <div className="hero-proof">
-                <h2 className="visually-hidden">Key results</h2>
+                <h2 className="proof-title">Last 4 of my {projectsDelivered} projects</h2>
                 <ul className="proof-list">
-                  {heroProof.map((row) => (
-                    <li key={row.what}>
-                      <button type="button" className="proof-row" onClick={() => openSource({ id: row.proof })}>
-                        <span className="proof-figure">{row.result}</span>
-                        <span className="proof-text">{row.short}</span>
+                  {lastFourProjects.map((row, index) => (
+                    <li key={row.id}>
+                      <button type="button" className={`proof-row${index === 0 ? ' is-now' : ''}`} onClick={() => openSource({ id: `project-${row.id}` })}>
+                        <span className="proof-label">{row.label}</span>
+                        <span className="proof-text">{withBold(row.text)}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
-                <a className="proof-more" href="#results" onClick={(event) => { event.preventDefault(); scrollToId('results'); }}>
-                  See all results and the work behind them
+                <a className="proof-more" href="#work" onClick={(event) => { event.preventDefault(); scrollToId('work'); }}>
+                  See the 10 I keep ready to present
                 </a>
               </div>
             </div>
@@ -283,11 +339,59 @@ function App() {
           </div>
         </section>
 
+        <section id="hands-on" className="section hands-on" aria-labelledby="hands-on-title">
+          <div className="section-head">
+            <h2 id="hands-on-title">Hands-on, with proof</h2>
+            <p className="section-lede">
+              I use the technologies on this page myself. Each line says where, so you can check it or ask #askToTPM about it.
+            </p>
+          </div>
+          <table className="hands-on-table">
+            <caption className="visually-hidden">Technologies I use hands-on, what I did with them and where to check</caption>
+            <thead>
+              <tr>
+                <th scope="col">Stack</th>
+                <th scope="col">What I did myself</th>
+                <th scope="col">Where to check</th>
+              </tr>
+            </thead>
+            <tbody>
+              {handsOn.map((row) => {
+                const card = projectCards.find((project) => `project-${project.id}` === row.proof);
+                return (
+                  <tr key={row.id}>
+                    <th scope="row" className="hands-on-stack">{row.stack}</th>
+                    <td className="hands-on-did">{row.did}</td>
+                    <td className="hands-on-proof">
+                      <button type="button" className="link-button" onClick={() => openSource({ id: row.proof })}>
+                        {card ? `Project ${card.number}: ${card.category}` : row.proofLabel}
+                      </button>
+                      {row.code ? (
+                        <a href={row.code} target="_blank" rel="noreferrer" onClick={() => trackLink(row.codeLabel, row.code, 'hands_on')}>{row.codeLabel}</a>
+                      ) : null}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <button
+            type="button"
+            className="button button-agent hands-on-ask"
+            onClick={() => askAgentAbout(lang === 'pt' ? 'Quão hands-on ele é nas tecnologias que lista?' : 'How hands-on is he with the technologies he lists?', 'hands_on')}
+          >
+            Ask #askToTPM how hands-on I am
+          </button>
+        </section>
+
         <section id="work" className="section work" aria-labelledby="work-title">
           <span id="portfolio" className="anchor-alias" aria-hidden="true" />
           <div className="section-head">
-            <h2 id="work-title">Work</h2>
-            <p className="section-lede">{projectCards.length} case studies with context, role, actions and results. The numbers match my CV and #askToTPM.</p>
+            <h2 id="work-title">10 projects I can walk you through</h2>
+            <p className="section-lede">
+              Picked from the {projectsDelivered} projects I have delivered, the last four first. Each one has the context, my role, what I did
+              and the results, and the numbers match my CV and #askToTPM.
+            </p>
           </div>
           <div className="filters" role="group" aria-label="Filter work">
             {workFilters.map((item) => {
@@ -299,53 +403,16 @@ function App() {
               );
             })}
           </div>
-          <ul className="work-list">
-            {visibleProjects.map((project) => {
-              const open = openProject === project.id;
-              return (
-                <li key={project.id} id={`project-${project.id}`} className={`work-item${open ? ' is-open' : ''}`}>
-                  <button
-                    type="button"
-                    className="work-toggle"
-                    aria-expanded={open}
-                    aria-controls={`project-body-${project.id}`}
-                    onClick={() => {
-                      setOpenProject(open ? null : project.id);
-                      if (!open) trackEvent('project_card_click', { project_id: project.id, project_title: project.title });
-                    }}
-                  >
-                    <span className="work-number">{project.number}</span>
-                    <span className="work-heading">
-                      <span className="work-title">{project.title}</span>
-                      <span className="work-meta">{project.category}, {project.duration}</span>
-                    </span>
-                    <span className="work-result">{project.results[0]}</span>
-                  </button>
-                  {open ? (
-                    <div id={`project-body-${project.id}`} className="work-body">
-                      <p className="work-summary">{project.summary}</p>
-                      <dl className="work-facts">
-                        <div><dt>Context</dt><dd>{project.context}</dd></div>
-                        <div><dt>Role</dt><dd>{project.role}</dd></div>
-                      </dl>
-                      <div className="work-columns">
-                        <div>
-                          <h4>What I did</h4>
-                          <ul>{project.actions.map((item) => <li key={item}>{item}</li>)}</ul>
-                        </div>
-                        <div>
-                          <h4>Results</h4>
-                          <ul>{project.results.map((item) => <li key={item}>{item}</li>)}</ul>
-                        </div>
-                      </div>
-                      <p className="work-tags">{project.tags.join(', ')}. Location: {project.location.join(', ')}. Evidence: {project.status.toLowerCase()}.</p>
-                      <button type="button" className="button button-agent" onClick={() => askAgentAbout(`Tell me about ${project.title}`, 'project')}>Ask #askToTPM about this project</button>
-                    </div>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
+          {visibleProjects.some((project) => project.featured) ? (
+            <ul className="work-list">{visibleProjects.filter((project) => project.featured).map(renderProject)}</ul>
+          ) : null}
+          {visibleProjects.some((project) => !project.featured) ? (
+            <>
+              <h3 className="work-more-title">More projects</h3>
+              <p className="work-more-lede">Programs and earlier work, also on my CV and in #askToTPM.</p>
+              <ul className="work-list work-list-more">{visibleProjects.filter((project) => !project.featured).map(renderProject)}</ul>
+            </>
+          ) : null}
         </section>
 
         <section id="career" className="section career" aria-labelledby="career-title">

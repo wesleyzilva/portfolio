@@ -5,6 +5,9 @@ import {
   chronologyEntries,
   certifications,
   atsCvDownloads,
+  handsOn,
+  lastFourProjects,
+  projectsDelivered,
   lastTwoYearsFocus,
   recruiterQuickRead,
   workModel,
@@ -222,6 +225,34 @@ const impactChunk = {
   keywords: 'impact result results measurable metrics numbers achievement achievements highlight highlights kpi outcome outcomes biggest proud best',
 };
 
+// 20+ projects, the 10 ready to present and the last four, as on the first screen and the Work section.
+const projectsChunk = {
+  id: 'profile-projects',
+  type: 'profile',
+  title: `Projects: ${projectsDelivered} delivered, 10 ready to present`,
+  section: 'work',
+  lead: `Wesley has delivered ${projectsDelivered} projects and keeps 10 ready to present in an interview. His last four were a cloud migration, a data migration, a security program and, now, payments-journey data with AI agents and skills built inside the lakehouse, all in a post-M&A payments environment.`,
+  bullets: [
+    ...lastFourProjects.map((row) => row.summary),
+    `The 10 ready to present: ${projectCards.filter((project) => project.featured).map((project) => project.title).join('; ')}.`,
+  ],
+  maxBullets: 5,
+  // Only the vocabulary of the question itself: the project types live in the bullets, so a question about one technology still lands on its project card.
+  keywords: 'projects project portfolio how many number count twenty selected ten present presentation walk through interview case studies last latest recent four projetos ultimos quatro recentes apresentar selecionados',
+};
+
+// Where each technology on the page was used hands-on; the same lines as the Hands-on section.
+const handsOnChunk = {
+  id: 'profile-hands-on',
+  type: 'profile',
+  title: 'Hands-on technical depth',
+  section: 'hands-on',
+  lead: 'Wesley is hands-on in the technologies he lists, and each one comes with the place he used it himself.',
+  bullets: handsOn.map((row) => `${row.stack}: ${row.chat ?? row.did}`),
+  maxBullets: 7,
+  keywords: 'hands-on hands on handson practical practitioner technical depth code coding coder programmer programming developer build builds built himself myself own hands individual contributor deep dive stack technologies mao massa pratica tecnico profundidade',
+};
+
 const qualityChunk = {
   id: 'profile-quality',
   type: 'profile',
@@ -399,6 +430,8 @@ export const knowledgeBase = [
   ...tpmChunks,
   ...storyChunks,
   impactChunk,
+  projectsChunk,
+  handsOnChunk,
   qualityChunk,
   recentChunk,
   ...focusChunks,
@@ -429,6 +462,8 @@ export const suggestedQuestions = [
   tpmQuestions.planning,
   'Does he know QA and AWS projects?',
   'What was his biggest measurable impact?',
+  'How hands-on is he with the technologies he lists?',
+  'What were his last four projects?',
   storyQuestions.simpleSolution,
   storyQuestions.technical,
   tpmQuestions.risks,
@@ -447,6 +482,8 @@ const Q = {
   ...tpmQuestions,
   ...storyQuestions,
   impact: 'What was his biggest measurable impact?',
+  handsOn: 'How hands-on is he with the technologies he lists?',
+  lastProjects: 'What were his last four projects?',
   distributed: 'Has he led distributed or global teams?',
   cv: 'Can I get an updated CV in ATS format?',
   current: 'What is his current role?',
@@ -528,11 +565,14 @@ const followUpsById = {
   'profile-agentic': [Q.simpleSolution, Q.governance, Q.ai],
   'profile-ai': [Q.agentic, Q.brand, Q.impact],
   'profile-impact': [Q.story, Q.metrics, Q.security],
+  'profile-projects': [Q.handsOn, Q.security, Q.current],
+  'profile-hands-on': [Q.lastProjects, Q.technical, Q.ai],
   'profile-quality': [Q.risks, Q.governance, Q.security],
   'recent-journey': [Q.current, Q.dataManagement, Q.impact],
   'focus-cybersecurity': [Q.security, Q.quality, Q.qaAws],
   'focus-data-management': [Q.dataManagement, Q.databricks, Q.mna],
   'project-security-compliance': [Q.story, Q.risks, Q.quality],
+  'project-cloud-migration': [Q.security, Q.databricks, Q.legacy],
   'project-data-engineering': [Q.databricks, Q.mna, Q.current],
   'project-data-modernization': [Q.dataManagement, Q.impact, Q.qaAws],
   'project-agile-transformation': [Q.stakeholders, Q.metrics, Q.edtech],
@@ -552,7 +592,7 @@ const followUpsById = {
   'skills-itsm-incident-management': [Q.support, Q.quality, Q.career],
   'skills-reporting-analytics': [Q.journey, Q.databricks, Q.impact],
   'skills-crm-stakeholder-alignment': [Q.stakeholders, Q.support, Q.journey],
-  'skills-cloud-infrastructure-pm-level-': [Q.security, Q.databricks, Q.legacy],
+  'skills-cloud-infrastructure': [Q.security, Q.databricks, Q.legacy],
   'skills-security-compliance-governance': [Q.security, Q.quality, Q.qaAws],
   'skills-finance-erp': [Q.mna, Q.current, Q.impact],
 };

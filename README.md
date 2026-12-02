@@ -10,13 +10,14 @@ https://wesleyzilva.github.io/portfolio/
 
 The site is one page, English first, with these sections:
 
-- **First screen**: the title, the current role (Applied AI Engineer | Payments Data at Serasa Experian), three LinkedIn results linked to their proof, Download CV and Email.
+- **First screen**: the title, the current role (Applied AI Engineer | Payments Data at Serasa Experian), 20+ projects and the last four (cloud migration, data migration, security and, now, payments-journey data with AI agents and skills built inside the lakehouse), each linked to its project, then Download CV, "Check my fit with #askToTPM", Email and LinkedIn.
 - **#askToTPM**, the agent named after the hashtag on Wesley's LinkedIn posts. It opens with an invitation to the recruiter ("Paste your job description. See how I fit."), a one-click sample job and a sample report: one line with evidence, one with adjacent experience and one to discuss, marked by the same engine a pasted job goes through, with a highlighter that runs once the report is on screen. The full report shows a coverage bar, the proof for each requirement, what is not in the CV, the CV that fits the role and a summary to copy for the hiring team. It also answers questions, shows each step (plan, retrieve, verify, answer) once you ask, highlights the words the CV confirmed and links every claim to its source. An EN/PT switch answers in Portuguese; a question written in Portuguese is answered in Portuguese too. The pasted job description never leaves the browser and is masked in session replays.
 - **The #askToTPM pill**: the same ink button with a highlighter dot opens the agent from the first screen ("Check my fit with #askToTPM"), from roles and projects, and from the corner.
 - **#askToTPM button**: after you scroll past the agent, a button in the corner ("#askToTPM Check my fit") opens the same conversation in a side panel (a bottom sheet on phones). It never opens by itself. The "Ask #askToTPM about this" buttons on roles and projects open the panel without moving the page; Esc, the Close button or a click outside closes it and returns focus to where you were.
 - **Results**: the LinkedIn headline numbers as a ledger, each line linked to the work behind it.
 - **Two roles**: Applied AI Engineer and Agentic TPM, every line linked to its proof.
-- **Work**: 14 case studies with filters (Applied AI, program delivery, data platforms, engineering, founder), payments data first.
+- **Hands-on, with proof**: each technology on the page with what Wesley did himself and where to check it: a project, the career entry or the code (`handsOn` in `src/data/cvData.js`).
+- **Work**: the 10 projects he keeps ready to present (out of 20+), the last four first, then 5 more projects, with filters (Applied AI, program delivery, data platforms, engineering, founder). The cards marked `featured` in `src/data/cvData.js` are the 10.
 - **Career**, **Founder of DataSocIAl**, **Education and credentials** and **Contact** with the ATS CVs and the classic CV in 7 languages.
 
 Old links keep working: `#portfolio`, `#about`, `#last-two-years` and `#skills` land on Work, Career, Results and Credentials.
@@ -30,7 +31,7 @@ The LinkedIn profile ([linkedin.com/in/wesleyzilva](https://www.linkedin.com/in/
 3. `public/llms.txt` and the metadata in `index.html` repeat the headline and the key facts for search engines and AI assistants.
 4. The GitHub profile overview ([github.com/wesleyzilva](https://github.com/wesleyzilva)) links every claim back to this site.
 
-`src/data/sync.test.js` runs with `npm test` and fails when a LinkedIn role or date in the ATS generator is missing from the site timeline, when the headline differs between the page, `llms.txt` and the ATS CV, when the payments data project is not the first card, or when an interviewer search term (#askToTPM, Agentic TPM, TPM, Applied AI Engineer, Payments Data, Engineer & Founder, DataSocIAl, AI Engineering, Databricks, AWS, Kubernetes, Terraform, PSM III) has no evidence in the chat or in `llms.txt`.
+`src/data/sync.test.js` runs with `npm test` and fails when a LinkedIn role or date in the ATS generator is missing from the site timeline, when the headline differs between the page, `llms.txt` and the ATS CV, when the payments data project is not the first card, when the 10 featured projects and the last four are not the first cards, or when an interviewer search term (#askToTPM, Agentic TPM, TPM, Applied AI Engineer, Payments Data, Engineer & Founder, DataSocIAl, AI Engineering, Databricks, AWS, Kubernetes, Terraform, PSM III, Hands-on) has no evidence in the chat or in `llms.txt`.
 
 When LinkedIn changes, update the ATS generator first, then `cvData.js`, then `llms.txt` and `index.html`, and run `npm test`.
 
