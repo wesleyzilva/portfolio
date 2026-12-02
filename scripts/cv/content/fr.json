@@ -1,0 +1,131 @@
+{
+  "lang": "fr",
+  "page": "a4",
+  "labels": {
+    "summary": "PROFIL",
+    "experience": "EXPÉRIENCE PROFESSIONNELLE",
+    "projects": "PROJETS",
+    "education": "FORMATION",
+    "skills": "COMPÉTENCES, CERTIFICATIONS ET LANGUES",
+    "certifications": "Certifications",
+    "honors": "Distinctions",
+    "publications": "Publications",
+    "languages": "Langues",
+    "colon": " :"
+  },
+  "location": "Pato Branco (PR), Brésil (à distance)",
+  "education": [
+    { "school": "Centro Universitário Plínio Leite", "place": "Brésil", "detail": "Diplôme de troisième cycle en ingénierie de l'IA (en cours)", "dates": "Prévu en 2027" },
+    { "school": "Université fédérale de São Carlos (UFSCar)", "place": "São Carlos (SP), Brésil", "detail": "Diplôme de troisième cycle en génie logiciel, web, Java et bases de données", "dates": "2018 - 2019" },
+    { "school": "Centro Universitário Central Paulista (UNICEP)", "place": "São Carlos (SP), Brésil", "detail": "Diplôme de bachelor en génie électrique", "dates": "2005 - 2011" }
+  ],
+  "certifications": "Professional Scrum Master III (PSM III) | Lean Six Sigma Yellow Belt | Certified Angular Developer | Certified JavaScript Developer | Datadog - Tagging Best Practices | Datadog - Dashboards",
+  "honors": "Transfert de connaissances et modernisation | Reconnaissance du travail agile au service des systèmes d'information | Agile Coach",
+  "publications": "A block programming interface for educational mobile robots | Retrofit of reclosers in electric power grids",
+  "languages": "Portugais (langue maternelle), anglais (professionnel complet), espagnol (notions), chinois (notions)",
+  "roles": {
+    "amdocs": {
+      "company": "Amdocs",
+      "place": "São Carlos (SP), Brésil",
+      "title": "Technical Support Specialist",
+      "dates": "juil. 2013 - mars 2016",
+      "bullets": [
+        "A garanti des SLA stricts sur des plateformes télécom BSS/OSS grâce au support mondial Tier 2/3 et à l'analyse des causes racines avec des hubs d'ingénierie en Inde et aux États-Unis (Remedy, Clarify CRM).",
+        "A optimisé les traitements batch Oracle DB en automatisant des routines Unix Shell Script et PL/SQL, et a réglé le middleware Tuxedo et WebLogic pour la haute disponibilité."
+      ]
+    },
+    "xbot": {
+      "company": "XBot",
+      "place": "São Carlos (SP), Brésil",
+      "title": "Product Owner | EdTech Startup",
+      "dates": "nov. 2010 - juil. 2013",
+      "bullets": [
+        "A généré 4 millions de R$ de ventes en 3 ans en définissant les roadmaps de robotique éducative et de simulateurs de sécurité industrielle, et en alignant le go-to-market de 12 équipes commerciales au Brésil."
+      ]
+    },
+    "bernardin": {
+      "company": "Bernardin Consultants",
+      "place": "Cotia (SP), Brésil",
+      "title": "International Consultant (French Contractor) | Brazilian Tender",
+      "dates": "janv. 2010 - déc. 2010",
+      "bullets": [
+        "A accompagné des entreprises européennes entrant en Amérique latine par la prospection B2B, l'étude de faisabilité financière et l'analyse concurrentielle, en lien avec des acteurs brésiliens de la défense, de l'industrie de précision et de l'aviation militaire."
+      ]
+    }
+  },
+  "cvs": [
+    {
+      "profile": "agentic-tpm",
+      "file": "CV_AgenticTPM_WesleySilva_FR.pdf",
+      "legacy": ["CV_FR_ WesleySilva_GlobalAgileDeliveryManager.pdf"],
+      "title": "Wesley Gomes da Silva - Applied AI Engineer et Agentic TPM - CV",
+      "keywords": "TPM, Chef de projet technique, Applied AI Engineer, Données de paiement, Hands-on, LLM, Agents IA, Skills d'agents, MCP, RAG, Databricks, Spark, Python, SQL, AWS, Kubernetes, Terraform, Amplitude, Datadog, GitHub Copilot, DevSecOps, SAFe, PSM III, DataSocIAl",
+      "headline": "Applied AI Engineer & Agentic TPM | Données de paiement | Produits IA et data (Databricks, Cloud) | PSM III",
+      "summary": "Applied AI Engineer et Agentic TPM avec plus de 14 ans d'expérience et plus de 20 projets livrés avec des squads d'ingénierie internationales en Amérique latine, aux États-Unis, au Royaume-Uni, en Afrique du Sud et en Inde. Hands-on sur Databricks, Python, SQL, les agents IA (MCP, RAG) et AWS avec Kubernetes et Terraform. Quatre derniers projets : une migration cloud, une migration de données, un programme de sécurité et, aujourd'hui, les données du parcours de paiement avec des agents IA et des skills d'agents dans le lakehouse, dans un environnement de paiements post-fusion-acquisition. Engineer & Founder de DataSocIAl et étudiant de troisième cycle en ingénierie de l'IA (fin prévue en 2027). Ouvert aux postes à distance nearshore, offshore et internationaux.",
+      "experience": [
+        {
+          "company": "Serasa Experian (Flexpag)",
+          "place": "Pato Branco (PR), Brésil",
+          "title": "Applied AI Engineer | Payments Data",
+          "dates": "août 2026 - aujourd'hui",
+          "bullets": [
+            "Construit, hands-on, des agents IA et des skills d'agents dans l'écosystème lakehouse de Databricks pour faire évoluer les données du parcours de paiement après la fusion-acquisition, connectés à Databricks, Amplitude et Datadog via MCP.",
+            "A réduit de 20% les abandons de transaction au checkout sur les flux de facturation des services publics pour entreprises, en simplifiant la récurrence de paiement avec un cadre d'utilisabilité essentialiste fondé sur les données du parcours.",
+            "A raccourci de 35% les cycles de définition des fonctionnalités et de livraison des PRD en intégrant des workflows GenAI (Claude, ChatGPT, Cursor, GitHub Copilot) au discovery et à l'affinage.",
+            "A accru l'intention de paiement et l'engagement en concevant et en affinant (fine-tuning) un système de recommandation à base de LLM qui anticipe le parcours client.",
+            "A piloté des projets d'ingénierie clés sans Product Owner formel, dont l'intégration d'un Hub avec un frontend White Label et des intégrations API avec les clients."
+          ]
+        },
+        {
+          "company": "Serasa Experian (Flexpag)",
+          "place": "Recife (PE), Brésil",
+          "title": "IT Coordinator | Tech Project Manager",
+          "dates": "nov. 2024 - août 2026",
+          "bullets": [
+            "A livré le programme post-acquisition en 1,5 an pour un plan de 2 ans en menant, hands-on, la migration vers AWS avec Kubernetes et Terraform (infrastructure as code), avec des critères de zéro interruption et un rollback automatisé, en parallèle des chantiers sécurité et données.",
+            "A réduit de 90% le risque de sécurité en éliminant plus de 1 200 vulnérabilités sur plus de 100 applications en 6 mois, avec des garde-fous DevSecOps sur Veracode, Rapid7 et Wiz, dans le respect de PCI-DSS et de la LGPD.",
+            "A garanti 100% de précision transactionnelle pour plus de 500 millions de R$ par mois de flux de paiement en migrant l'analytique historique vers un lakehouse Databricks/Spark avec MLOps, selon les règles de la BACEN et de la FEBRABAN."
+          ]
+        },
+        {
+          "company": "Serasa Experian (Shared Services)",
+          "place": "São Carlos (SP), Brésil",
+          "title": "Agile Delivery Manager",
+          "dates": "avr. 2021 - nov. 2024",
+          "bullets": [
+            "A accéléré jusqu'à 45% la vitesse de livraison du SDLC en pilotant le déploiement, la formation et l'adoption de GitHub Copilot et d'espaces GenAI dans les unités d'ingénierie.",
+            "A synchronisé les OKR de la direction sur 5 squads internationales (plus de 35 personnes) en Amérique latine, aux États-Unis, au Royaume-Uni et en Afrique du Sud en animant le PI Planning et la gouvernance SAFe avec des métriques de flux (vélocité, throughput, lead time).",
+            "A supprimé la dépendance aux fournisseurs sur l'automatisation IA pour la Legal Tech et les plateformes RH d'entreprise (HCM, rémunération globale) en gérant des contrats au forfait et des backlogs sur OutSystems low-code.",
+            "A maintenu 100% de précision transactionnelle et réduit le MTTR sur des plateformes de facturation à fort volume grâce à la gestion des incidents ITIL de niveau 3 en 24/7 ; a dirigé des portails Customer Success et un design system sur Figma."
+          ]
+        },
+        {
+          "company": "Serasa Experian",
+          "place": "São Carlos (SP), Brésil",
+          "title": "Full Stack Engineer",
+          "dates": "mars 2016 - avr. 2021",
+          "bullets": [
+            "A modernisé des composants mainframe en microservices cloud-native (Java, Spring Boot, .NET) avec CI/CD et contrôles de sécurité automatisés, en tant qu'ingénieur full stack sur des plateformes de facturation et de CRM.",
+            "A maintenu 100% de précision de facturation et réduit le MTTR grâce au support L3 en 24/7 et à l'observabilité avec Dynatrace et Datadog.",
+            "A supprimé la dépendance au fournisseur en internalisant les opérations cœur, et a construit des portails en libre-service intégrés à Salesforce et OutSystems."
+          ]
+        },
+        "@amdocs",
+        "@xbot",
+        "@bernardin"
+      ],
+      "projects": [
+        "DataSocIAl, Engineer & Founder (2025 - aujourd'hui) : a construit de bout en bout ONGanizator, une plateforme de gouvernance et de levée de fonds pour les organisations à impact social (Next.js, NestJS, TypeScript) ; MVP sur wesleyzilva.github.io/ONGanizator.",
+        "#askToTPM : agent fondé sur le CV, sur le portfolio, qui répond avec ses sources et vérifie les offres d'emploi exigence par exigence (React, recherche dans le navigateur).",
+        "AppliedAIEngineer : travaux pratiques du troisième cycle en ingénierie de l'IA en TensorFlow.js (système de recommandation, vision par ordinateur avec YOLO).",
+        "Portfolio : 10 des plus de 20 projets, chacun avec contexte, rôle, actions et résultats, sur wesleyzilva.github.io/portfolio."
+      ],
+      "skills": [
+        ["Techniques hands-on", "Databricks, Apache Spark (SQL), Python, SQL, LLM, RAG, MCP, agents IA et skills d'agents, AWS, Kubernetes, Terraform (IaC), Docker, CI/CD, Java, Spring Boot, Angular, TypeScript, JavaScript, .NET, Next.js, NestJS, Oracle, PL/SQL, Shell Script"],
+        ["IA appliquée et données", "Systèmes de recommandation à base de LLM, fine-tuning de modèles, analytique du parcours de paiement, conversion au checkout, workflows agentiques, Claude, ChatGPT, Cursor, GitHub Copilot, TensorFlow.js, Amplitude, Datadog, MLOps, data lakehouse"],
+        ["Pilotage de programmes", "Gestion technique de programmes, PI Planning, SAFe, Scrum (PSM III), Kanban, OKR, métriques DORA, gouvernance de livraisons au forfait, gestion des fournisseurs, internalisation, ITIL, gestion des incidents L3 en 24/7"],
+        ["Sécurité et outils", "DevSecOps, Veracode, Rapid7, Wiz, Checkmarx, PCI-DSS, LGPD, BACEN, FEBRABAN, Dynatrace, Azure, GCP, Jira, Azure DevOps, ServiceNow, Confluence, Figma, OutSystems, Salesforce"]
+      ]
+    }
+  ]
+}

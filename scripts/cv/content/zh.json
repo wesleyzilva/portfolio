@@ -1,0 +1,131 @@
+{
+  "lang": "zh",
+  "page": "a4",
+  "labels": {
+    "summary": "职业概述",
+    "experience": "工作经历",
+    "projects": "项目",
+    "education": "教育背景",
+    "skills": "技能、认证与语言",
+    "certifications": "认证",
+    "honors": "荣誉",
+    "publications": "出版物",
+    "languages": "语言",
+    "colon": "："
+  },
+  "location": "巴西 帕拉纳州 帕托布兰科（远程）",
+  "education": [
+    { "school": "Centro Universitário Plínio Leite", "place": "巴西", "detail": "人工智能工程研究生课程（在读）", "dates": "预计 2027 年" },
+    { "school": "圣卡洛斯联邦大学 (UFSCar)", "place": "巴西 圣保罗州 圣卡洛斯", "detail": "软件工程、Web、Java 与数据库研究生课程", "dates": "2018 - 2019" },
+    { "school": "Centro Universitário Central Paulista (UNICEP)", "place": "巴西 圣保罗州 圣卡洛斯", "detail": "电气工程学士", "dates": "2005 - 2011" }
+  ],
+  "certifications": "Professional Scrum Master III (PSM III) | Lean Six Sigma Yellow Belt | Certified Angular Developer | Certified JavaScript Developer | Datadog - Tagging Best Practices | Datadog - Dashboards",
+  "honors": "知识转移与现代化 | 支持 IT 系统的敏捷工作获表彰 | Agile Coach（敏捷教练）",
+  "publications": "A block programming interface for educational mobile robots | Retrofit of reclosers in electric power grids",
+  "languages": "葡萄牙语（母语）、英语（专业熟练）、西班牙语（初级）、中文（初级）",
+  "roles": {
+    "amdocs": {
+      "company": "Amdocs",
+      "place": "巴西 圣保罗州 圣卡洛斯",
+      "title": "Technical Support Specialist",
+      "dates": "2013年7月 - 2016年3月",
+      "bullets": [
+        "严格达成电信 BSS/OSS 平台的 SLA：提供全球二/三线支持和根因分析，协同印度和美国的工程中心（Remedy、Clarify CRM）。",
+        "优化 Oracle 数据库批处理：自动化 Unix Shell 脚本和 PL/SQL 例程，并调优 Tuxedo 和 WebLogic 中间件，保障高可用。"
+      ]
+    },
+    "xbot": {
+      "company": "XBot",
+      "place": "巴西 圣保罗州 圣卡洛斯",
+      "title": "Product Owner | EdTech Startup",
+      "dates": "2010年11月 - 2013年7月",
+      "bullets": [
+        "3 年内实现 400 万雷亚尔销售额：制定教育机器人和工业安全模拟器的产品路线图，并协调巴西 12 个销售团队的市场推广。"
+      ]
+    },
+    "bernardin": {
+      "company": "Bernardin Consultants",
+      "place": "巴西 圣保罗州 科蒂亚",
+      "title": "International Consultant (French Contractor) | Brazilian Tender",
+      "dates": "2010年1月 - 2010年12月",
+      "bullets": [
+        "协助欧洲企业进入拉丁美洲：开展 B2B 市场开拓、财务可行性和竞争分析，并作为与巴西国防、精密工业和军用航空机构的联络人。"
+      ]
+    }
+  },
+  "cvs": [
+    {
+      "profile": "agentic-tpm",
+      "file": "CV_AgenticTPM_WesleySilva_ZH.pdf",
+      "legacy": ["CV_CH_ WesleySilva_GlobalAgileDeliveryManager.pdf"],
+      "title": "Wesley Gomes da Silva - Applied AI Engineer 与 Agentic TPM - 简历",
+      "keywords": "TPM, 技术项目经理, Applied AI Engineer, 支付数据, Hands-on, LLM, AI 智能体, 智能体技能, MCP, RAG, Databricks, Spark, Python, SQL, AWS, Kubernetes, Terraform, Amplitude, Datadog, GitHub Copilot, DevSecOps, SAFe, PSM III, DataSocIAl",
+      "headline": "Applied AI Engineer & Agentic TPM | 支付数据 | AI 与数据产品（Databricks、云）| PSM III",
+      "summary": "Applied AI Engineer 兼 Agentic TPM，拥有 14 年以上经验，与拉丁美洲、美国、英国、南非和印度的全球工程团队交付了 20 多个项目。亲自动手使用 Databricks、Python、SQL、AI 智能体（MCP、RAG）以及基于 Kubernetes 和 Terraform 的 AWS。最近四个项目：云迁移、数据迁移、安全项目，以及当前在并购后的支付环境中，在湖仓（lakehouse）内构建 AI 智能体和智能体技能来演进支付旅程数据。DataSocIAl 的 Engineer & Founder，人工智能工程研究生在读（预计 2027 年毕业）。可接受近岸、离岸及国际远程职位。",
+      "experience": [
+        {
+          "company": "Serasa Experian (Flexpag)",
+          "place": "巴西 帕拉纳州 帕托布兰科",
+          "title": "Applied AI Engineer | Payments Data",
+          "dates": "2026年8月 - 至今",
+          "bullets": [
+            "在 Databricks 湖仓生态中亲自构建 AI 智能体和智能体技能，于并购后演进支付旅程数据，并通过 MCP 连接 Databricks、Amplitude 和 Datadog。",
+            "将企业公用事业账单流程中的结账交易流失率降低 20%：基于旅程数据，以精简的可用性框架简化循环支付。",
+            "将功能定义和 PRD 交付周期缩短 35%：把 GenAI 工作流（Claude、ChatGPT、Cursor、GitHub Copilot）融入需求探索与细化。",
+            "提升支付意愿和用户参与度：设计并微调基于 LLM、可预判客户旅程的推荐系统。",
+            "在没有正式 Product Owner 的情况下主导关键工程项目，包括 Hub 与白标（White Label）前端的集成以及与客户的 API 集成。"
+          ]
+        },
+        {
+          "company": "Serasa Experian (Flexpag)",
+          "place": "巴西 伯南布哥州 累西腓",
+          "title": "IT Coordinator | Tech Project Manager",
+          "dates": "2024年11月 - 2026年8月",
+          "bullets": [
+            "以 1.5 年完成原计划 2 年的并购后整合项目：亲自主导基于 Kubernetes 和 Terraform（基础设施即代码）的 AWS 云迁移，设定零停机标准和自动回滚，并与安全和数据工作流并行推进。",
+            "在 6 个月内消除 100 多个应用中的 1,200 多个漏洞，使安全风险降低 90%：基于 Veracode、Rapid7 和 Wiz 构建 DevSecOps 防护机制，符合 PCI-DSS 和 LGPD。",
+            "为每月逾 5 亿雷亚尔的支付流量实现 100% 交易准确性：将遗留分析迁移至 Databricks/Spark 湖仓并引入 MLOps，符合 BACEN 和 FEBRABAN 规定。"
+          ]
+        },
+        {
+          "company": "Serasa Experian (Shared Services)",
+          "place": "巴西 圣保罗州 圣卡洛斯",
+          "title": "Agile Delivery Manager",
+          "dates": "2021年4月 - 2024年11月",
+          "bullets": [
+            "将 SDLC 交付速度提升最高 45%：主导 GitHub Copilot 和 GenAI 工作空间在各工程部门的推广、培训和落地。",
+            "统一拉丁美洲、美国、英国和南非 5 个国际团队（35 人以上）的高管 OKR：主持 PI Planning 和 SAFe 治理，并以流动指标（速率、吞吐量、交付周期）管理。",
+            "消除 Legal Tech AI 自动化和企业 HR 平台（HCM、全面薪酬）的供应商锁定：在 OutSystems 低代码平台上管理固定范围合同和待办事项。",
+            "在大规模账单平台上保持 100% 交易准确性并缩短 MTTR：负责 7×24 小时 ITIL 三线事件管理；主导 Customer Success 门户和 Figma 设计系统。"
+          ]
+        },
+        {
+          "company": "Serasa Experian",
+          "place": "巴西 圣保罗州 圣卡洛斯",
+          "title": "Full Stack Engineer",
+          "dates": "2016年3月 - 2021年4月",
+          "bullets": [
+            "作为账单和 CRM 平台的全栈工程师，将大型机组件现代化为云原生微服务（Java、Spring Boot、.NET），配备 CI/CD 和自动化安全检查。",
+            "保持 100% 账单准确性并缩短 MTTR：提供 7×24 小时三线支持，使用 Dynatrace 和 Datadog 进行可观测性监控。",
+            "消除供应商锁定：将核心运营从供应商转为内部团队，并构建与 Salesforce 和 OutSystems 集成的自助服务门户。"
+          ]
+        },
+        "@amdocs",
+        "@xbot",
+        "@bernardin"
+      ],
+      "projects": [
+        "DataSocIAl，Engineer & Founder（2025 - 至今）：从零构建 ONGanizator，一个面向社会影响力组织的治理与筹款平台（Next.js、NestJS、TypeScript）；MVP：wesleyzilva.github.io/ONGanizator。",
+        "#askToTPM：作品集中基于简历的 AI 智能体，回答问题时附带来源，并逐条核对职位要求（React，浏览器内检索）。",
+        "AppliedAIEngineer：人工智能工程研究生课程的 TensorFlow.js 实验（推荐系统、YOLO 计算机视觉）。",
+        "作品集：20 多个项目中的 10 个，每个都包含背景、角色、行动和成果：wesleyzilva.github.io/portfolio。"
+      ],
+      "skills": [
+        ["动手技术", "Databricks、Apache Spark (SQL)、Python、SQL、LLM、RAG、MCP、AI 智能体与智能体技能、AWS、Kubernetes、Terraform (IaC)、Docker、CI/CD、Java、Spring Boot、Angular、TypeScript、JavaScript、.NET、Next.js、NestJS、Oracle、PL/SQL、Shell Script"],
+        ["应用 AI 与数据", "基于 LLM 的推荐系统、模型微调、支付旅程分析、结账转化、智能体工作流、Claude、ChatGPT、Cursor、GitHub Copilot、TensorFlow.js、Amplitude、Datadog、MLOps、数据湖仓"],
+        ["项目群管理", "技术项目群管理、PI Planning、SAFe、Scrum (PSM III)、Kanban、OKR、DORA 指标、固定范围交付治理、供应商管理、内部化、ITIL、7×24 小时三线事件管理"],
+        ["安全与工具", "DevSecOps、Veracode、Rapid7、Wiz、Checkmarx、PCI-DSS、LGPD、BACEN、FEBRABAN、Dynatrace、Azure、GCP、Jira、Azure DevOps、ServiceNow、Confluence、Figma、OutSystems、Salesforce"]
+      ]
+    }
+  ]
+}

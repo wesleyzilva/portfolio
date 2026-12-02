@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchJob, namedGaps, splitRequirements, summarizeMatch, looksLikeJobPost, statusFor, SAMPLE_JOB } from './jobMatch.js';
+import { matchJob, namedGaps, splitRequirements, summarizeMatch, looksLikeJobPost, looksPortuguese, statusFor, SAMPLE_JOB } from './jobMatch.js';
 import { askAgent } from './agent.js';
 
 const APPLIED_AI_JOB = `Applied AI Engineer, Payments
@@ -71,6 +71,23 @@ test('personal interests never count as professional evidence', () => {
 test('IT coordination roles get the IT Coordinator CV', () => {
   const result = matchJob('IT Coordinator for a payments company\nRun ITIL incident management and vendor governance\nCoordinate squads and SLAs');
   assert.equal(result.cv.id, 'it-coordinator');
+});
+
+test('a job post in Portuguese gets the Portuguese CV, with the English one alongside', () => {
+  const post = `Vaga: Engenheiro de IA Aplicada
+- Experiência com Databricks e Python em dados de pagamentos
+- Conhecimento em agentes de IA, RAG e MCP
+- Inglês avançado e atuação com equipes remotas`;
+  const result = matchJob(post);
+  assert.equal(looksPortuguese(post), true);
+  assert.equal(result.cv.fileName, 'CV_ATS_AgenticTPM_WesleySilva_PT.pdf');
+  assert.equal(result.cvAlt.fileName, 'CV_ATS_AgenticTPM_WesleySilva.pdf');
+  assert.match(summarizeMatch(result, { lang: 'pt' }), /CV recomendado: CV ATS em português/);
+
+  const english = matchJob(APPLIED_AI_JOB);
+  assert.equal(looksPortuguese(APPLIED_AI_JOB), false);
+  assert.equal(english.cv.fileName, 'CV_ATS_AgenticTPM_WesleySilva.pdf');
+  assert.equal(english.cvAlt.lang, 'pt');
 });
 
 test('the summary lists every requirement with its status and the CV link', () => {

@@ -1,0 +1,130 @@
+{
+  "lang": "ar",
+  "page": "a4",
+  "labels": {
+    "summary": "الملخص المهني",
+    "experience": "الخبرة المهنية",
+    "projects": "المشاريع",
+    "education": "التعليم",
+    "skills": "المهارات والشهادات واللغات",
+    "certifications": "الشهادات",
+    "honors": "التكريمات",
+    "publications": "المنشورات",
+    "languages": "اللغات"
+  },
+  "location": "باتو برانكو، بارانا، البرازيل (عن بُعد)",
+  "education": [
+    { "school": "Centro Universitário Plínio Leite", "place": "البرازيل", "detail": "دراسات عليا في هندسة الذكاء الاصطناعي (قيد الدراسة)", "dates": "التخرج المتوقع 2027" },
+    { "school": "Federal University of São Carlos (UFSCar)", "place": "ساو كارلوس، ساو باولو، البرازيل", "detail": "دراسات عليا في هندسة البرمجيات والويب وJava وقواعد البيانات", "dates": "2018 - 2019" },
+    { "school": "Centro Universitário Central Paulista (UNICEP)", "place": "ساو كارلوس، ساو باولو، البرازيل", "detail": "بكالوريوس الهندسة الكهربائية", "dates": "2005 - 2011" }
+  ],
+  "certifications": "Professional Scrum Master III (PSM III) | Lean Six Sigma Yellow Belt | Certified Angular Developer | Certified JavaScript Developer | Datadog - Tagging Best Practices | Datadog - Dashboards",
+  "honors": "نقل المعرفة والتحديث | تقدير للعمل الرشيق في دعم أنظمة تقنية المعلومات | Agile Coach",
+  "publications": "A block programming interface for educational mobile robots | Retrofit of reclosers in electric power grids",
+  "languages": "البرتغالية (اللغة الأم)، الإنجليزية (مستوى مهني كامل)، الإسبانية (مبتدئ)، الصينية (مبتدئ)",
+  "roles": {
+    "amdocs": {
+      "company": "Amdocs",
+      "place": "ساو كارلوس، ساو باولو، البرازيل",
+      "title": "Technical Support Specialist",
+      "dates": "يوليو 2013 - مارس 2016",
+      "bullets": [
+        "حافظ على الالتزام الصارم باتفاقيات مستوى الخدمة لمنصات BSS/OSS للاتصالات عبر دعم عالمي من المستويين الثاني والثالث وتحليل الأسباب الجذرية مع مراكز هندسية في الهند والولايات المتحدة (Remedy وClarify CRM).",
+        "حسّن المعالجة الدفعية لقاعدة بيانات Oracle بأتمتة إجراءات Unix Shell Script وPL/SQL، وضبط البرمجيات الوسيطة Tuxedo وWebLogic لتحقيق إتاحة عالية."
+      ]
+    },
+    "xbot": {
+      "company": "XBot",
+      "place": "ساو كارلوس، ساو باولو، البرازيل",
+      "title": "Product Owner | EdTech Startup",
+      "dates": "نوفمبر 2010 - يوليو 2013",
+      "bullets": [
+        "حقق مبيعات بقيمة 4 ملايين ريال برازيلي خلال 3 سنوات بتحديد خرائط الطريق لروبوتات تعليمية ومحاكيات للسلامة الصناعية، ومواءمة خطط الدخول إلى السوق لـ12 فريق مبيعات في البرازيل."
+      ]
+    },
+    "bernardin": {
+      "company": "Bernardin Consultants",
+      "place": "كوتيا، ساو باولو، البرازيل",
+      "title": "International Consultant (French Contractor) | Brazilian Tender",
+      "dates": "يناير 2010 - ديسمبر 2010",
+      "bullets": [
+        "دعم شركات أوروبية في دخول أمريكا اللاتينية من خلال استكشاف أسواق B2B ودراسات الجدوى المالية والتحليل التنافسي، بصفته حلقة وصل مع جهات برازيلية في الدفاع والصناعات الدقيقة والطيران العسكري."
+      ]
+    }
+  },
+  "cvs": [
+    {
+      "profile": "agentic-tpm",
+      "file": "CV_AgenticTPM_WesleySilva_AR.pdf",
+      "legacy": ["CV_ARABIC_ WesleySilva_GlobalAgileDeliveryManager.pdf"],
+      "title": "Wesley Gomes da Silva - Applied AI Engineer و Agentic TPM - السيرة الذاتية",
+      "keywords": "TPM, مدير برامج تقنية, Applied AI Engineer, بيانات المدفوعات, Hands-on, LLM, وكلاء الذكاء الاصطناعي, MCP, RAG, Databricks, Spark, Python, SQL, AWS, Kubernetes, Terraform, Amplitude, Datadog, GitHub Copilot, DevSecOps, SAFe, PSM III, DataSocIAl",
+      "headline": "Applied AI Engineer & Agentic TPM | بيانات المدفوعات | منتجات الذكاء الاصطناعي والبيانات (Databricks، السحابة) | PSM III",
+      "summary": "مهندس ذكاء اصطناعي تطبيقي (Applied AI Engineer) ومدير برامج تقنية بأسلوب وكيلي (Agentic TPM) يتمتع بأكثر من 14 عامًا من الخبرة، وأنجز أكثر من 20 مشروعًا مع فرق هندسية عالمية في أمريكا اللاتينية والولايات المتحدة والمملكة المتحدة وجنوب أفريقيا والهند. يعمل بشكل عملي مباشر (hands-on) على Databricks وPython وSQL ووكلاء الذكاء الاصطناعي (MCP وRAG) وAWS مع Kubernetes وTerraform. آخر أربعة مشاريع: ترحيل إلى السحابة، وترحيل للبيانات، وبرنامج للأمن، وحاليًا بيانات رحلة المدفوعات مع وكلاء ذكاء اصطناعي ومهارات وكلاء داخل بيئة lakehouse، في بيئة مدفوعات ما بعد الاندماج والاستحواذ. Engineer & Founder لشركة DataSocIAl، ويتابع دراسات عليا في هندسة الذكاء الاصطناعي (التخرج المتوقع 2027). منفتح على الأدوار عن بُعد من نوع nearshore وoffshore والأدوار الدولية.",
+      "experience": [
+        {
+          "company": "Serasa Experian (Flexpag)",
+          "place": "باتو برانكو، بارانا، البرازيل",
+          "title": "Applied AI Engineer | Payments Data",
+          "dates": "أغسطس 2026 - حتى الآن",
+          "bullets": [
+            "يبني بشكل عملي وكلاء ذكاء اصطناعي ومهارات وكلاء داخل منظومة lakehouse في Databricks لتطوير بيانات رحلة المدفوعات بعد الاندماج والاستحواذ، مع ربطها بـDatabricks وAmplitude وDatadog عبر MCP.",
+            "خفّض حالات التخلي عن المعاملات عند الدفع بنسبة 20% في تدفقات فواتير المرافق للشركات، بتبسيط الدفع المتكرر بإطار قابلية استخدام جوهري مبني على بيانات الرحلة.",
+            "قلّص دورات تعريف الميزات وتسليم وثائق متطلبات المنتج (PRD) بنسبة 35% بدمج مسارات عمل الذكاء الاصطناعي التوليدي (Claude وChatGPT وCursor وGitHub Copilot) في مراحل الاستكشاف والتحسين.",
+            "رفع نية الدفع والتفاعل بتصميم نظام توصيات قائم على LLM وضبطه الدقيق (fine-tuning) ليتوقع رحلة العميل.",
+            "قاد مشاريع هندسية رئيسية دون وجود Product Owner رسمي، منها تكامل Hub مع واجهة White Label وتكاملات API مع العملاء."
+          ]
+        },
+        {
+          "company": "Serasa Experian (Flexpag)",
+          "place": "ريسيفي، بيرنامبوكو، البرازيل",
+          "title": "IT Coordinator | Tech Project Manager",
+          "dates": "نوفمبر 2024 - أغسطس 2026",
+          "bullets": [
+            "أنجز برنامج ما بعد الاستحواذ في 1.5 سنة مقابل خطة مدتها سنتان، بقيادته العملية لترحيل المنصة إلى AWS باستخدام Kubernetes وTerraform (البنية التحتية كرمز) مع معايير انعدام التوقف والتراجع الآلي، بالتوازي مع مساري الأمن والبيانات.",
+            "خفّض مخاطر الأمن بنسبة 90% بإزالة أكثر من 1,200 ثغرة في أكثر من 100 تطبيق خلال 6 أشهر، عبر ضوابط DevSecOps باستخدام Veracode وRapid7 وWiz وفق PCI-DSS وLGPD.",
+            "حقق دقة معاملات بنسبة 100% لتدفقات مدفوعات تتجاوز 500 مليون ريال برازيلي شهريًا بترحيل التحليلات القديمة إلى lakehouse على Databricks/Spark مع MLOps، وفق قواعد BACEN وFEBRABAN."
+          ]
+        },
+        {
+          "company": "Serasa Experian (Shared Services)",
+          "place": "ساو كارلوس، ساو باولو، البرازيل",
+          "title": "Agile Delivery Manager",
+          "dates": "أبريل 2021 - نوفمبر 2024",
+          "bullets": [
+            "سرّع تسليم دورة حياة تطوير البرمجيات (SDLC) بنسبة تصل إلى 45% بقيادة إطلاق GitHub Copilot ومساحات عمل الذكاء الاصطناعي التوليدي والتدريب عليها في وحدات الهندسة.",
+            "وحّد أهداف ونتائج الإدارة العليا (OKRs) عبر 5 فرق دولية (أكثر من 35 عضوًا) في أمريكا اللاتينية والولايات المتحدة والمملكة المتحدة وجنوب أفريقيا بإدارة PI Planning وحوكمة SAFe بمقاييس التدفق (السرعة والإنتاجية ومدة التسليم).",
+            "أنهى الارتهان للموردين في أتمتة الذكاء الاصطناعي للتقنية القانونية ومنصات الموارد البشرية للمؤسسات (HCM والتعويضات الشاملة) بإدارة عقود محددة النطاق وقوائم المهام على OutSystems منخفضة الكود.",
+            "حافظ على دقة معاملات 100% وخفّض متوسط زمن الإصلاح (MTTR) في منصات فوترة عالية الحجم بإدارة الحوادث وفق ITIL من المستوى الثالث على مدار الساعة؛ وأدار بوابات Customer Success ونظام تصميم في Figma."
+          ]
+        },
+        {
+          "company": "Serasa Experian",
+          "place": "ساو كارلوس، ساو باولو، البرازيل",
+          "title": "Full Stack Engineer",
+          "dates": "مارس 2016 - أبريل 2021",
+          "bullets": [
+            "حدّث مكونات الحاسوب المركزي إلى خدمات مصغرة سحابية (Java وSpring Boot و.NET) مع CI/CD وفحوصات أمنية آلية، بصفته مهندسًا متكامل التخصصات لمنصات الفوترة وإدارة علاقات العملاء.",
+            "حافظ على دقة فوترة 100% وخفّض متوسط زمن الإصلاح بتقديم دعم من المستوى الثالث على مدار الساعة مع المراقبة عبر Dynatrace وDatadog.",
+            "أنهى الارتهان للمورد بنقل العمليات الأساسية إلى فريق داخلي، وبنى بوابات خدمة ذاتية متكاملة مع Salesforce وOutSystems."
+          ]
+        },
+        "@amdocs",
+        "@xbot",
+        "@bernardin"
+      ],
+      "projects": [
+        "DataSocIAl، Engineer & Founder (2025 - حتى الآن): بنى من البداية إلى النهاية منصة ONGanizator للحوكمة وجمع التمويل للمنظمات ذات الأثر الاجتماعي (Next.js وNestJS وTypeScript)؛ النسخة الأولية: wesleyzilva.github.io/ONGanizator.",
+        "#askToTPM: وكيل ذكاء اصطناعي مبني على السيرة الذاتية في ملف الأعمال، يجيب مع ذكر المصادر ويطابق الوصف الوظيفي متطلبًا بمتطلب (React، بحث داخل المتصفح).",
+        "AppliedAIEngineer: مختبرات الدراسات العليا في هندسة الذكاء الاصطناعي باستخدام TensorFlow.js (نظام توصيات، رؤية حاسوبية بـYOLO).",
+        "ملف الأعمال: 10 من أكثر من 20 مشروعًا، لكل منها السياق والدور والإجراءات والنتائج، على wesleyzilva.github.io/portfolio."
+      ],
+      "skills": [
+        ["تقنية عملية (Hands-on)", "Databricks، Apache Spark (SQL)، Python، SQL، LLMs، RAG، MCP، وكلاء الذكاء الاصطناعي ومهارات الوكلاء، AWS، Kubernetes، Terraform (IaC)، Docker، CI/CD، Java، Spring Boot، Angular، TypeScript، JavaScript، .NET، Next.js، NestJS، Oracle، PL/SQL، Shell Script"],
+        ["الذكاء الاصطناعي التطبيقي والبيانات", "أنظمة التوصيات القائمة على LLM، الضبط الدقيق للنماذج، تحليلات رحلة المدفوعات، التحويل عند الدفع، مسارات العمل الوكيلية، Claude، ChatGPT، Cursor، GitHub Copilot، TensorFlow.js، Amplitude، Datadog، MLOps، data lakehouse"],
+        ["إدارة البرامج", "الإدارة التقنية للبرامج، PI Planning، SAFe، Scrum (PSM III)، Kanban، OKRs، مقاييس DORA، حوكمة التسليم محدد النطاق، إدارة الموردين، التوطين الداخلي للعمليات، ITIL، إدارة الحوادث من المستوى الثالث على مدار الساعة"],
+        ["الأمن والأدوات", "DevSecOps، Veracode، Rapid7، Wiz، Checkmarx، PCI-DSS، LGPD، BACEN، FEBRABAN، Dynatrace، Azure، GCP، Jira، Azure DevOps، ServiceNow، Confluence، Figma، OutSystems، Salesforce"]
+      ]
+    }
+  ]
+}

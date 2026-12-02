@@ -1,0 +1,38 @@
+{
+  "CV_ATS_AgenticTPM_WesleySilva.pdf": {
+    "sha256": "ca902e6ad9bdeff54e4aeefa550e9ac5c5f65e9c05550692787165331c83e7a7",
+    "built": 1796228419
+  },
+  "CV_ATS_AgenticTPM_WesleySilva_PT.pdf": {
+    "sha256": "78023fb270470dfa7a2c4db5505cc85a7b91ad1491fa1d3f8b0a239c959da880",
+    "built": 1796228419
+  },
+  "CV_ATS_ITCoordinator_WesleySilva.pdf": {
+    "sha256": "94c8170edea6d80602b55d0f3127ecf9dad397831b90b50a9d0e015766586db6",
+    "built": 1796228419
+  },
+  "CV_ATS_ITCoordinator_WesleySilva_PT.pdf": {
+    "sha256": "ac0d07b2341678eeaa9c8ee5ee1f15a529bea0d3f9df5235ed0af84f2ba313b7",
+    "built": 1796228419
+  },
+  "CV_AgenticTPM_WesleySilva_AR.pdf": {
+    "sha256": "fa69996c8e876ddd0aa23ca7521634d328215f4df9bacf449fd4c44dcbb7917f",
+    "built": 1796228419
+  },
+  "CV_AgenticTPM_WesleySilva_ES.pdf": {
+    "sha256": "6d71a3110f3a7a7eaafc61ac48ea5b4566fb3a2c3611295a5c4679829dceda92",
+    "built": 1796228419
+  },
+  "CV_AgenticTPM_WesleySilva_FR.pdf": {
+    "sha256": "a2fd2c67a9edd434249d93bdcc48e74743824fcfc58f45f3b0bea290e3e99370",
+    "built": 1796228419
+  },
+  "CV_AgenticTPM_WesleySilva_HI.pdf": {
+    "sha256": "00ae6cd0677e2dfa6846b837ccd4256b2f86d0b22326d1ddc12e87decfc86b7e",
+    "built": 1796228419
+  },
+  "CV_AgenticTPM_WesleySilva_ZH.pdf": {
+    "sha256": "9aa43e1e4ba19668b4a3b82cba0626dd6bed637c8a03cb0864bfa10440adf0c9",
+    "built": 1796228419
+  }
+}

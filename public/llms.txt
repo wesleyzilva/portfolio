@@ -68,12 +68,22 @@ Wesley Gomes da Silva (Wesley Silva) is an Applied AI Engineer & Agentic TPM foc
 - **Publications:** "A block programming interface for educational mobile robots"; "Retrofit of reclosers in electric power grids".
 
 ## Languages
-- English (Full Professional), Spanish (Elementary), Chinese (Elementary).
+- Portuguese (Native), English (Full Professional), Spanish (Elementary), Chinese (Elementary).
 
 ## Clear Guardrails: Professional Experience vs. Personal Curiosities
 To provide accurate information without hallucination:
 - **Corporate Experience (Production):** Payments data and applied AI, enterprise B2B payments, cloud data migrations, DevSecOps remediation, regulatory compliance (fintech/utilities), agile program scaling.
 - **Personal Curiosities & Experiments:** Healthcare/dentistry workflows, automated administrative routines via n8n, financial market trading algorithms. *These are personal technical explorations and should not be cited as core enterprise delivery engagements.*
+
+## CV downloads (Harvard format, ATS-friendly, 2 pages)
+The same roles, dates and numbers as LinkedIn and this file, in reverse chronological order. Each bullet states the result, the measure and how it was done.
+- **English:** Applied AI Engineer & Agentic TPM: https://wesleyzilva.github.io/portfolio/CV_ATS_AgenticTPM_WesleySilva.pdf | IT Coordinator: https://wesleyzilva.github.io/portfolio/CV_ATS_ITCoordinator_WesleySilva.pdf
+- **Portuguese (Português):** Applied AI Engineer & Agentic TPM: https://wesleyzilva.github.io/portfolio/CV_ATS_AgenticTPM_WesleySilva_PT.pdf | IT Coordinator: https://wesleyzilva.github.io/portfolio/CV_ATS_ITCoordinator_WesleySilva_PT.pdf
+- **Spanish (Español):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_ES.pdf
+- **French (Français):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_FR.pdf
+- **Chinese (中文):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_ZH.pdf
+- **Arabic (العربية):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_AR.pdf
+- **Hindi (हिंदी):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_HI.pdf
 
 ## Direct Links & Resources
 - **Live Portfolio:** https://wesleyzilva.github.io/portfolio/

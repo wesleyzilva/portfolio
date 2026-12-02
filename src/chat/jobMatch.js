@@ -2,7 +2,7 @@
 // Checks a job description against Wesley's CV, one requirement at a time.
 // Every match points to evidence in the CV; anything without evidence is marked "to discuss", never invented.
 import { assessRequirement, tokenize } from './agent.js';
-import { cvDownloadOptions } from './knowledge.js';
+import { cvFor } from '../data/cvData.js';
 
 // Job-post boilerplate that says nothing about the skills being asked for.
 const BOILERPLATE = new Set(tokenize([
@@ -87,9 +87,20 @@ export const looksLikeJobPost = (text) => {
   return trimmed.split(/\n+/).filter((line) => line.trim()).length >= 3 || trimmed.length >= 280;
 };
 
+// Words of a job post written in Portuguese (accents removed). Two or more of them make it a Portuguese post.
+const PT_POST_WORDS = /\b(vaga|vagas|requisitos|responsabilidades|atividades|experiencia|conhecimento|conhecimentos|desejavel|desejaveis|diferenciais|graduacao|beneficios|atuar|atuacao|gestao|projetos|equipe|equipes|dados|pagamentos|seguranca|nuvem|ingles|avancado|remoto|contratacao)\b/g;
+
+export const looksPortuguese = (text) => {
+  const plain = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return new Set(plain.match(PT_POST_WORDS) ?? []).size >= 2;
+};
+
+// The CV that fits the post: the IT Coordinator CV for IT roles, the Applied AI Engineer & Agentic TPM CV otherwise,
+// in the language of the post (Portuguese or English). The same profile in the other language comes along.
 export const recommendedCv = (text) => {
-  const wantsIt = IT_ROLE_CASE.test(text) || IT_ROLE_ANY.test(text);
-  return cvDownloadOptions.find((cv) => cv.id === (wantsIt ? 'it-coordinator' : 'agentic-tpm')) ?? cvDownloadOptions[0];
+  const profile = IT_ROLE_CASE.test(text) || IT_ROLE_ANY.test(text) ? 'it-coordinator' : 'agentic-tpm';
+  const cvLang = looksPortuguese(text) ? 'pt' : 'en';
+  return { cv: cvFor(cvLang, profile), cvAlt: cvFor(cvLang === 'pt' ? 'en' : 'pt', profile) };
 };
 
 export const matchJob = (text) => {
@@ -123,7 +134,7 @@ export const matchJob = (text) => {
     .slice(0, 3)
     .map((entry) => entry.source);
 
-  return { requirements, counts, overall, strongestEvidence, cv: recommendedCv(text) };
+  return { requirements, counts, overall, strongestEvidence, ...recommendedCv(text) };
 };
 
 const STATUS_LABELS = {
@@ -148,7 +159,7 @@ export const summarizeMatch = (result, { lang = 'en', siteUrl = 'https://wesleyz
       return `- [${statusLabel(item.status, lang)}] ${item.line}${source ? ` (${isPt ? 'fonte' : 'source'}: ${source})` : ''}`;
     }),
     '',
-    `${isPt ? 'CV recomendado' : 'Recommended CV'}: ${result.cv.label} (${siteUrl}${encodeURIComponent(result.cv.fileName)})`,
+    `${isPt ? 'CV recomendado' : 'Recommended CV'}: ${isPt ? result.cv.labelPt : result.cv.label} (${siteUrl}${encodeURIComponent(result.cv.fileName)})`,
     `${isPt ? 'Portfólio' : 'Portfolio'}: ${siteUrl}`,
     `${isPt ? 'Verificado com o #askToTPM' : 'Checked with #askToTPM'}: ${siteUrl}#askToTPM`,
     'Contact: wesley.zilva@gmail.com',
