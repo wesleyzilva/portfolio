@@ -21,6 +21,9 @@ const SEARCH_TERMS = [
   'DataSocIAl',
   'AI Engineering',
   'Databricks',
+  'AWS',
+  'Kubernetes',
+  'Terraform',
   'PSM III',
 ];
 

@@ -133,7 +133,7 @@ CVS = [
             ("Program and Project Management", "Technical Program Management, Agile Delivery, PI Planning, SAFe, OKRs, Roadmaps, Fixed-Scope Delivery Governance, Vendor Management, Insourcing, Remote Team Management, Executive Alignment, Hub Integrations, SDLC"),
             ("Agile, Delivery and Operations", "Scrum (PSM III), SAFe, Kanban, DORA Metrics, Jira, Azure DevOps, Monday.com, Confluence, Notion, Figma, Lean Six Sigma Yellow Belt, ITIL, 24/7 L3 Incident Management, MTTR, ServiceNow"),
             ("Data and Engineering", "Databricks, Apache Spark, MLOps, Data Lakehouse, Java, Spring Boot, Angular, JavaScript, .NET, OutSystems (Low-Code), Salesforce, Shell Script, PL/SQL, Oracle"),
-            ("Cloud, Security and Observability", "AWS (migration), Azure, GCP, Docker, Kubernetes, CI/CD, DevSecOps, Veracode, Rapid7, Wiz, Checkmarx, PCI-DSS, LGPD, BACEN, FEBRABAN, Datadog, Dynatrace"),
+            ("Cloud, Security and Observability", "AWS (migration), Kubernetes, Terraform (IaC), Azure, GCP, Docker, CI/CD, DevSecOps, Veracode, Rapid7, Wiz, Checkmarx, PCI-DSS, LGPD, BACEN, FEBRABAN, Datadog, Dynatrace"),
         ],
         "experience": [
             {
@@ -155,6 +155,7 @@ CVS = [
                 "place": "Recife, PE",
                 "dates": "Nov 2024 - Aug 2026",
                 "bullets": [
+                    "Structured and ran the AWS cloud migration workstream with Kubernetes and Terraform (infrastructure as code), one of three post-acquisition workstreams alongside cybersecurity and data.",
                     "Built and executed a DevSecOps guardrail framework across 100+ applications with Veracode, Rapid7 and Wiz within a cybersecurity remediation and AWS cloud migration program, reducing security risk by 90% by eliminating 1,200+ vulnerabilities in 6 months.",
                     "Orchestrated end-to-end modernization of legacy analytics to Databricks and Apache Spark with MLOps (data lakehouse), delivering 100% transactional accuracy for R$500M+ per month under BACEN and FEBRABAN regulation.",
                 ],
@@ -214,7 +215,7 @@ CVS = [
             ("IT Coordination and Operations", "IT Team Coordination, Squad and Vendor Management, Fixed-Scope Delivery Governance, Insourcing, 24/7 L2/L3 Incident Management, ITIL, ITSM, ServiceNow, Remedy, Clarify CRM, SLA Governance, MTTR, Root Cause Analysis, Knowledge Transfer, Lean Six Sigma Yellow Belt, Executive Reporting"),
             ("Data and Platforms", "Databricks, Apache Spark, MLOps, Data Lakehouse, Datadog, Dynatrace, Billing Systems, Oracle, PL/SQL, Pentaho ETL, Power BI, Tableau"),
             ("Security and Compliance", "DevSecOps, Veracode, Rapid7, Wiz, Checkmarx, PCI-DSS, LGPD, BACEN, FEBRABAN"),
-            ("Engineering and Cloud", "Java, Spring Boot, Angular, JavaScript, .NET, OutSystems (Low-Code), Salesforce, Unix/Linux, Shell Script, CI/CD, GitHub Actions, AWS (migration), Azure, GCP, Docker, Kubernetes, Tuxedo, WebLogic"),
+            ("Engineering and Cloud", "Java, Spring Boot, Angular, JavaScript, .NET, OutSystems (Low-Code), Salesforce, Unix/Linux, Shell Script, CI/CD, GitHub Actions, AWS (migration), Kubernetes, Terraform (IaC), Azure, GCP, Docker, Tuxedo, WebLogic"),
             ("Agile and Tools", "Scrum (PSM III), SAFe, PI Planning, Kanban, OKRs, DORA Metrics, Jira, Azure DevOps, Confluence, Figma, GitHub Copilot, Generative AI"),
         ],
         "experience": [
@@ -234,6 +235,7 @@ CVS = [
                 "place": "Recife, PE",
                 "dates": "Nov 2024 - Aug 2026",
                 "bullets": [
+                    "Structured and ran the AWS cloud migration workstream with Kubernetes and Terraform (infrastructure as code), one of three post-acquisition workstreams alongside cybersecurity and data.",
                     "Built and ran a DevSecOps guardrail framework across 100+ applications with Veracode, Rapid7 and Wiz within a cybersecurity remediation and AWS cloud migration program, eliminating 1,200+ vulnerabilities and reducing security risk by 90% in 6 months while maintaining PCI-DSS and LGPD compliance.",
                     "Orchestrated end-to-end migration of legacy analytics to Databricks and Apache Spark with MLOps, delivering 100% transactional accuracy for R$500M+ per month under strict BACEN and FEBRABAN constraints.",
                 ],

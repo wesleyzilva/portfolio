@@ -138,7 +138,7 @@ export const tpmChunks = [
     section: 'about',
     lead: 'Wesley is technical enough to architect and senior enough to own the outcome, which is the core of a Technical Program Manager role.',
     bullets: [
-      'Technical depth: started as a full stack engineer and Unix/Oracle DBA, and still works with Databricks, Spark, CI/CD and cloud migrations.',
+      'Technical depth: started as a full stack engineer and Unix/Oracle DBA, and still works with Databricks, Spark, CI/CD and AWS cloud migrations with Kubernetes and Terraform.',
       'Program leadership: PSM III, SAFe, PI Planning, OKRs and fixed-scope delivery governance.',
       'Product thinking: Product Owner at an EdTech startup, and currently runs technical product discovery for B2B payment journeys as an Applied AI Engineer.',
       'Agentic edge: uses MCP and GenAI tools daily to shorten discovery and delivery cycles.',
