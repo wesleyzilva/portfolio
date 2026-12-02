@@ -26,6 +26,38 @@ const IT_ROLE_ANY = /\b(itil|itsm|service desk|incident management|it coordinato
 
 export const STATUS_THRESHOLDS = { evidence: 0.67, adjacent: 0.34 };
 
+// The sample job behind "Try a sample job" and the sample report. It keeps two honest gaps (Flink and Rust)
+// so a recruiter sees that what is not in the CV is marked, never claimed.
+export const SAMPLE_JOB = `Applied AI Engineer, Payments
+- Build LLM-based recommendation systems for payment journeys
+- Analyze checkout funnels with Databricks and Amplitude
+- Design RAG pipelines and agentic workflows with MCP
+- Run delivery with PI Planning across distributed squads
+- Kubernetes and Terraform on AWS
+- Event streaming with Kafka and Flink
+- Nice to have: Rust for low-latency services`;
+
+// Named tools and technologies in a line (Rust, GraphQL, AWS, C++). The first word of a line is skipped,
+// because sentence case capitalizes it anyway.
+const namedWords = (line) => {
+  const words = [];
+  for (const found of line.matchAll(/[A-Za-z][A-Za-z0-9+#.]*/g)) {
+    const word = found[0].replace(/\.+$/, '');
+    const first = line.slice(0, found.index).trim() === '';
+    const named = /[A-Z]/.test(word.slice(1)) || /[0-9+#]/.test(word) || (!first && /^[A-Z]/.test(word));
+    if (!named) continue;
+    const [term] = tokenize(word);
+    if (term && !words.some((entry) => entry.word === word)) words.push({ word, term });
+  }
+  return words;
+};
+
+// Named technologies of a line that the CV does not mention.
+export const namedGaps = (line, unmatchedStems = []) => {
+  const wanted = new Set(unmatchedStems);
+  return namedWords(line).filter((entry) => wanted.has(entry.term)).map((entry) => entry.word);
+};
+
 export const statusFor = (score) => {
   if (score >= STATUS_THRESHOLDS.evidence) return 'evidence';
   if (score >= STATUS_THRESHOLDS.adjacent) return 'adjacent';
@@ -64,7 +96,15 @@ export const matchJob = (text) => {
   const requirements = splitRequirements(text)
     .map((line) => ({ line, ...assessRequirement(line, { ignore: BOILERPLATE }) }))
     .filter((item) => item.termCount > 0)
-    .map((item) => ({ ...item, status: statusFor(item.score) }));
+    .map((item) => {
+      const named = namedWords(item.line);
+      const gaps = named.filter((entry) => item.unmatchedStems.includes(entry.term)).map((entry) => entry.word);
+      const anchored = named.some((entry) => item.matchedStems.includes(entry.term));
+      // A named technology the CV does not have keeps the line out of "evidence", however many generic words match:
+      // adjacent at most when another named technology of the line is in the CV (Kafka, not Flink), to discuss otherwise.
+      const score = gaps.length ? Math.min(item.score, anchored ? 0.5 : 0.2) : item.score;
+      return { ...item, score, namedGaps: gaps, genericOnly: gaps.length > 0 && !anchored, status: statusFor(score) };
+    });
 
   const counts = { evidence: 0, adjacent: 0, discuss: 0 };
   requirements.forEach((item) => { counts[item.status] += 1; });
@@ -103,7 +143,8 @@ export const summarizeMatch = (result, { lang = 'en', siteUrl = 'https://wesleyz
       : `Wesley Silva (Applied AI Engineer & Agentic TPM): ${result.counts.evidence} of ${total} requirements with direct evidence in the CV, ${result.overall}% fit.`,
     '',
     ...result.requirements.map((item) => {
-      const source = item.evidence[0]?.title ?? item.adjacentEvidence[0]?.title;
+      // Generic words around a missing technology are not proof, so they are not cited.
+      const source = item.genericOnly ? item.adjacentEvidence[0]?.title : item.evidence[0]?.title ?? item.adjacentEvidence[0]?.title;
       return `- [${statusLabel(item.status, lang)}] ${item.line}${source ? ` (${isPt ? 'fonte' : 'source'}: ${source})` : ''}`;
     }),
     '',

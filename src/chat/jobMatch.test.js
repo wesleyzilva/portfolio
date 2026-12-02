@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchJob, splitRequirements, summarizeMatch, looksLikeJobPost, statusFor } from './jobMatch.js';
+import { matchJob, namedGaps, splitRequirements, summarizeMatch, looksLikeJobPost, statusFor, SAMPLE_JOB } from './jobMatch.js';
 import { askAgent } from './agent.js';
 
 const APPLIED_AI_JOB = `Applied AI Engineer, Payments
@@ -36,6 +36,28 @@ test('technology that is not in the CV is marked to discuss, never as evidence',
     assert.ok(!item.matched.some((term) => /rust|kotlin|firmware/i.test(term)), item.line);
   });
   assert.ok(result.requirements.every((item) => item.status !== 'evidence'));
+});
+
+test('a named technology missing from the CV keeps the line out of evidence', () => {
+  const result = matchJob('Applied AI Engineer\nNice to have: Rust for low-latency services\nBuild APIs with GraphQL and Kafka');
+  const rust = result.requirements.find((item) => item.line.includes('Rust'));
+  assert.equal(rust.status, 'discuss', 'only generic words match around Rust');
+  assert.deepEqual(rust.namedGaps, ['Rust']);
+  assert.equal(rust.genericOnly, true);
+  const graphql = result.requirements.find((item) => item.line.includes('GraphQL'));
+  assert.equal(graphql.status, 'adjacent', 'Kafka is in the CV, GraphQL is not');
+  assert.deepEqual(graphql.namedGaps, ['GraphQL']);
+  assert.ok(!summarizeMatch(result).includes('low adoption'), 'generic matches are not cited as a source');
+  assert.deepEqual(namedGaps('Python and SQL in production', []), []);
+  assert.deepEqual(namedGaps('Rust experience', ['rust']), [], 'the first word of a line is sentence case');
+});
+
+test('the sample job shows all three statuses, so the honesty is visible before anyone pastes a job', () => {
+  const result = matchJob(SAMPLE_JOB);
+  assert.ok(result.counts.evidence >= 4, JSON.stringify(result.counts));
+  assert.ok(result.counts.adjacent >= 1, JSON.stringify(result.counts));
+  assert.ok(result.counts.discuss >= 1, JSON.stringify(result.counts));
+  assert.equal(result.cv.id, 'agentic-tpm');
 });
 
 test('personal interests never count as professional evidence', () => {
