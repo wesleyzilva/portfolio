@@ -20,6 +20,7 @@
   --adjacent: #9a5b00;
   --discuss: #5b6178;
   --shadow: 0 30px 60px -40px rgba(20, 24, 58, 0.45);
+  --scrim: rgba(20, 24, 58, 0.45);
   --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Source Sans 3 Variable', 'Segoe UI', system-ui, sans-serif;
   --page: 1160px;
@@ -50,6 +51,7 @@
     --adjacent: #f2b35b;
     --discuss: #a2a8c3;
     --shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8);
+    --scrim: rgba(3, 5, 20, 0.62);
   }
 }
 
@@ -267,6 +269,18 @@ mark.mark-near {
   cursor: not-allowed;
 }
 
+.chip-primary {
+  border-color: var(--cobalt);
+  background: var(--cobalt-wash);
+  font-weight: 700;
+}
+
+.chip-primary:hover {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+}
+
 /* Header */
 
 .site-header {
@@ -341,18 +355,22 @@ mark.mark-near {
   }
 }
 
-/* Hero */
+/* Hero: the title, the current role, three results and the two ways to reach me, all before the agent */
 
 .hero {
   max-width: var(--page);
   margin: 0 auto;
-  padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+}
+
+.hero-top {
+  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
 }
 
 .hero-title {
   display: flex;
   flex-direction: column;
-  font-size: clamp(2.9rem, 1rem + 6vw, 6.4rem);
+  font-size: clamp(2.9rem, 1rem + 5.4vw, 5.8rem);
   font-stretch: 82%;
   font-weight: 740;
   line-height: 0.92;
@@ -363,20 +381,17 @@ mark.mark-near {
   padding-left: 0.62em;
 }
 
-.hero-intro {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.25rem;
-  max-width: 64ch;
-  margin: clamp(1.4rem, 3vw, 2rem) 0 clamp(1.5rem, 3vw, 2.25rem);
+.hero-body {
+  display: grid;
+  gap: 1.6rem;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
 }
 
-.hero-photo {
-  flex: none;
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  object-fit: cover;
+.hero-main {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  max-width: 38rem;
 }
 
 .lede {
@@ -384,9 +399,83 @@ mark.mark-near {
   line-height: 1.45;
 }
 
-.hero-availability {
-  margin-top: 0.6rem;
-  color: var(--muted);
+.hero-facts {
+  color: var(--ink-soft);
+}
+
+.hero-facts strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  margin-top: 0.45rem;
+}
+
+.proof-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+
+.proof-list li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  border-top: 1px solid var(--line);
+}
+
+.proof-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.7rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.proof-figure {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.1rem + 1vw, 1.95rem);
+  font-weight: 720;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.proof-text {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.proof-row:hover .proof-text {
+  color: var(--cobalt);
+  text-decoration-color: var(--cobalt);
+}
+
+.proof-more {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -411,37 +500,16 @@ mark.mark-near {
   }
 }
 
-@media (min-width: 1100px) {
-  .hero-top {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-items: end;
-    column-gap: clamp(2rem, 4vw, 3.5rem);
-    margin-bottom: 2.25rem;
-  }
-
-  .hero-top .hero-title {
-    font-size: clamp(3.6rem, 0.5rem + 4.6vw, 5rem);
-  }
-
-  .hero-top .hero-intro {
-    gap: 1rem;
-    margin: 0;
-  }
-
-  .hero-top .hero-photo {
-    width: 64px;
-    height: 64px;
-  }
-
-  .hero-top .lede {
-    font-size: 1.2rem;
+@media (min-width: 900px) {
+  .hero-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 4.5rem);
   }
 }
 
 @media (max-width: 560px) {
-  .hero-photo {
-    display: none;
+  .proof-list {
+    column-gap: 0.85rem;
   }
 }
 
@@ -467,6 +535,13 @@ mark.mark-near {
   font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2rem);
   letter-spacing: -0.02em;
   font-weight: 720;
+}
+
+.console-tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .lang-switch {
@@ -805,6 +880,214 @@ mark.mark-near {
   height: 1.1rem;
   margin: 0.15rem 0 0;
   accent-color: var(--cobalt);
+}
+
+/* #askToTPM button and panel. Both open only when the visitor asks; the page stays where it was. */
+
+.agent-launcher {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 52px;
+  padding: 0.7rem 1.25rem 0.7rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 720 1.02rem/1 var(--font-display);
+  letter-spacing: -0.01em;
+  box-shadow: 0 14px 34px -14px rgba(20, 24, 58, 0.55);
+  cursor: pointer;
+}
+
+.agent-launcher::before {
+  content: '';
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: var(--mark);
+}
+
+.agent-launcher:hover {
+  background: var(--cobalt);
+  color: var(--on-cobalt);
+}
+
+.agent-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--scrim);
+}
+
+.agent-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  width: min(540px, 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  box-shadow: -24px 0 60px -30px rgba(20, 24, 58, 0.55);
+}
+
+.agent-panel:focus {
+  outline: none;
+}
+
+.console-panel {
+  padding: 0 clamp(1.1rem, 3vw, 1.75rem) 1.75rem;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.console-panel .console-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 1rem 0 0.7rem;
+  background: var(--surface);
+}
+
+.console-panel .console-title {
+  font-size: 1.45rem;
+}
+
+.console-panel .console-hint {
+  margin-top: 0;
+}
+
+/* In the panel the answer comes first: the steps shrink to one line and the composer follows the answer. */
+.console-panel .trace {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.35rem;
+  padding-top: 0;
+  border-top: 0;
+  font-size: 0.92rem;
+}
+
+.console-panel .trace-detail {
+  display: none;
+}
+
+.console-panel .console-output {
+  margin-top: 1rem;
+}
+
+.console-panel .console-output:empty {
+  display: none;
+}
+
+.console-panel .console-output:not(:empty) + .console-form {
+  margin-top: 1.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.console-panel .answer-row {
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+
+.console-panel .requirement {
+  grid-template-columns: 1fr;
+}
+
+.console-panel .requirement-status {
+  grid-row: auto;
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 720px) {
+  .agent-panel {
+    top: auto;
+    left: 0;
+    width: 100%;
+    max-height: 88vh;
+    max-height: 88dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -24px 60px -30px rgba(20, 24, 58, 0.55);
+  }
+
+  .console-panel .console-head {
+    padding-top: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-launcher {
+    animation: launcher-in 220ms ease-out both;
+  }
+
+  .agent-panel-backdrop {
+    animation: fade-in 200ms ease-out both;
+  }
+
+  .agent-panel {
+    animation: panel-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
+  .agent-panel {
+    animation-name: sheet-in;
+  }
+}
+
+@keyframes launcher-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Sections */
