@@ -1,0 +1,15 @@
+Oi, eu sou o Wesley Silva, Applied AI Engineer e Agentic TPM.
+Trabalho remoto, do Brasil, com times globais de engenharia.
+Hoje eu construo IA sobre dados de pagamentos na Serasa Experian:
+agentes e skills de IA dentro do lakehouse Databricks
+que reduziram em 20% o abandono no checkout.
+Antes disso, liderei a migração de mais de R$ 500 milhões por mês
+em pagamentos para um lakehouse Databricks, com 100% de acurácia.
+Em 14 anos e mais de 20 projetos, liderei squads internacionais,
+como 5 squads e mais de 35 pessoas em PI Planning com SAFe.
+Também sou founder da DataSocIAl.
+Não precisa acreditar só em mim: pergunte ao #askToTPM, o agente desta página.
+Cole a descrição da vaga, e ele confere cada requisito
+no meu CV, com a prova.
+Ou pergunte o que quiser sobre o meu trabalho.
+Obrigado por assistir. Vamos conversar.

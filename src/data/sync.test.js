@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { chronologyEntries, cvFiles, cvLanguages, lastFourProjects, projectCards } from './cvData.js';
+import { chronologyEntries, cvFiles, cvLanguages, lastFourProjects, projectCards, projectsDelivered, resultsLedger } from './cvData.js';
+import { introVideo } from './introVideo.js';
 import { knowledgeBase } from '../chat/knowledge.js';
 import { askAgent } from '../chat/agent.js';
 
@@ -137,4 +138,47 @@ test('the chat answers the headline questions from the matching evidence', async
     const top = answer.sources.slice(0, 2).map((source) => source.id);
     assert.ok(top.some((id) => expected.includes(id)), `${question} → ${top.join(', ')}`);
   }
+});
+
+// The 1-minute intro: scripts/intro/script.<lang>.txt holds what Wesley says, one caption per line.
+const introScript = (lang) => fs.readFileSync(`scripts/intro/script.${lang}.txt`, 'utf8').split('\n').map((line) => line.trim()).filter(Boolean);
+const introReady = Object.values(introVideo.videos).some((video) => video?.src);
+
+test('the intro says the same in English and Portuguese, with numbers that are still on the site', () => {
+  const en = introScript('en');
+  const pt = introScript('pt');
+  // The Portuguese captions of the English video reuse its timing, line by line.
+  assert.equal(pt.length, en.length, 'one Portuguese line per English line');
+  const numbers = (lines) => lines.join(' ').match(/\d+/g).join(' ');
+  assert.equal(numbers(pt), numbers(en), 'the same numbers, in the same order');
+  for (const lines of [en, pt]) {
+    const text = lines.join(' ');
+    for (const term of ['#askToTPM', 'Applied AI Engineer', 'Agentic TPM', 'DataSocIAl']) assert.ok(text.includes(term), `the intro does not say "${term}"`);
+    for (const line of lines) assert.ok(line.length <= 84, `longer than two caption lines: "${line}"`);
+  }
+  // A re-recording is expensive: if a figure leaves the results ledger, this fails before the video goes stale.
+  const ledger = resultsLedger.map((row) => `${row.what} ${row.result}`).join(' ');
+  for (const fact of ['−20%', 'R$500M+', '100% transactional accuracy', '5 squads, 35+ people']) {
+    assert.ok(ledger.includes(fact), `the intro quotes "${fact}", which is no longer in the results ledger`);
+  }
+  assert.equal(projectsDelivered, '20+', 'the intro says "more than 20 projects"');
+});
+
+test('every intro video in src/data/introVideo.js is in public/, with a poster and captions in English and Portuguese', { skip: !introReady && 'no intro video yet' }, () => {
+  for (const [lang, video] of Object.entries(introVideo.videos)) {
+    for (const file of [video.src, video.poster, ...Object.values(video.captions ?? {})]) {
+      assert.ok(file && fs.existsSync(`public/${file}`), `${lang}: public/${file} is missing`);
+    }
+    assert.ok(fs.statSync(`public/${video.src}`).size < 12 * 1024 * 1024, `${lang}: the video is over 12 MB; rebuild it with scripts/intro/build_intro.py`);
+    assert.deepEqual(Object.keys(video.captions ?? {}).sort(), ['en', 'pt'], `${lang}: captions`);
+    for (const file of Object.values(video.captions)) {
+      const vtt = fs.readFileSync(`public/${file}`, 'utf8');
+      assert.ok(vtt.startsWith('WEBVTT') && vtt.includes('-->'), `${file} is not a WebVTT file with cues`);
+    }
+  }
+});
+
+test('once the intro is on, llms.txt points to it instead of the old Loom video', { skip: !introReady && 'no intro video yet' }, () => {
+  assert.ok(llms.includes('?intro=1'), 'llms.txt has no link to the intro');
+  assert.ok(!llms.includes('loom.com'), 'llms.txt still links the old Loom video');
 });

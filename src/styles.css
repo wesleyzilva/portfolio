@@ -21,6 +21,7 @@
   --discuss: #5b6178;
   --shadow: 0 30px 60px -40px rgba(20, 24, 58, 0.45);
   --scrim: rgba(20, 24, 58, 0.45);
+  --stage: #14183a;
   --font-display: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Source Sans 3 Variable', 'Segoe UI', system-ui, sans-serif;
   --page: 1160px;
@@ -52,6 +53,7 @@
     --discuss: #a2a8c3;
     --shadow: 0 30px 60px -40px rgba(0, 0, 0, 0.8);
     --scrim: rgba(3, 5, 20, 0.62);
+    --stage: #090c24;
   }
 }
 
@@ -1292,6 +1294,280 @@ mark.mark-near {
   from {
     opacity: 0;
     transform: translateY(48px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The 1-minute intro: the video on the ink stage, the invitation to #askToTPM beside it, references below.
+   A centered dialog on wide screens, one column under 880px and a bottom sheet on phones, like the panel. */
+
+.intro-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  background: var(--scrim);
+}
+
+.intro-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  width: min(1080px, calc(100% - 2 * var(--gutter)));
+  height: fit-content;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 40px 90px -40px rgba(20, 24, 58, 0.65);
+}
+
+.intro-dialog:focus {
+  outline: none;
+}
+
+.intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+}
+
+.intro-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  background: var(--stage);
+}
+
+.intro-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--stage);
+}
+
+.intro-video::cue {
+  background: rgba(9, 12, 36, 0.82);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* On the ink stage the cobalt focus ring disappears: the highlighter yellow takes its place. */
+.intro-media :focus-visible {
+  outline-color: var(--mark);
+}
+
+.intro-sound {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem 0.55rem 0.85rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #14183a;
+  font: 700 0.98rem/1 var(--font-body);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+}
+
+.intro-sound:hover {
+  background: var(--mark);
+}
+
+.intro-sound svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/* Before it plays, the button sits low on the poster, clear of the face. */
+.intro-sound.is-play {
+  top: auto;
+  bottom: 11%;
+  left: 50%;
+  min-height: 52px;
+  padding: 0.7rem 1.35rem 0.7rem 1.05rem;
+  font-size: 1.05rem;
+  transform: translateX(-50%);
+}
+
+.intro-error {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 12, 36, 0.88);
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.intro-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: 1.1rem clamp(1.25rem, 2.4vw, 1.9rem) 1.4rem;
+}
+
+.intro-body .lang-switch {
+  margin-bottom: 0.35rem;
+}
+
+.intro-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 1.35rem + 1.3vw, 2.4rem);
+  font-weight: 720;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.intro-role {
+  margin: -0.3rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+.intro-lede {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.intro-actions {
+  margin-top: 0.25rem;
+}
+
+.intro-refs {
+  align-self: stretch;
+  margin-top: 0.5rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.intro-refs-title {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font: 700 0.92rem/1.2 var(--font-body);
+}
+
+.intro-refs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.98rem;
+}
+
+.intro-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.intro-close:hover {
+  border-color: var(--ink);
+}
+
+.intro-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 880px) {
+  .intro-dialog {
+    width: min(640px, calc(100% - 2 * var(--gutter)));
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-lede {
+    max-width: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .intro-dialog {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 94vh;
+    max-height: 94dvh;
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-radius: 20px 20px 0 0;
+  }
+
+  .intro-sound {
+    top: 0.7rem;
+    left: 0.7rem;
+  }
+
+  .intro-close {
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro-backdrop {
+    animation: fade-in 220ms ease-out both;
+  }
+
+  .intro-dialog {
+    animation: intro-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
+  .intro-dialog {
+    animation-name: sheet-in;
+  }
+}
+
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
   }
 
   to {

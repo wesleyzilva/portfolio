@@ -656,10 +656,11 @@ function AgentConsole({ session, lang, onLangChange, onOpenSource, onTrack, vari
   );
 }
 
-const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])';
 
 // The #askToTPM panel: opened only by the visitor, closes with Esc, keeps focus inside and returns it on close.
-export function AgentPanel({ open, onClose, labelledBy, children }) {
+// The intro video uses the same dialog with its own classes.
+export function AgentPanel({ open, onClose, labelledBy, children, className = 'agent-panel', backdropClassName = 'agent-panel-backdrop' }) {
   const panelRef = React.useRef(null);
 
   React.useEffect(() => {
@@ -714,8 +715,8 @@ export function AgentPanel({ open, onClose, labelledBy, children }) {
 
   return (
     <>
-      <div className="agent-panel-backdrop" aria-hidden="true" onClick={() => onClose('backdrop')} />
-      <div className="agent-panel" role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1} ref={panelRef}>
+      <div className={backdropClassName} aria-hidden="true" onClick={() => onClose('backdrop')} />
+      <div className={className} role="dialog" aria-modal="true" aria-labelledby={labelledBy} tabIndex={-1} ref={panelRef}>
         {children}
       </div>
     </>
