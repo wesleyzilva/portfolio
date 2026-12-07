@@ -1,6 +1,9 @@
 import React from 'react';
 
 import AgentConsole, { AgentPanel, cvHref, useAgentSession } from './components/AgentConsole.jsx';
+import IntroVideo from './components/IntroVideo.jsx';
+import { introVideo } from './data/introVideo.js';
+import { autoOpenDecision, markSeen, pickVideo, readSeen } from './lib/introRules.js';
 import {
   certifications,
   chronologyEntries,
@@ -40,6 +43,24 @@ const trackEvent = (eventName, params = {}) => {
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
+// The intro is on once its video is in public/intro/ and listed in src/data/introVideo.js.
+const introReady = Boolean(pickVideo(introVideo.videos, 'en'));
+const localStore = () => {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+};
+// After the intro, a link that opened it (?intro=1 or #intro) does not open it again on reload.
+const dropIntroFromUrl = () => {
+  const url = new URL(window.location.href);
+  const hadParam = url.searchParams.has('intro');
+  url.searchParams.delete('intro');
+  if (url.hash === '#intro') url.hash = '';
+  if (hadParam || window.location.hash === '#intro') window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+};
+
 // Where each kind of CV evidence lives on the page.
 const targetForSource = (id) => {
   if (id.startsWith('project-')) return { project: id.slice('project-'.length) };
@@ -69,7 +90,61 @@ function App() {
   const [openProject, setOpenProject] = React.useState(null);
   const [panelOpen, setPanelOpen] = React.useState(false);
   const [pastConsole, setPastConsole] = React.useState(false);
+  const [introOpen, setIntroOpen] = React.useState(false);
   const session = useAgentSession({ lang, onTrack: trackEvent });
+  const { setMode } = session;
+
+  const openIntro = React.useCallback((trigger) => {
+    setIntroOpen(true);
+    trackEvent('intro_video_open', { trigger });
+  }, []);
+
+  const finishIntro = () => {
+    markSeen(localStore(), introVideo.version);
+    dropIntroFromUrl();
+    setIntroOpen(false);
+  };
+
+  const closeIntro = React.useCallback((how, stats) => {
+    finishIntro();
+    trackEvent('intro_video_close', { how, ...stats });
+  }, []);
+
+  // The end of the video, or "Ask #askToTPM", goes straight to the conversation, ready for a question.
+  const introToChat = React.useCallback((trigger, stats) => {
+    finishIntro();
+    trackEvent('intro_video_to_chat', { trigger, ...stats });
+    setMode('ask');
+    setPanelOpen(true);
+    trackEvent('agent_panel_open', { trigger: `intro_${trigger}` });
+  }, [setMode]);
+
+  // The intro opens by itself once, on a plain visit. A visitor who scrolls, types or clicks first is left to read.
+  React.useEffect(() => {
+    const decision = autoOpenDecision({
+      search: window.location.search,
+      hash: window.location.hash,
+      seenVersion: readSeen(localStore()),
+      version: introVideo.version,
+      ready: introReady,
+    });
+    if (!decision.open) return undefined;
+    const engaged = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+    const stop = () => {
+      window.clearTimeout(timer);
+      engaged.forEach((name) => window.removeEventListener(name, cancel));
+    };
+    const cancel = () => {
+      stop();
+      trackEvent('intro_video_skipped', { reason: 'engaged_first' });
+    };
+    const timer = window.setTimeout(() => {
+      stop();
+      openIntro(decision.reason === 'link' ? 'link' : 'auto');
+    }, decision.reason === 'link' ? 0 : 700);
+    if (decision.reason !== 'link') engaged.forEach((name) => window.addEventListener(name, cancel, { passive: true }));
+    return stop;
+  }, [openIntro]);
 
   const scrollToId = React.useCallback((id) => {
     const element = document.getElementById(id);
@@ -261,6 +336,11 @@ function App() {
                   <a className="button button-primary" href={cvHref(primaryCv.fileName)} download lang={primaryCv.lang} onClick={() => trackCv(primaryCv, 'hero')}>{downloadLabel}</a>
                   <button type="button" className="button button-agent" onClick={() => startFitCheck('hero')}>Check my fit with #askToTPM</button>
                   <span className="hero-links">
+                    {introReady ? (
+                      <button type="button" className="link-button" aria-haspopup="dialog" onClick={() => openIntro('hero')}>
+                        {lang === 'pt' ? 'Minha apresentação (1 min)' : 'Watch my 1-min intro'}
+                      </button>
+                    ) : null}
                     <a href={cvHref(secondCv.fileName)} download lang={secondCv.lang} onClick={() => trackCv(secondCv, 'hero')}>
                       {secondCv.lang === 'pt' ? 'CV em português' : 'CV in English'}
                     </a>
@@ -523,7 +603,13 @@ function App() {
           <ul className="contact-links">
             <li><a href={contactLinks.linkedin} target="_blank" rel="noreferrer" onClick={() => trackLink('LinkedIn', contactLinks.linkedin, 'contact')}>LinkedIn</a></li>
             <li><a href={contactLinks.github} target="_blank" rel="noreferrer" onClick={() => trackLink('GitHub', contactLinks.github, 'contact')}>GitHub</a></li>
-            <li><a href={contactLinks.loom} target="_blank" rel="noreferrer" onClick={() => trackEvent('loom_video_intent', { video_title: 'Introduction', section: 'contact' })}>Video introduction on Loom</a></li>
+            <li>
+              {introReady ? (
+                <button type="button" className="link-button" aria-haspopup="dialog" onClick={() => openIntro('contact')}>Watch my 1-min intro</button>
+              ) : (
+                <a href={contactLinks.loom} target="_blank" rel="noreferrer" onClick={() => trackEvent('loom_video_intent', { video_title: 'Introduction', section: 'contact' })}>Video introduction on Loom</a>
+              )}
+            </li>
           </ul>
           <div className="cv-block">
             <h3>Download my CV</h3>
@@ -581,6 +667,23 @@ function App() {
           idPrefix="panel-"
         />
       </AgentPanel>
+
+      {introReady ? (
+        <IntroVideo
+          open={introOpen}
+          videos={introVideo.videos}
+          lang={lang}
+          onLangChange={setLang}
+          onClose={closeIntro}
+          onAsk={introToChat}
+          onTrack={trackEvent}
+          cv={primaryCv}
+          links={{ linkedin: contactLinks.linkedin, github: contactLinks.github, email: emailHref }}
+          onCv={(cv) => trackCv(cv, 'intro')}
+          onLink={(label, url) => trackLink(label, url, 'intro')}
+          onSection={(id) => window.requestAnimationFrame(() => scrollToId(id))}
+        />
+      ) : null}
 
       <footer className="site-footer">
         <p>
