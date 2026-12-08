@@ -5,6 +5,7 @@ import {
   autoOpenDecision,
   canAutoplay,
   captionTracks,
+  loomEmbedUrl,
   markSeen,
   newProgressMarks,
   pickVideo,
@@ -73,4 +74,21 @@ test('blocked storage never breaks the page', () => {
   const storage = { getItem: (key) => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, value) };
   markSeen(storage, 2);
   assert.equal(readSeen(storage), '2');
+});
+
+test('a Loom stand-in plays from a link only, muted when it starts by itself', () => {
+  const stand = { en: { loom: '3d9412b9affd42d4b438aa9bb0d58c21' } };
+  assert.equal(pickVideo(stand, 'pt').loom, '3d9412b9affd42d4b438aa9bb0d58c21');
+  assert.deepEqual(autoOpenDecision({ linkOnly: true, version: 1 }), { open: false, reason: 'link_only' });
+  assert.equal(autoOpenDecision({ linkOnly: true, search: '?intro=1', version: 1 }).open, true);
+  assert.equal(autoOpenDecision({ linkOnly: true, hash: '#intro', version: 1 }).open, true);
+  const muted = new URL(loomEmbedUrl('3d9412b9affd42d4b438aa9bb0d58c21'));
+  assert.equal(muted.origin + muted.pathname, 'https://www.loom.com/embed/3d9412b9affd42d4b438aa9bb0d58c21');
+  assert.equal(muted.searchParams.get('autoplay'), '1');
+  assert.equal(muted.searchParams.get('muted'), '1');
+  assert.equal(muted.searchParams.get('hideEmbedTopBar'), 'true');
+  const sound = new URL(loomEmbedUrl('3d9412b9affd42d4b438aa9bb0d58c21', { sound: true }));
+  assert.equal(sound.searchParams.get('autoplay'), '1');
+  assert.equal(sound.searchParams.has('muted'), false);
+  assert.equal(new URL(loomEmbedUrl('3d9412b9affd42d4b438aa9bb0d58c21', { autoplay: false })).searchParams.has('autoplay'), false);
 });

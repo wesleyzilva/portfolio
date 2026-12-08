@@ -4,7 +4,7 @@
 // When the video ends, the #askToTPM panel opens. The references stay one click away.
 import React from 'react';
 import { AgentPanel, cvHref } from './AgentConsole.jsx';
-import { canAutoplay, captionTracks, newProgressMarks, pickVideo, watchStats } from '../lib/introRules.js';
+import { canAutoplay, captionTracks, loomEmbedUrl, newProgressMarks, pickVideo, watchStats } from '../lib/introRules.js';
 
 const BASE = import.meta.env.BASE_URL;
 const asset = (path) => `${BASE}${path}`;
@@ -72,22 +72,36 @@ const environment = () => ({
 export default function IntroVideo({ open, videos, lang, onLangChange, onClose, onAsk, onTrack, cv, links, onCv, onLink, onSection }) {
   const c = COPY[lang] ?? COPY.en;
   const video = pickVideo(videos, lang);
-  const tracks = captionTracks(video, lang);
+  // A Loom stand-in plays in Loom's own player: no captions file, no progress, and no end to listen for.
+  const isLoom = Boolean(video?.loom);
+  const tracks = isLoom ? [] : captionTracks(video, lang);
   const shownLang = tracks.find((track) => track.shown)?.lang;
   const ref = React.useRef(null);
   const marks = React.useRef([]);
   const started = React.useRef(false);
+  const openedAt = React.useRef(0);
   // starting: trying muted autoplay; muted: playing without sound; blocked: waiting for a click to play;
   // sound: the visitor turned the sound on; error: the file did not load.
   const [phase, setPhase] = React.useState('starting');
+  const [loomSound, setLoomSound] = React.useState(false);
+  const autoplayAllowed = React.useMemo(() => canAutoplay(environment()), [open]);
 
-  const stats = React.useCallback(() => watchStats(ref.current?.currentTime, ref.current?.duration), []);
-  const context = { video_lang: video?.lang ?? 'none', lang };
+  const stats = React.useCallback(() => ({
+    ...(isLoom ? {} : watchStats(ref.current?.currentTime, ref.current?.duration)),
+    seconds_open: openedAt.current ? Math.round((Date.now() - openedAt.current) / 1000) : 0,
+  }), [isLoom]);
+  const context = { video_lang: video?.lang ?? 'none', lang, player: isLoom ? 'loom' : 'file' };
 
   const handleClose = React.useCallback((how) => onClose(how, stats()), [onClose, stats]);
 
   React.useEffect(() => {
     if (!open) return undefined;
+    openedAt.current = Date.now();
+    if (isLoom) {
+      setLoomSound(false);
+      setPhase(autoplayAllowed ? 'muted' : 'blocked');
+      return () => setPhase('starting');
+    }
     const element = ref.current;
     marks.current = [];
     started.current = false;
@@ -99,7 +113,7 @@ export default function IntroVideo({ open, videos, lang, onLangChange, onClose, 
       element.pause();
       setPhase('starting');
     };
-    if (!canAutoplay(environment())) {
+    if (!autoplayAllowed) {
       setPhase('blocked');
       return reset;
     }
@@ -108,7 +122,7 @@ export default function IntroVideo({ open, videos, lang, onLangChange, onClose, 
       .then(() => setPhase((current) => (current === 'starting' ? 'muted' : current)))
       .catch(() => setPhase((current) => (current === 'starting' ? 'blocked' : current)));
     return reset;
-  }, [open, video?.src]);
+  }, [open, video?.src, isLoom, autoplayAllowed]);
 
   // A <track default> shows only on first load: switching language changes the captions on screen.
   React.useEffect(() => {
@@ -118,9 +132,16 @@ export default function IntroVideo({ open, videos, lang, onLangChange, onClose, 
   }, [open, shownLang, phase]);
 
   const playWithSound = () => {
+    const from = phase;
+    if (isLoom) {
+      // The player reloads with sound and starts from the beginning; the click lets the browser play it with sound.
+      setLoomSound(true);
+      setPhase('sound');
+      onTrack('intro_video_sound_on', { source: from === 'blocked' ? 'play_button' : 'sound_button', ...context });
+      return;
+    }
     const element = ref.current;
     if (!element) return;
-    const from = phase;
     element.muted = false;
     // Whoever turns the sound on missed the start: it starts again.
     if (from === 'muted') element.currentTime = 0;
@@ -178,7 +199,16 @@ export default function IntroVideo({ open, videos, lang, onLangChange, onClose, 
               <span>{phase === 'blocked' ? c.play : c.sound}</span>
             </button>
           ) : null}
-          {video ? (
+          {isLoom ? (
+            <iframe
+              className="intro-embed"
+              src={loomEmbedUrl(video.loom, { autoplay: autoplayAllowed || loomSound, sound: loomSound })}
+              title={c.video}
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          ) : video ? (
             <video
               ref={ref}
               className="intro-video"

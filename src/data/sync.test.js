@@ -142,7 +142,8 @@ test('the chat answers the headline questions from the matching evidence', async
 
 // The 1-minute intro: scripts/intro/script.<lang>.txt holds what Wesley says, one caption per line.
 const introScript = (lang) => fs.readFileSync(`scripts/intro/script.${lang}.txt`, 'utf8').split('\n').map((line) => line.trim()).filter(Boolean);
-const introReady = Object.values(introVideo.videos).some((video) => video?.src);
+const introRecorded = Object.values(introVideo.videos).some((video) => video?.src);
+const introStandIn = Object.values(introVideo.videos).filter((video) => video?.loom);
 
 test('the intro says the same in English and Portuguese, with numbers that are still on the site', () => {
   const en = introScript('en');
@@ -164,8 +165,8 @@ test('the intro says the same in English and Portuguese, with numbers that are s
   assert.equal(projectsDelivered, '20+', 'the intro says "more than 20 projects"');
 });
 
-test('every intro video in src/data/introVideo.js is in public/, with a poster and captions in English and Portuguese', { skip: !introReady && 'no intro video yet' }, () => {
-  for (const [lang, video] of Object.entries(introVideo.videos)) {
+test('every intro video in src/data/introVideo.js is in public/, with a poster and captions in English and Portuguese', { skip: !introRecorded && 'no recorded intro video yet' }, () => {
+  for (const [lang, video] of Object.entries(introVideo.videos).filter(([, entry]) => entry?.src)) {
     for (const file of [video.src, video.poster, ...Object.values(video.captions ?? {})]) {
       assert.ok(file && fs.existsSync(`public/${file}`), `${lang}: public/${file} is missing`);
     }
@@ -178,7 +179,13 @@ test('every intro video in src/data/introVideo.js is in public/, with a poster a
   }
 });
 
-test('once the intro is on, llms.txt points to it instead of the old Loom video', { skip: !introReady && 'no intro video yet' }, () => {
+test('once the recorded intro is on, llms.txt points to it instead of the old Loom video', { skip: !introRecorded && 'no recorded intro video yet' }, () => {
   assert.ok(llms.includes('?intro=1'), 'llms.txt has no link to the intro');
   assert.ok(!llms.includes('loom.com'), 'llms.txt still links the old Loom video');
+});
+
+test('a Loom stand-in for the intro opens only from a link', { skip: !introStandIn.length && 'no stand-in' }, () => {
+  // The earlier Loom intro predates the current headline: it must not open by itself for every visitor.
+  assert.equal(introVideo.linkOnly, true, 'set linkOnly: true while a Loom video stands in');
+  for (const video of introStandIn) assert.match(video.loom, /^[0-9a-f]{32}$/, 'the Loom id is the 32 characters after /share/');
 });

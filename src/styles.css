@@ -1354,6 +1354,14 @@ mark.mark-near {
   background: var(--stage);
 }
 
+.intro-embed {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: var(--stage);
+}
+
 .intro-video::cue {
   background: rgba(9, 12, 36, 0.82);
   color: #ffffff;
