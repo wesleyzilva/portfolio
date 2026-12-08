@@ -45,6 +45,8 @@ const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.
 
 // The intro is on once its video is in public/intro/ and listed in src/data/introVideo.js.
 const introReady = Boolean(pickVideo(introVideo.videos, 'en'));
+// A stand-in video (linkOnly) opens only from ?intro=1 or #intro: no "Watch my 1-min intro" links on the page.
+const introLinks = introReady && !introVideo.linkOnly;
 const localStore = () => {
   try {
     return window.localStorage;
@@ -127,6 +129,7 @@ function App() {
       seenVersion: readSeen(localStore()),
       version: introVideo.version,
       ready: introReady,
+      linkOnly: Boolean(introVideo.linkOnly),
     });
     if (!decision.open) return undefined;
     const engaged = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
@@ -336,7 +339,7 @@ function App() {
                   <a className="button button-primary" href={cvHref(primaryCv.fileName)} download lang={primaryCv.lang} onClick={() => trackCv(primaryCv, 'hero')}>{downloadLabel}</a>
                   <button type="button" className="button button-agent" onClick={() => startFitCheck('hero')}>Check my fit with #askToTPM</button>
                   <span className="hero-links">
-                    {introReady ? (
+                    {introLinks ? (
                       <button type="button" className="link-button" aria-haspopup="dialog" onClick={() => openIntro('hero')}>
                         {lang === 'pt' ? 'Minha apresentação (1 min)' : 'Watch my 1-min intro'}
                       </button>
@@ -604,7 +607,7 @@ function App() {
             <li><a href={contactLinks.linkedin} target="_blank" rel="noreferrer" onClick={() => trackLink('LinkedIn', contactLinks.linkedin, 'contact')}>LinkedIn</a></li>
             <li><a href={contactLinks.github} target="_blank" rel="noreferrer" onClick={() => trackLink('GitHub', contactLinks.github, 'contact')}>GitHub</a></li>
             <li>
-              {introReady ? (
+              {introLinks ? (
                 <button type="button" className="link-button" aria-haspopup="dialog" onClick={() => openIntro('contact')}>Watch my 1-min intro</button>
               ) : (
                 <a href={contactLinks.loom} target="_blank" rel="noreferrer" onClick={() => trackEvent('loom_video_intent', { video_title: 'Introduction', section: 'contact' })}>Video introduction on Loom</a>

@@ -13,22 +13,36 @@ const OFF = /^(0|false|no|off)$/i;
  * Whether the intro opens by itself on this visit.
  * `?intro=1` and `#intro` always open it (a link to send someone); `?intro=0` never does.
  * Otherwise it opens once per video version, and not when the visitor came for a section (`#work`, `#askToTPM`).
+ * With `linkOnly` it opens only from a link.
  */
-export function autoOpenDecision({ search = '', hash = '', seenVersion = null, version = 1, ready = true } = {}) {
+export function autoOpenDecision({ search = '', hash = '', seenVersion = null, version = 1, ready = true, linkOnly = false } = {}) {
   if (!ready) return { open: false, reason: 'not_ready' };
   const param = new URLSearchParams(search).get('intro');
   const anchor = hash.replace(/^#/, '');
   if ((param !== null && ON.test(param)) || anchor === 'intro') return { open: true, reason: 'link' };
   if (param !== null && OFF.test(param)) return { open: false, reason: 'link_off' };
+  // A stand-in video (for tests) opens only from a link, never by itself for every visitor.
+  if (linkOnly) return { open: false, reason: 'link_only' };
   if (anchor && anchor !== 'top') return { open: false, reason: 'deep_link' };
   if (seenVersion !== null && Number(seenVersion) >= version) return { open: false, reason: 'seen' };
   return { open: true, reason: 'first_visit' };
 }
 
+// A video is a file in public/intro/ (`src`) or, as a stand-in, a Loom video (`loom`: its 32-character id).
+const playable = (video) => Boolean(video?.src || video?.loom);
+
 /** The video in the visitor's language when it was recorded, otherwise the English one. */
 export function pickVideo(videos = {}, lang = 'en') {
-  const videoLang = videos[lang]?.src ? lang : videos.en?.src ? 'en' : Object.keys(videos).find((key) => videos[key]?.src);
+  const videoLang = playable(videos[lang]) ? lang : playable(videos.en) ? 'en' : Object.keys(videos).find((key) => playable(videos[key]));
   return videoLang ? { lang: videoLang, ...videos[videoLang] } : null;
+}
+
+/** The Loom player without its title bar, muted when it starts by itself (browsers allow only that). */
+export function loomEmbedUrl(id, { autoplay = true, sound = false } = {}) {
+  const params = new URLSearchParams({ hide_owner: 'true', hide_share: 'true', hide_title: 'true', hideEmbedTopBar: 'true' });
+  if (autoplay) params.set('autoplay', '1');
+  if (autoplay && !sound) params.set('muted', '1');
+  return `https://www.loom.com/embed/${encodeURIComponent(id)}?${params}`;
 }
 
 /** Caption tracks, with the visitor's language shown by default (the video starts muted). */

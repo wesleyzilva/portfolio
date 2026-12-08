@@ -2,6 +2,17 @@
 
 The 1-minute video that opens the site: Wesley presents himself and invites the visitor to ask #askToTPM. When the video ends, the #askToTPM panel opens, ready for a question. The intro stays off until a video is listed in `src/data/introVideo.js`.
 
+## Testing with the Loom intro
+
+Until the new video is recorded, the earlier Loom intro stands in (`linkOnly: true` and a `loom` entry in `src/data/introVideo.js`).
+
+- It opens only from `?intro=1` or `#intro`, never by itself, and the page shows no "Watch my 1-min intro" link.
+- It plays in Loom's own player, muted at first. "Watch with sound" reloads the player with sound.
+- Loom does not tell the page when the video ends, so the jump to #askToTPM happens only from the "Ask #askToTPM" button. The recorded video also jumps there when it ends.
+- Captions and the progress events (25, 50, 75%, complete) exist only for the recorded video.
+
+When the recorded video goes in, remove `linkOnly` and the `loom` entry. A test fails if the Loom stand-in loses `linkOnly`.
+
 ## What the visitor gets
 
 - **First visit:** the intro opens by itself, 0.7 s after the page loads, once per video version. It does not open when the visitor scrolls, types or clicks first, or arrives on a section link (`#work`, `#askToTPM`).
