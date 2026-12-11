@@ -75,7 +75,7 @@ To provide accurate information without hallucination:
 - **Corporate Experience (Production):** Payments data and applied AI, enterprise B2B payments, cloud data migrations, DevSecOps remediation, regulatory compliance (fintech/utilities), agile program scaling.
 - **Personal Curiosities & Experiments:** Healthcare/dentistry workflows, automated administrative routines via n8n, financial market trading algorithms. *These are personal technical explorations and should not be cited as core enterprise delivery engagements.*
 
-## CV downloads (Harvard format, ATS-friendly, 2 pages)
+## CV downloads (Harvard Resume, ATS-friendly, 2 pages)
 The same roles, dates and numbers as LinkedIn and this file, in reverse chronological order. Each bullet states the result, the measure and how it was done.
 - **English:** Applied AI Engineer & Agentic TPM: https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_EN.pdf | IT Coordinator: https://wesleyzilva.github.io/portfolio/WesleySilva_ITCoordinator_EN.pdf
 - **Portuguese (Português):** Applied AI Engineer & Agentic TPM: https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_PT.pdf | IT Coordinator: https://wesleyzilva.github.io/portfolio/WesleySilva_ITCoordinator_PT.pdf
@@ -84,6 +84,7 @@ The same roles, dates and numbers as LinkedIn and this file, in reverse chronolo
 - **Chinese (中文):** https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_ZH.pdf
 - **Arabic (العربية):** https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_AR.pdf
 - **Hindi (हिंदी):** https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_HI.pdf
+- **Short links that open a CV on a phone:** https://wesleyzilva.github.io/portfolio/cv/en/ (also /cv/pt/, /cv/es/, /cv/fr/, /cv/zh/, /cv/ar/, /cv/hi/; IT Coordinator: /cv/en-itc/ and /cv/pt-itc/). When #askToTPM is asked for the CV on a computer, it shows the QR code of the short link.
 
 ## Direct Links & Resources
 - **Live Portfolio:** https://wesleyzilva.github.io/portfolio/

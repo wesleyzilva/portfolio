@@ -82,7 +82,7 @@ test('a job post in Portuguese gets the Portuguese CV, with the English one alon
   assert.equal(looksPortuguese(post), true);
   assert.equal(result.cv.fileName, 'WesleySilva_TPM_AIengineer_PT.pdf');
   assert.equal(result.cvAlt.fileName, 'WesleySilva_TPM_AIengineer_EN.pdf');
-  assert.match(summarizeMatch(result, { lang: 'pt' }), /CV recomendado: CV ATS em português/);
+  assert.match(summarizeMatch(result, { lang: 'pt' }), /CV recomendado: CV Harvard em português/);
 
   const english = matchJob(APPLIED_AI_JOB);
   assert.equal(looksPortuguese(APPLIED_AI_JOB), false);

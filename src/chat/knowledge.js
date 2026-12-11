@@ -55,9 +55,9 @@ const profileChunks = [
   {
     id: 'profile-cv',
     type: 'profile',
-    title: 'Updated CV (Harvard format, ATS-friendly)',
+    title: 'Updated CV: Harvard Resume, ATS-friendly',
     section: 'contact',
-    lead: "Wesley's CV follows the Harvard resume format and is ATS-friendly: single column, standard sections, plain text and 2 pages, with the same roles, dates and numbers as LinkedIn and this site.",
+    lead: "Wesley's CV is a Harvard Resume, the format of every CV he shares, and it is ATS-friendly: single column, standard sections, plain text and 2 pages, with the same roles, dates and numbers as LinkedIn and this site.",
     bullets: [
       ...atsCvDownloads.map((cv) => cvCoverage(cv)),
       'Both profiles also come in Portuguese, built from the same content.',
@@ -463,7 +463,7 @@ export const suggestedQuestions = [
   'What is DataSocIAl and what did he build as founder?',
   storyQuestions.conflictingPriorities,
   'How can I schedule an interview with Wesley?',
-  'Can I get an updated CV in ATS format?',
+  'Can I get the updated CV (Harvard Resume)?',
   tpmQuestions.planning,
   'Does he know QA and AWS projects?',
   'What was his biggest measurable impact?',
@@ -488,7 +488,7 @@ const Q = {
   handsOn: 'How hands-on is he with the technologies he lists?',
   lastProjects: 'What were his last four projects?',
   distributed: 'Has he led distributed or global teams?',
-  cv: 'Can I get an updated CV in ATS format?',
+  cv: 'Can I get the updated CV (Harvard Resume)?',
   current: 'What is his current role?',
   availability: 'Is he available for nearshore roles?',
   ai: 'What AI projects has he delivered?',
@@ -645,7 +645,7 @@ export const getShuffledSuggestions = (isPt = false) => {
     isPt ? "O que ele sabe sobre entrega agentic e IA?" : 'What does he know about agentic delivery?',
     isPt ? "Como ele lida com prioridades conflitantes?" : storyQuestions.conflictingPriorities,
     isPt ? "Como posso agendar uma entrevista?" : 'How can I schedule an interview with Wesley?',
-    isPt ? "Posso ver o currículo atualizado em formato ATS?" : 'Can I get an updated CV in ATS format?',
+    isPt ? "Posso baixar o currículo atualizado (Harvard Resume)?" : 'Can I get the updated CV (Harvard Resume)?',
   ];
   
   // Embaralha de forma aleatória a cada refresh da página

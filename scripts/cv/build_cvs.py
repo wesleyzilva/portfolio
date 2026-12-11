@@ -21,6 +21,10 @@ ATS rules followed on purpose:
 The QR code and the portfolio link carry utm_source=cv-<lang> (plus -itc for the IT Coordinator CV), so GA4
 shows which CV brought a visit. The QR code opens the portfolio; the written link adds utm_medium=link.
 
+Each CV also gets a short link, public/cv/<code>/ (en, pt, es, fr, zh, ar, hi, en-itc, pt-itc), and its QR code
+(qr.svg). When someone asks #askToTPM for the CV on a computer, the chat shows that QR code: scanned with a phone,
+the short link counts the download in GA4 (cv_download_click, section chat_qr) and opens the PDF on the phone.
+
 Renderers:
 - en, pt, es, fr: ReportLab with Times (WinAnsi). These are the ATS CVs.
 - zh, ar, hi: Chromium through Playwright, because Chinese needs CJK fonts, Arabic joins right to left and
@@ -84,6 +88,9 @@ CONTACT = {
 }
 
 
+SHORT_DIR = "cv"
+INDEX_HTML = ROOT / "index.html"
+
 # The QR code: 0.62 in with its 4-module quiet zone (about 0.38 mm a module), 0.18 in from the top and the outer
 # edge of page 1. That keeps it above the headline, which on the longest CVs runs almost the full width.
 QR_SIZE = 0.62 * inch
@@ -117,12 +124,73 @@ def shown(url):
 
 def source_tag(data, cv):
     """GA4 source of a visit from this CV: cv-<lang>, plus -itc for the IT Coordinator profile."""
-    return f"cv-{data['lang']}" + ("-itc" if "ITCoordinator" in cv["file"] else "")
+    return f"cv-{data['lang']}" + ("-itc" if cv["profile"] == "it-coordinator" else "")
 
 
 def portfolio_url(data, cv, medium=None):
     url = f"{CONTACT['portfolio']}/?utm_source={source_tag(data, cv)}"
     return f"{url}&utm_medium={medium}" if medium else url
+
+
+def short_code(data, cv):
+    """en, pt, es, fr, zh, ar, hi, and en-itc / pt-itc for the IT Coordinator CVs."""
+    return source_tag(data, cv).removeprefix("cv-")
+
+
+def short_url(data, cv):
+    return f"{CONTACT['portfolio']}/{SHORT_DIR}/{short_code(data, cv)}/"
+
+
+def ga4_id():
+    """The GA4 property of the site, read from index.html so it lives in one place."""
+    match = re.search(r"gtag\('config', '(G-[A-Z0-9]+)'", INDEX_HTML.read_text(encoding="utf-8"))
+    return match.group(1) if match else None
+
+
+SHORT_PAGE = """<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<noscript><meta http-equiv="refresh" content="0; url=../../{file}"></noscript>
+{analytics}
+</head>
+<body>
+<p><a href="../../{file}">{title}</a></p>
+</body>
+</html>
+"""
+
+SHORT_ANALYTICS = """<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
+<script>
+  // Counts the download in GA4 (from the chat QR code, or from the short link itself), then opens the PDF.
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {{ dataLayer.push(arguments); }}
+  gtag('js', new Date());
+  gtag('config', '{ga}', {{ send_page_view: false }});
+  var opened = false;
+  function openCv() {{ if (!opened) {{ opened = true; location.replace('../../{file}'); }} }}
+  var section = /[?&]s=qr(&|$)/.test(location.search) ? 'chat_qr' : 'short_link';
+  gtag('event', 'cv_download_click', {{ cv_language: '{cv_lang}', cv_profile: '{profile}', cv_file: '{file}', section: section, event_callback: openCv, event_timeout: 1200 }});
+  setTimeout(openCv, 1500);
+</script>"""
+
+
+def write_short_link(data, cv, out):
+    """public/cv/<code>/: the short link that opens one CV on a phone, and the QR code the chat shows for it."""
+    folder = out / SHORT_DIR / short_code(data, cv)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "qr.svg").write_text(qr_svg(f"{short_url(data, cv)}?s=qr"), encoding="utf-8")
+    ga = ga4_id()
+    analytics = SHORT_ANALYTICS.format(
+        ga=ga, file=cv["file"], cv_lang=data["lang"], profile=cv["profile"],
+    ) if ga else f'<script>location.replace("../../{cv["file"]}");</script>'
+    (folder / "index.html").write_text(
+        SHORT_PAGE.format(lang=data["lang"], title=html.escape(f"{cv['title']} (Harvard Resume)"), file=cv["file"], analytics=analytics),
+        encoding="utf-8",
+    )
 
 
 def qr_drawing(url):
@@ -520,6 +588,10 @@ def main():
     for _, cv, path in built:
         for legacy in cv["legacy"]:
             shutil.copyfile(path, path.parent / legacy)
+
+    # The short link and QR code of each CV (written in CI too, so they always match the CVs being deployed).
+    for data, cv, _ in built:
+        write_short_link(data, cv, args.out)
 
     for data, cv, path in built:
         ok = check(data, cv, path) and ok

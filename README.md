@@ -60,16 +60,16 @@ npm run preview
 ## Assets
 
 - Profile photo: public/assets/profile.png
-- CVs: see [CVs (PDF)](#cvs-pdf-harvard-format-ats-friendly) below.
+- CVs: see [CVs (PDF)](#cvs-pdf-harvard-resume-ats-friendly) below.
 
 ## Deployment notes
 
 - The site is configured for GitHub Pages through the Vite base path.
 - The production bundle is built from the dist folder and published to the Pages branch.
 
-## CVs (PDF): Harvard format, ATS-friendly
+## CVs (PDF): Harvard Resume, ATS-friendly
 
-Every CV is built by `scripts/cv/build_cvs.py` from one content file per language in `scripts/cv/content/`, so all of them carry the same headline, roles, dates and numbers as LinkedIn and this site.
+Harvard Resume is the one format for every CV: the site, #askToTPM, llms.txt and the GitHub overview all point to these files. Every CV is built by `scripts/cv/build_cvs.py` from one content file per language in `scripts/cv/content/`, so all of them carry the same headline, roles, dates and numbers as LinkedIn and this site.
 
 | Language | Applied AI Engineer & Agentic TPM | IT Coordinator |
 |---|---|---|
@@ -95,7 +95,7 @@ It stays ATS-friendly on purpose:
 - plain dates and URLs written out;
 - 2 pages, with the PDF metadata filled in.
 
-English, Portuguese, Spanish and French are drawn with ReportLab in Times. Chinese, Arabic (right to left) and Hindi are printed by Chromium, which shapes those scripts, with the Noto fonts from `node_modules/@fontsource`. The QR code and the written portfolio link carry `utm_source=cv-<lang>` (`cv-en-itc` and `cv-pt-itc` for the IT Coordinator CVs; the written link adds `utm_medium=link`), so GA4 shows which CV brought each visit. The earlier file names (`CV_ATS_AgenticTPM_WesleySilva.pdf`, `CV_AgenticTPM_WesleySilva_ES.pdf`, the classic `CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf` and the others) still work: each one gets a copy of the current CV in its language.
+English, Portuguese, Spanish and French are drawn with ReportLab in Times. Chinese, Arabic (right to left) and Hindi are printed by Chromium, which shapes those scripts, with the Noto fonts from `node_modules/@fontsource`. The QR code and the written portfolio link carry `utm_source=cv-<lang>` (`cv-en-itc` and `cv-pt-itc` for the IT Coordinator CVs; the written link adds `utm_medium=link`), so GA4 shows which CV brought each visit. Each CV also has a short link, `/cv/<code>/` (`en`, `pt`, `es`, `fr`, `zh`, `ar`, `hi`, `en-itc`, `pt-itc`), that opens the PDF on a phone and counts the download in GA4 (`cv_download_click`, section `chat_qr` or `short_link`). When someone asks #askToTPM for the CV on a computer, the answer shows the QR code of that link (`public/cv/<code>/qr.svg`), so the recruiter can take the CV to their phone; on phones and tablets the code is hidden. The build writes both. The earlier file names (`CV_ATS_AgenticTPM_WesleySilva.pdf`, `CV_AgenticTPM_WesleySilva_ES.pdf`, the classic `CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf` and the others) still work: each one gets a copy of the current CV in its language.
 
 To update a CV, edit its content file and rebuild:
 

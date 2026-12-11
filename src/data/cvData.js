@@ -570,7 +570,8 @@ export const certifications = [
   'Datadog - Dashboards',
 ];
 
-// Every CV is built by scripts/cv/build_cvs.py from scripts/cv/content/<lang>.json: the Harvard format, ATS-friendly,
+// Every CV is a Harvard Resume, the one format for every CV: built by scripts/cv/build_cvs.py from
+// scripts/cv/content/<lang>.json, ATS-friendly,
 // 2 pages, with the same roles, dates and numbers as LinkedIn and this site. English and Portuguese carry both
 // profiles; the other languages carry the Applied AI Engineer & Agentic TPM CV. Old classic CV links keep working:
 // the build copies each language's current CV over its old file name.
@@ -588,9 +589,12 @@ const AGENTIC_CV = 'Applied AI Engineer & Agentic TPM';
 
 const cvLabels = ({ lang, title }) => {
   const language = cvLanguages.find((item) => item.lang === lang);
-  if (lang === 'en') return { label: `ATS CV: ${title}`, labelPt: `CV ATS em inglês: ${title}` };
-  if (lang === 'pt') return { label: `ATS CV in Portuguese: ${title}`, labelPt: `CV ATS em português: ${title}` };
-  return { label: `CV in ${language.name} (${language.native}): ${title}`, labelPt: `CV em ${language.namePt} (${language.native}): ${title}` };
+  if (lang === 'en') return { label: `Harvard Resume: ${title}`, labelPt: `CV Harvard em inglês: ${title}` };
+  if (lang === 'pt') return { label: `Harvard Resume in Portuguese: ${title}`, labelPt: `CV Harvard em português: ${title}` };
+  return {
+    label: `Harvard Resume in ${language.name} (${language.native}): ${title}`,
+    labelPt: `CV Harvard em ${language.namePt} (${language.native}): ${title}`,
+  };
 };
 
 export const cvFiles = [
@@ -633,6 +637,11 @@ export const cvFiles = [
 export const cvFor = (lang, id = 'agentic-tpm') => cvFiles.find((cv) => cv.lang === lang && cv.id === id) ?? null;
 
 export const atsCvDownloads = cvFiles.filter((cv) => cv.lang === 'en');
+
+// The short link of a CV (public/cv/<code>/, from scripts/cv/build_cvs.py): it opens the PDF on a phone and counts
+// the download. The chat shows its QR code (public/cv/<code>/qr.svg) next to the download button.
+export const cvShortCode = (cv) => (cv.id === 'it-coordinator' ? `${cv.lang}-itc` : cv.lang);
+export const cvShortLink = (cv) => `wesleyzilva.github.io/portfolio/cv/${cvShortCode(cv)}`;
 
 // "Squad and vendor…" reads "squad and vendor…" inside a sentence; acronyms such as "IA" stay as they are.
 const lowerFirst = (text) => (/^[A-Z][a-zà-ú]/.test(text) ? `${text[0].toLowerCase()}${text.slice(1)}` : text);
