@@ -1,5 +1,5 @@
 // src/components/IntroVideo.jsx
-// The 1-minute intro: Wesley presents himself, then the visitor goes straight to #askToTPM.
+// The intro video: Wesley presents himself, then the visitor goes straight to #askToTPM.
 // Browsers allow only muted autoplay, so it starts muted with captions; "Watch with sound" restarts it with sound.
 // When the video ends, the #askToTPM panel opens. The references stay one click away.
 import React from 'react';
@@ -13,12 +13,12 @@ const COPY = {
   en: {
     title: "Hi, I'm Wesley",
     role: 'Applied AI Engineer & Agentic TPM',
-    lede: 'One minute on what I build and how I lead. Then ask #askToTPM anything about my profile: it answers from my CV, with the proof.',
+    lede: 'What I build and how I lead, in a short video. Then ask #askToTPM anything about my profile: it answers from my CV, with the proof.',
     ask: 'Ask #askToTPM',
     sound: 'Watch with sound',
     play: 'Play the intro',
     close: 'Close the intro',
-    video: "Wesley Silva's 1-minute intro",
+    video: "Wesley Silva's video intro",
     references: 'References',
     cv: 'CV in English (PDF)',
     results: 'Results and projects',
@@ -29,12 +29,12 @@ const COPY = {
   pt: {
     title: 'Oi, eu sou o Wesley',
     role: 'Applied AI Engineer & Agentic TPM',
-    lede: 'Um minuto sobre o que eu construo e como eu lidero. Depois, pergunte ao #askToTPM o que quiser sobre o meu perfil: ele responde a partir do meu CV, com a prova.',
+    lede: 'O que eu construo e como eu lidero, num vídeo curto. Depois, pergunte ao #askToTPM o que quiser sobre o meu perfil: ele responde a partir do meu CV, com a prova.',
     ask: 'Perguntar ao #askToTPM',
     sound: 'Assistir com som',
     play: 'Ver a apresentação',
     close: 'Fechar a apresentação',
-    video: 'Apresentação de 1 minuto de Wesley Silva',
+    video: 'Apresentação em vídeo de Wesley Silva',
     references: 'Referências',
     cv: 'CV em português (PDF)',
     results: 'Resultados e projetos',
@@ -108,7 +108,7 @@ export default function IntroVideo({ open, videos, lang, onLangChange, onClose, 
     if (!element) return undefined;
     element.muted = true;
     element.defaultMuted = true;
-    // Reopened from "Watch my 1-min intro", it starts over: muted, from the beginning.
+    // Reopened from "Watch my video intro", it starts over: muted, from the beginning.
     const reset = () => {
       element.pause();
       setPhase('starting');

@@ -1,6 +1,6 @@
 // src/chat/agent.js
 import { canonicalNames, followUpsFor, knowledgeBase, suggestedQuestions } from './knowledge.js';
-import { cvCoverage, cvFor, cvLanguages } from '../data/cvData.js';
+import { cvCoverage, cvFor, cvLanguages, cvShortCode, cvShortLink } from '../data/cvData.js';
 
 export const AGENT_NAME = '#askToTPM';
 
@@ -400,8 +400,8 @@ const cvAnswer = (question, asked, isPt = false) => {
 
   return {
     text: isPt
-      ? `Com certeza! Aqui está o currículo do Wesley ${inLanguage}, no formato Harvard e compatível com ATS: coluna única, seções padrão e texto limpo${latin ? ', para importar sem erro em qualquer plataforma de recrutamento' : ''}.${primary.length > 1 ? ' Escolha a versão mais próxima da vaga.' : ''}`
-      : `Absolutely! Here is Wesley's CV ${inLanguage}, in the Harvard format and ATS-friendly: single column, standard sections and plain text${latin ? ', so it imports cleanly into any recruiting platform' : ''}.${primary.length > 1 ? ' Pick the version closest to the role you are hiring for.' : ''}`,
+      ? `Com certeza! Aqui está o currículo do Wesley ${inLanguage}, no padrão Harvard Resume e compatível com ATS: coluna única, seções padrão e texto limpo${latin ? ', para importar sem erro em qualquer plataforma de recrutamento' : ''}.${primary.length > 1 ? ' Escolha a versão mais próxima da vaga.' : ''}`
+      : `Absolutely! Here is Wesley's CV ${inLanguage}, a Harvard Resume and ATS-friendly: single column, standard sections and plain text${latin ? ', so it imports cleanly into any recruiting platform' : ''}.${primary.length > 1 ? ' Pick the version closest to the role you are hiring for.' : ''}`,
     bullets: [
       ...primary.map((cv) => `${cvCoverage(cv, isPt)}.`.replace(/\.\.$/, '.')),
       isPt
@@ -410,7 +410,8 @@ const cvAnswer = (question, asked, isPt = false) => {
       ...(itElsewhere ? [isPt ? 'O CV de IT Coordinator existe em inglês e em português.' : 'The IT Coordinator CV comes in English and Portuguese.'] : []),
       isPt ? CONTACT_LINE_PT : CONTACT_LINE,
     ],
-    downloads: primary.map((cv) => ({ id: cv.id, lang: cv.lang, label: isPt ? cv.labelPt : cv.label, fileName: cv.fileName })),
+    // `code` names the CV's short link and QR code (public/cv/<code>/), shown so a recruiter can take it to a phone.
+    downloads: primary.map((cv) => ({ id: cv.id, lang: cv.lang, label: isPt ? cv.labelPt : cv.label, fileName: cv.fileName, title: cv.title, code: cvShortCode(cv), link: cvShortLink(cv) })),
     alsoIn: alsoIn.map((cv) => ({ id: cv.id, lang: cv.lang, label: isPt ? cv.labelPt : cv.label, language: cv.language, fileName: cv.fileName })),
     sources: [{ id: profile.id, title: profile.title, section: profile.section, type: profile.type }],
     suggestions: buildFollowUps(question, [profile], asked),

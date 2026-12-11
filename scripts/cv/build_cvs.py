@@ -10,11 +10,20 @@ Layout: the Harvard resume format, ATS-friendly.
   "Accomplished [X] as measured by [Y], by doing [Z]".
 
 ATS rules followed on purpose:
-- single column, no tables, text boxes, images, icons or graphics (the right-hand dates are plain text)
+- single column, no tables, text boxes, images or icons (the right-hand dates are plain text)
+- one graphic only: a QR code to the portfolio in the top corner of page 1, drawn as vector squares outside the
+  text flow, so the text layer an ATS reads is the same with or without it
 - standard section names and a standard font
 - real text layer in reading order, real "•" bullets, plain dates
 - plain URLs written out as visible text
 - 2 pages maximum, with document metadata filled in
+
+The QR code and the portfolio link carry utm_source=cv-<lang> (plus -itc for the IT Coordinator CV), so GA4
+shows which CV brought a visit. The QR code opens the portfolio; the written link adds utm_medium=link.
+
+Each CV also gets a short link, public/cv/<code>/ (en, pt, es, fr, zh, ar, hi, en-itc, pt-itc), and its QR code
+(qr.svg). When someone asks #askToTPM for the CV on a computer, the chat shows that QR code: scanned with a phone,
+the short link counts the download in GA4 (cv_download_click, section chat_qr) and opens the PDF on the phone.
 
 Renderers:
 - en, pt, es, fr: ReportLab with Times (WinAnsi). These are the ATS CVs.
@@ -36,7 +45,9 @@ import argparse
 import base64
 import hashlib
 import html
+import itertools
 import json
+import math
 import os
 import re
 import shutil
@@ -45,6 +56,9 @@ import tempfile
 import time
 from pathlib import Path
 
+from reportlab.graphics import renderPDF
+from reportlab.graphics.barcode.qr import QrCodeWidget
+from reportlab.graphics.shapes import Drawing
 from reportlab.lib.colors import black
 from reportlab.lib.enums import TA_CENTER, TA_RIGHT
 from reportlab.lib.pagesizes import A4, LETTER
@@ -62,7 +76,7 @@ FONTS = ROOT / "node_modules" / "@fontsource"
 LANGS = ["en", "pt", "es", "fr", "zh", "ar", "hi"]
 CHROMIUM_LANGS = {"zh", "ar", "hi"}
 # Bump when a layout changes, so the manifest asks for a rebuild of the Chromium CVs.
-TEMPLATE_VERSION = "3"
+TEMPLATE_VERSION = "4"
 
 CONTACT = {
     "name": "Wesley Gomes da Silva",
@@ -72,6 +86,15 @@ CONTACT = {
     "github": "https://github.com/wesleyzilva",
     "portfolio": "https://wesleyzilva.github.io/portfolio",
 }
+
+
+SHORT_DIR = "cv"
+INDEX_HTML = ROOT / "index.html"
+
+# The QR code: 0.62 in with its 4-module quiet zone (about 0.38 mm a module), 0.18 in from the top and the outer
+# edge of page 1. That keeps it above the headline, which on the longest CVs runs almost the full width.
+QR_SIZE = 0.62 * inch
+QR_INSET = 0.18 * inch
 
 
 def load(lang):
@@ -97,6 +120,99 @@ def stamp(entry, digest):
 
 def shown(url):
     return url.replace("https://", "").replace("www.", "").rstrip("/")
+
+
+def source_tag(data, cv):
+    """GA4 source of a visit from this CV: cv-<lang>, plus -itc for the IT Coordinator profile."""
+    return f"cv-{data['lang']}" + ("-itc" if cv["profile"] == "it-coordinator" else "")
+
+
+def portfolio_url(data, cv, medium=None):
+    url = f"{CONTACT['portfolio']}/?utm_source={source_tag(data, cv)}"
+    return f"{url}&utm_medium={medium}" if medium else url
+
+
+def short_code(data, cv):
+    """en, pt, es, fr, zh, ar, hi, and en-itc / pt-itc for the IT Coordinator CVs."""
+    return source_tag(data, cv).removeprefix("cv-")
+
+
+def short_url(data, cv):
+    return f"{CONTACT['portfolio']}/{SHORT_DIR}/{short_code(data, cv)}/"
+
+
+def ga4_id():
+    """The GA4 property of the site, read from index.html so it lives in one place."""
+    match = re.search(r"gtag\('config', '(G-[A-Z0-9]+)'", INDEX_HTML.read_text(encoding="utf-8"))
+    return match.group(1) if match else None
+
+
+SHORT_PAGE = """<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<noscript><meta http-equiv="refresh" content="0; url=../../{file}"></noscript>
+{analytics}
+</head>
+<body>
+<p><a href="../../{file}">{title}</a></p>
+</body>
+</html>
+"""
+
+SHORT_ANALYTICS = """<script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>
+<script>
+  // Counts the download in GA4 (from the chat QR code, or from the short link itself), then opens the PDF.
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {{ dataLayer.push(arguments); }}
+  gtag('js', new Date());
+  gtag('config', '{ga}', {{ send_page_view: false }});
+  var opened = false;
+  function openCv() {{ if (!opened) {{ opened = true; location.replace('../../{file}'); }} }}
+  var section = /[?&]s=qr(&|$)/.test(location.search) ? 'chat_qr' : 'short_link';
+  gtag('event', 'cv_download_click', {{ cv_language: '{cv_lang}', cv_profile: '{profile}', cv_file: '{file}', section: section, event_callback: openCv, event_timeout: 1200 }});
+  setTimeout(openCv, 1500);
+</script>"""
+
+
+def write_short_link(data, cv, out):
+    """public/cv/<code>/: the short link that opens one CV on a phone, and the QR code the chat shows for it."""
+    folder = out / SHORT_DIR / short_code(data, cv)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "qr.svg").write_text(qr_svg(f"{short_url(data, cv)}?s=qr"), encoding="utf-8")
+    ga = ga4_id()
+    analytics = SHORT_ANALYTICS.format(
+        ga=ga, file=cv["file"], cv_lang=data["lang"], profile=cv["profile"],
+    ) if ga else f'<script>location.replace("../../{cv["file"]}");</script>'
+    (folder / "index.html").write_text(
+        SHORT_PAGE.format(lang=data["lang"], title=html.escape(f"{cv['title']} (Harvard Resume)"), file=cv["file"], analytics=analytics),
+        encoding="utf-8",
+    )
+
+
+def qr_drawing(url):
+    drawing = Drawing(QR_SIZE, QR_SIZE)
+    drawing.add(QrCodeWidget(url, barLevel="M", barBorder=4, barWidth=QR_SIZE, barHeight=QR_SIZE))
+    return drawing
+
+
+def qr_svg(url):
+    """The same QR code as an SVG for the Chromium CVs: one square per module, 4 modules of quiet zone."""
+    widget = QrCodeWidget(url, barLevel="M", barBorder=4)
+    widget.qr.make()
+    size = widget.qr.getModuleCount() + 8
+    squares = []
+    for row, modules in enumerate(widget.qr.modules):
+        column = 0
+        for dark, run in itertools.groupby(bool(module) for module in modules):
+            count = len(list(run))
+            if dark:
+                squares.append(f'<rect x="{column + 4}" y="{row + 4}" width="{count}" height="1"/>')
+            column += count
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" shape-rendering="crispEdges"><g fill="#000">{"".join(squares)}</g></svg>'
 
 
 def skill_lines(data, cv):
@@ -159,8 +275,14 @@ class Split(Flowable):
         self.right.drawOn(self.canv, self.width - self.right_width, self.height - self.right_height)
 
 
-def rl_story(data, cv, st):
+def rl_story(data, cv, st, width):
     labels = data["labels"]
+    # The headline stays on one line: a long one (French) gets a slightly smaller size instead of an orphan word.
+    # The frame keeps 6 pt of padding on each side.
+    headline = st["headline"]
+    fit = math.floor((width - 12) / stringWidth(cv["headline"], headline.fontName, 1) * 10) / 10
+    if fit < headline.fontSize:
+        headline = ParagraphStyle("headline-fit", parent=headline, fontSize=max(9.2, fit))
 
     def section(title):
         return [CondPageBreak(0.8 * inch), Paragraph(esc(title), st["section"]), HRFlowable(width="100%", thickness=0.7, color=black, spaceBefore=0, spaceAfter=2.5)]
@@ -169,10 +291,11 @@ def rl_story(data, cv, st):
         return Paragraph(esc(text), st["bullet"], bulletText="•")
 
     contact_a = " | ".join([esc(data["location"]), esc(CONTACT["phone"]), esc(CONTACT["email"])])
-    contact_b = " | ".join(f'<link href="{CONTACT[key]}">{esc(shown(CONTACT[key]))}</link>' for key in ("linkedin", "github", "portfolio"))
+    targets = {"linkedin": CONTACT["linkedin"], "github": CONTACT["github"], "portfolio": portfolio_url(data, cv, "link")}
+    contact_b = " | ".join(f'<link href="{esc(targets[key])}">{esc(shown(CONTACT[key]))}</link>' for key in ("linkedin", "github", "portfolio"))
     story = [
         Paragraph(esc(CONTACT["name"].upper()), st["name"]),
-        Paragraph(esc(cv["headline"]), st["headline"]),
+        Paragraph(esc(cv["headline"]), headline),
         Spacer(1, 1.5),
         Paragraph(contact_a, st["contact"]),
         Paragraph(contact_b, st["contact"]),
@@ -228,7 +351,16 @@ def render_reportlab(data, cv, path, built):
     )
     # ReportLab dates the PDF and derives its ID from SOURCE_DATE_EPOCH when it is set.
     os.environ["SOURCE_DATE_EPOCH"] = str(built)
-    doc.build(rl_story(data, cv, styles()))
+    url = portfolio_url(data, cv)
+
+    def first_page(canvas, doc):
+        # Drawn before the text, and only shapes plus a link: the text layer does not change.
+        width, height = doc.pagesize
+        x, y = width - QR_INSET - QR_SIZE, height - QR_INSET - QR_SIZE
+        renderPDF.draw(qr_drawing(url), canvas, x, y)
+        canvas.linkURL(url, (x, y, x + QR_SIZE, y + QR_SIZE), relative=0, thickness=0)
+
+    doc.build(rl_story(data, cv, styles(), doc.width), onFirstPage=first_page)
 
 
 # ---------- Chromium (zh, ar, hi) ----------
@@ -263,7 +395,9 @@ def chromium_html(data, cv):
     ltr = lambda text: f'<bdi dir="ltr">{e(text)}</bdi>'
     # A line with Arabic words is left to the bidi algorithm; a Latin-only line is kept left to right.
     maybe_ltr = lambda text: e(text) if any("\u0590" <= char <= "\u08ff" for char in text) else ltr(text)
-    link = lambda url: f'<a href="{e(url)}">{ltr(shown(url))}</a>'
+    link = lambda url, text=None: f'<a href="{e(url)}">{ltr(text or shown(url))}</a>'
+    qr_url = portfolio_url(data, cv)
+    qr_image = base64.b64encode(qr_svg(qr_url).encode("utf-8")).decode("ascii")
 
     def bullets(items):
         return "<ul>" + "".join(f"<li>{e(item)}</li>" for item in items) + "</ul>"
@@ -272,10 +406,11 @@ def chromium_html(data, cv):
         return f'<div class="split {kind}"><span>{left}</span><span class="right">{right}</span></div>'
 
     parts = [
+        f'<a class="qr" href="{e(qr_url)}"><img src="data:image/svg+xml;base64,{qr_image}" alt=""></a>',
         f"<h1>{e(CONTACT['name'].upper())}</h1>",
         f'<p class="headline">{maybe_ltr(cv["headline"])}</p>',
         f'<p class="contact">{e(data["location"])} | {ltr(CONTACT["phone"])} | {ltr(CONTACT["email"])}</p>',
-        f'<p class="contact">{link(CONTACT["linkedin"])} | {link(CONTACT["github"])} | {link(CONTACT["portfolio"])}</p>',
+        f'<p class="contact">{link(CONTACT["linkedin"])} | {link(CONTACT["github"])} | {link(portfolio_url(data, cv, "link"), shown(CONTACT["portfolio"]))}</p>',
         f"<h2>{e(labels['summary'])}</h2><p>{e(cv['summary'])}</p>",
         f"<h2>{e(labels['experience'])}</h2>",
     ]
@@ -298,9 +433,14 @@ def chromium_html(data, cv):
     css = f"""
 {chr(10).join(faces)}
 @page {{ size: A4; margin: 12.7mm 15mm; }}
+@page :first {{ margin-top: 0.18in; }}
 html {{ font-family: {family}; font-size: 9.2pt; line-height: 1.3; color: #000; }}
-body {{ margin: 0; }}
-h1 {{ margin: 0; font-size: 16pt; line-height: 1.2; text-align: center; }}
+/* Chromium clips anything in the page margins, so page 1 starts 0.18 in from the top and the QR code sits in the
+   top corner of the page area, above the headline; flow-root keeps the name's top margin inside the body. */
+body {{ position: relative; display: flow-root; margin: 0; }}
+.qr {{ position: absolute; top: 0; inset-inline-end: 0; width: 0.62in; height: 0.62in; }}
+.qr img {{ display: block; width: 100%; height: 100%; }}
+h1 {{ margin: calc(12.7mm - 0.18in) 0 0; font-size: 16pt; line-height: 1.2; text-align: center; }}
 .headline {{ margin: 1pt 0 2pt; font-size: 10pt; font-weight: 700; text-align: center; }}
 .contact {{ margin: 0; font-size: 9pt; text-align: center; }}
 a {{ color: inherit; text-decoration: none; }}
@@ -388,6 +528,9 @@ def check(data, cv, path):
         average = sum(len(line.split()) for line in lines) / max(len(lines), 1)
         if average < 5:
             problems.append(f"fragmented text layer ({average:.1f} words/line)")
+    links = [annot.get_object().get("/A", {}).get("/URI") for annot in reader.pages[0].get("/Annots") or []]
+    if portfolio_url(data, cv) not in links:
+        problems.append("no portfolio QR code link on page 1")
     for legacy in cv["legacy"]:
         if (path.parent / legacy).read_bytes() != path.read_bytes():
             problems.append(f"legacy copy {legacy} differs")
@@ -446,9 +589,16 @@ def main():
         for legacy in cv["legacy"]:
             shutil.copyfile(path, path.parent / legacy)
 
+    # The short link and QR code of each CV (written in CI too, so they always match the CVs being deployed).
+    for data, cv, _ in built:
+        write_short_link(data, cv, args.out)
+
     for data, cv, path in built:
         ok = check(data, cv, path) and ok
 
+    if not args.lang:
+        # A renamed CV leaves its old name behind: keep only the files built now.
+        manifest = {name: entry for name, entry in manifest.items() if name in {cv["file"] for _, cv, _ in built}}
     if not args.check and args.out == OUTPUT_DIR:
         MANIFEST.write_text(json.dumps(dict(sorted(manifest.items())), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     sys.exit(0 if ok else 1)

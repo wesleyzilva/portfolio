@@ -919,6 +919,48 @@ mark.mark-near {
   margin-top: 1rem;
 }
 
+/* The CV's QR code: scanned from a computer screen, the CV opens on the phone. White behind the code in both themes. */
+.answer-qr {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.9rem 0 0;
+  padding: 0.55rem 1rem 0.55rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.answer-qr img {
+  flex: none;
+  padding: 4px;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.answer-qr figcaption {
+  display: grid;
+  gap: 0.15rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.answer-qr strong {
+  font-size: 0.98rem;
+}
+
+.answer-qr-link {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+@media (pointer: coarse), (max-width: 720px) {
+  .answer-qr {
+    display: none;
+  }
+}
+
 .answer-row {
   display: grid;
   grid-template-columns: 9.5rem minmax(0, 1fr);

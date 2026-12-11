@@ -45,11 +45,12 @@ const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.
 
 // The intro is on once its video is in public/intro/ and listed in src/data/introVideo.js.
 const introReady = Boolean(pickVideo(introVideo.videos, 'en'));
-// A stand-in video (linkOnly) opens only from ?intro=1 or #intro: no "Watch my 1-min intro" links on the page.
+// With linkOnly the intro opens only from ?intro=1 or #intro, and the page shows no link to it.
 const introLinks = introReady && !introVideo.linkOnly;
-const localStore = () => {
+// The intro opens at the start of every visit: what it remembers lasts for the browser session (this tab).
+const visitStore = () => {
   try {
-    return window.localStorage;
+    return window.sessionStorage;
   } catch {
     return null;
   }
@@ -102,7 +103,7 @@ function App() {
   }, []);
 
   const finishIntro = () => {
-    markSeen(localStore(), introVideo.version);
+    markSeen(visitStore(), introVideo.version);
     dropIntroFromUrl();
     setIntroOpen(false);
   };
@@ -121,12 +122,13 @@ function App() {
     trackEvent('agent_panel_open', { trigger: `intro_${trigger}` });
   }, [setMode]);
 
-  // The intro opens by itself once, on a plain visit. A visitor who scrolls, types or clicks first is left to read.
+  // The intro opens by itself at the start of every visit, except on a section link (#askToTPM, #work) or when the
+  // visitor scrolls, types or clicks first. A reload in the same tab does not open it again.
   React.useEffect(() => {
     const decision = autoOpenDecision({
       search: window.location.search,
       hash: window.location.hash,
-      seenVersion: readSeen(localStore()),
+      seenVersion: readSeen(visitStore()),
       version: introVideo.version,
       ready: introReady,
       linkOnly: Boolean(introVideo.linkOnly),
@@ -341,7 +343,7 @@ function App() {
                   <span className="hero-links">
                     {introLinks ? (
                       <button type="button" className="link-button" aria-haspopup="dialog" onClick={() => openIntro('hero')}>
-                        {lang === 'pt' ? 'Minha apresentação (1 min)' : 'Watch my 1-min intro'}
+                        {lang === 'pt' ? 'Minha apresentação em vídeo' : 'Watch my video intro'}
                       </button>
                     ) : null}
                     <a href={cvHref(secondCv.fileName)} download lang={secondCv.lang} onClick={() => trackCv(secondCv, 'hero')}>
@@ -608,7 +610,7 @@ function App() {
             <li><a href={contactLinks.github} target="_blank" rel="noreferrer" onClick={() => trackLink('GitHub', contactLinks.github, 'contact')}>GitHub</a></li>
             <li>
               {introLinks ? (
-                <button type="button" className="link-button" aria-haspopup="dialog" onClick={() => openIntro('contact')}>Watch my 1-min intro</button>
+                <button type="button" className="link-button" aria-haspopup="dialog" onClick={() => openIntro('contact')}>Watch my video intro</button>
               ) : (
                 <a href={contactLinks.loom} target="_blank" rel="noreferrer" onClick={() => trackEvent('loom_video_intent', { video_title: 'Introduction', section: 'contact' })}>Video introduction on Loom</a>
               )}

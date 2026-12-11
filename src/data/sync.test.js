@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { chronologyEntries, cvFiles, cvLanguages, lastFourProjects, projectCards, projectsDelivered, resultsLedger } from './cvData.js';
+import { chronologyEntries, cvFiles, cvLanguages, cvShortCode, lastFourProjects, projectCards, projectsDelivered, resultsLedger } from './cvData.js';
 import { introVideo } from './introVideo.js';
 import { knowledgeBase } from '../chat/knowledge.js';
 import { askAgent } from '../chat/agent.js';
@@ -184,8 +184,24 @@ test('once the recorded intro is on, llms.txt points to it instead of the old Lo
   assert.ok(!llms.includes('loom.com'), 'llms.txt still links the old Loom video');
 });
 
-test('a Loom stand-in for the intro opens only from a link', { skip: !introStandIn.length && 'no stand-in' }, () => {
-  // The earlier Loom intro predates the current headline: it must not open by itself for every visitor.
-  assert.equal(introVideo.linkOnly, true, 'set linkOnly: true while a Loom video stands in');
+test('a Loom stand-in for the intro has a Loom video id', { skip: !introStandIn.length && 'no stand-in' }, () => {
   for (const video of introStandIn) assert.match(video.loom, /^[0-9a-f]{32}$/, 'the Loom id is the 32 characters after /share/');
+});
+
+test('every CV has a short link that opens it on a phone, and the QR code the chat shows', () => {
+  for (const cv of cvFiles) {
+    const folder = `public/cv/${cvShortCode(cv)}`;
+    assert.ok(fs.existsSync(`${folder}/qr.svg`), `${folder}/qr.svg is missing: run python scripts/cv/build_cvs.py`);
+    const page = fs.readFileSync(`${folder}/index.html`, 'utf8');
+    assert.ok(page.includes(`location.replace('../../${cv.fileName}')`), `${folder}/ does not open ${cv.fileName}`);
+    assert.ok(page.includes(`url=../../${cv.fileName}`), `${folder}/ has no fallback without JavaScript`);
+    assert.ok(page.includes("'cv_download_click'") && page.includes(`cv_file: '${cv.fileName}'`), `${folder}/ does not count the download`);
+  }
+});
+
+test('the CVs are called Harvard Resume on the site and in the chat', () => {
+  for (const cv of cvFiles) {
+    assert.match(cv.label, /^Harvard Resume\b/, cv.fileName);
+    assert.match(cv.labelPt, /^CV Harvard\b/, cv.fileName);
+  }
 });

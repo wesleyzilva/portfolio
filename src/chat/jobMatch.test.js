@@ -80,13 +80,13 @@ test('a job post in Portuguese gets the Portuguese CV, with the English one alon
 - Inglês avançado e atuação com equipes remotas`;
   const result = matchJob(post);
   assert.equal(looksPortuguese(post), true);
-  assert.equal(result.cv.fileName, 'CV_ATS_AgenticTPM_WesleySilva_PT.pdf');
-  assert.equal(result.cvAlt.fileName, 'CV_ATS_AgenticTPM_WesleySilva.pdf');
-  assert.match(summarizeMatch(result, { lang: 'pt' }), /CV recomendado: CV ATS em português/);
+  assert.equal(result.cv.fileName, 'WesleySilva_TPM_AIengineer_PT.pdf');
+  assert.equal(result.cvAlt.fileName, 'WesleySilva_TPM_AIengineer_EN.pdf');
+  assert.match(summarizeMatch(result, { lang: 'pt' }), /CV recomendado: CV Harvard em português/);
 
   const english = matchJob(APPLIED_AI_JOB);
   assert.equal(looksPortuguese(APPLIED_AI_JOB), false);
-  assert.equal(english.cv.fileName, 'CV_ATS_AgenticTPM_WesleySilva.pdf');
+  assert.equal(english.cv.fileName, 'WesleySilva_TPM_AIengineer_EN.pdf');
   assert.equal(english.cvAlt.lang, 'pt');
 });
 
@@ -94,7 +94,7 @@ test('the summary lists every requirement with its status and the CV link', () =
   const result = matchJob(APPLIED_AI_JOB);
   const summary = summarizeMatch(result);
   assert.match(summary, /requirements with direct evidence/);
-  assert.match(summary, /CV_ATS_AgenticTPM_WesleySilva\.pdf/);
+  assert.match(summary, /WesleySilva_TPM_AIengineer_EN\.pdf/);
   assert.match(summary, /Checked with #askToTPM: https:\/\/wesleyzilva\.github\.io\/portfolio\/#askToTPM/);
   assert.equal(summary.split('\n').filter((line) => line.startsWith('- [')).length, result.requirements.length);
   assert.match(summarizeMatch(result, { lang: 'pt' }), /requisitos com evidência direta/);

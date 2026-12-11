@@ -39,7 +39,7 @@ const COPY = {
       { id: 'hands-on', label: 'Hands-on depth', question: 'How hands-on is he with the technologies he lists?' },
       { id: 'last-four', label: 'Last 4 projects', question: 'What were his last four projects?' },
       { id: 'founder', label: 'Founder of DataSocIAl', question: 'What is DataSocIAl and what did he build as founder?' },
-      { id: 'cv', label: 'Get the CV', question: 'Can I get an updated CV in ATS format?' },
+      { id: 'cv', label: 'Get the CV', question: 'Can I get the updated CV (Harvard Resume)?' },
     ],
     previewTitle: 'What you get, on a sample job',
     previewTotal: (evidence, total, overall) => `${evidence} of ${total} requirements with evidence, ${overall}% fit.`,
@@ -55,6 +55,9 @@ const COPY = {
     morePoints: (count) => `Show all ${count} points`,
     fewerPoints: 'Show fewer points',
     downloadCv: (label) => `Download ${label} (PDF)`,
+    phoneTitle: 'On your phone',
+    phoneHint: (title) => `Point the camera at the code: the ${title} CV opens on your phone.`,
+    phoneAlt: (label) => `QR code that opens the ${label} on a phone`,
     alsoIn: 'Also in',
     cvIn: (cvLang) => (cvLang === 'pt' ? 'CV in Portuguese' : 'CV in English'),
     matchHeadline: (evidence, total) => `${evidence} of ${total} requirements have direct evidence in my CV`,
@@ -102,7 +105,7 @@ const COPY = {
       { id: 'hands-on', label: 'Profundidade hands-on', question: 'Quão hands-on ele é nas tecnologias que lista?' },
       { id: 'last-four', label: 'Últimos 4 projetos', question: 'Quais foram os últimos quatro projetos dele?' },
       { id: 'founder', label: 'Founder da DataSocIAl', question: 'O que é a DataSocIAl e o que ele construiu como founder?' },
-      { id: 'cv', label: 'Baixar o CV', question: 'Posso baixar o CV atualizado em formato ATS?' },
+      { id: 'cv', label: 'Baixar o CV', question: 'Posso baixar o currículo atualizado (Harvard Resume)?' },
     ],
     previewTitle: 'O que você recebe, numa vaga de exemplo',
     previewTotal: (evidence, total, overall) => `${evidence} de ${total} requisitos com evidência, aderência de ${overall}%.`,
@@ -118,6 +121,9 @@ const COPY = {
     morePoints: (count) => `Mostrar os ${count} pontos`,
     fewerPoints: 'Mostrar menos pontos',
     downloadCv: (label) => `Baixar ${label} (PDF)`,
+    phoneTitle: 'No celular',
+    phoneHint: (title) => `Aponte a câmera para o código: o CV de ${title} abre no seu celular.`,
+    phoneAlt: (label) => `QR code que abre o ${label} no celular`,
     alsoIn: 'Também em',
     cvIn: (cvLang) => (cvLang === 'pt' ? 'CV em português' : 'CV em inglês'),
     matchHeadline: (evidence, total) => `${evidence} de ${total} requisitos têm evidência direta no meu CV`,
@@ -215,6 +221,23 @@ function AnswerView({ c, run, onAsk, onOpenSource, onDownload, busy }) {
             </a>
           ))}
         </div>
+      ) : null}
+      {answer.downloads?.[0]?.code ? (
+        // On a computer, the recruiter takes the CV to a phone with the camera. Hidden on phones and tablets.
+        <figure className="answer-qr">
+          <img
+            src={`${import.meta.env.BASE_URL}cv/${answer.downloads[0].code}/qr.svg`}
+            width="104"
+            height="104"
+            alt={said.phoneAlt(answer.downloads[0].label)}
+            loading="lazy"
+          />
+          <figcaption>
+            <strong>{said.phoneTitle}</strong>
+            <span>{said.phoneHint(answer.downloads[0].title)}</span>
+            <span className="answer-qr-link">{answer.downloads[0].link}</span>
+          </figcaption>
+        </figure>
       ) : null}
       {answer.alsoIn?.length ? (
         <div className="answer-row">

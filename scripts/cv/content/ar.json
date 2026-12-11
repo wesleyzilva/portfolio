@@ -55,8 +55,8 @@
   "cvs": [
     {
       "profile": "agentic-tpm",
-      "file": "CV_AgenticTPM_WesleySilva_AR.pdf",
-      "legacy": ["CV_ARABIC_ WesleySilva_GlobalAgileDeliveryManager.pdf"],
+      "file": "WesleySilva_TPM_AIengineer_AR.pdf",
+      "legacy": ["CV_AgenticTPM_WesleySilva_AR.pdf", "CV_ARABIC_ WesleySilva_GlobalAgileDeliveryManager.pdf"],
       "title": "Wesley Gomes da Silva - Applied AI Engineer و Agentic TPM - السيرة الذاتية",
       "keywords": "TPM, مدير برامج تقنية, Applied AI Engineer, بيانات المدفوعات, Hands-on, LLM, وكلاء الذكاء الاصطناعي, MCP, RAG, Databricks, Spark, Python, SQL, AWS, Kubernetes, Terraform, Amplitude, Datadog, GitHub Copilot, DevSecOps, SAFe, PSM III, DataSocIAl",
       "headline": "Applied AI Engineer & Agentic TPM | بيانات المدفوعات | منتجات الذكاء الاصطناعي والبيانات (Databricks، السحابة) | PSM III",

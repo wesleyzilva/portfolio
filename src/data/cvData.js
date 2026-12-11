@@ -570,7 +570,8 @@ export const certifications = [
   'Datadog - Dashboards',
 ];
 
-// Every CV is built by scripts/cv/build_cvs.py from scripts/cv/content/<lang>.json: the Harvard format, ATS-friendly,
+// Every CV is a Harvard Resume, the one format for every CV: built by scripts/cv/build_cvs.py from
+// scripts/cv/content/<lang>.json, ATS-friendly,
 // 2 pages, with the same roles, dates and numbers as LinkedIn and this site. English and Portuguese carry both
 // profiles; the other languages carry the Applied AI Engineer & Agentic TPM CV. Old classic CV links keep working:
 // the build copies each language's current CV over its old file name.
@@ -588,9 +589,12 @@ const AGENTIC_CV = 'Applied AI Engineer & Agentic TPM';
 
 const cvLabels = ({ lang, title }) => {
   const language = cvLanguages.find((item) => item.lang === lang);
-  if (lang === 'en') return { label: `ATS CV: ${title}`, labelPt: `CV ATS em inglês: ${title}` };
-  if (lang === 'pt') return { label: `ATS CV in Portuguese: ${title}`, labelPt: `CV ATS em português: ${title}` };
-  return { label: `CV in ${language.name} (${language.native}): ${title}`, labelPt: `CV em ${language.namePt} (${language.native}): ${title}` };
+  if (lang === 'en') return { label: `Harvard Resume: ${title}`, labelPt: `CV Harvard em inglês: ${title}` };
+  if (lang === 'pt') return { label: `Harvard Resume in Portuguese: ${title}`, labelPt: `CV Harvard em português: ${title}` };
+  return {
+    label: `Harvard Resume in ${language.name} (${language.native}): ${title}`,
+    labelPt: `CV Harvard em ${language.namePt} (${language.native}): ${title}`,
+  };
 };
 
 export const cvFiles = [
@@ -598,41 +602,46 @@ export const cvFiles = [
     id: 'agentic-tpm',
     lang: 'en',
     title: AGENTIC_CV,
-    fileName: 'CV_ATS_AgenticTPM_WesleySilva.pdf',
+    fileName: 'WesleySilva_TPM_AIengineer_EN.pdf',
     description: 'Applied AI on payments data, agentic delivery, MCP, GenAI, Databricks, DevSecOps and SAFe.',
   },
   {
     id: 'it-coordinator',
     lang: 'en',
     title: 'IT Coordinator',
-    fileName: 'CV_ATS_ITCoordinator_WesleySilva.pdf',
+    fileName: 'WesleySilva_ITCoordinator_EN.pdf',
     description: 'Squad and vendor coordination, ITIL/ITSM operations, DevSecOps compliance and data platforms.',
   },
   {
     id: 'agentic-tpm',
     lang: 'pt',
     title: AGENTIC_CV,
-    fileName: 'CV_ATS_AgenticTPM_WesleySilva_PT.pdf',
+    fileName: 'WesleySilva_TPM_AIengineer_PT.pdf',
     description: 'IA aplicada em dados de pagamentos, entrega agentic, MCP, GenAI, Databricks, DevSecOps e SAFe.',
   },
   {
     id: 'it-coordinator',
     lang: 'pt',
     title: 'IT Coordinator',
-    fileName: 'CV_ATS_ITCoordinator_WesleySilva_PT.pdf',
+    fileName: 'WesleySilva_ITCoordinator_PT.pdf',
     description: 'Coordenação de squads e fornecedores, operações ITIL/ITSM, compliance DevSecOps e plataformas de dados.',
   },
-  { id: 'agentic-tpm', lang: 'es', title: AGENTIC_CV, fileName: 'CV_AgenticTPM_WesleySilva_ES.pdf' },
-  { id: 'agentic-tpm', lang: 'fr', title: AGENTIC_CV, fileName: 'CV_AgenticTPM_WesleySilva_FR.pdf' },
-  { id: 'agentic-tpm', lang: 'zh', title: AGENTIC_CV, fileName: 'CV_AgenticTPM_WesleySilva_ZH.pdf' },
-  { id: 'agentic-tpm', lang: 'ar', title: AGENTIC_CV, fileName: 'CV_AgenticTPM_WesleySilva_AR.pdf' },
-  { id: 'agentic-tpm', lang: 'hi', title: AGENTIC_CV, fileName: 'CV_AgenticTPM_WesleySilva_HI.pdf' },
+  { id: 'agentic-tpm', lang: 'es', title: AGENTIC_CV, fileName: 'WesleySilva_TPM_AIengineer_ES.pdf' },
+  { id: 'agentic-tpm', lang: 'fr', title: AGENTIC_CV, fileName: 'WesleySilva_TPM_AIengineer_FR.pdf' },
+  { id: 'agentic-tpm', lang: 'zh', title: AGENTIC_CV, fileName: 'WesleySilva_TPM_AIengineer_ZH.pdf' },
+  { id: 'agentic-tpm', lang: 'ar', title: AGENTIC_CV, fileName: 'WesleySilva_TPM_AIengineer_AR.pdf' },
+  { id: 'agentic-tpm', lang: 'hi', title: AGENTIC_CV, fileName: 'WesleySilva_TPM_AIengineer_HI.pdf' },
 ].map((cv) => ({ ...cv, ...cvLabels(cv), language: cvLanguages.find((item) => item.lang === cv.lang).native }));
 
 // The CV of a profile in a language; the Applied AI Engineer & Agentic TPM CV exists in every language.
 export const cvFor = (lang, id = 'agentic-tpm') => cvFiles.find((cv) => cv.lang === lang && cv.id === id) ?? null;
 
 export const atsCvDownloads = cvFiles.filter((cv) => cv.lang === 'en');
+
+// The short link of a CV (public/cv/<code>/, from scripts/cv/build_cvs.py): it opens the PDF on a phone and counts
+// the download. The chat shows its QR code (public/cv/<code>/qr.svg) next to the download button.
+export const cvShortCode = (cv) => (cv.id === 'it-coordinator' ? `${cv.lang}-itc` : cv.lang);
+export const cvShortLink = (cv) => `wesleyzilva.github.io/portfolio/cv/${cvShortCode(cv)}`;
 
 // "Squad and vendor…" reads "squad and vendor…" inside a sentence; acronyms such as "IA" stay as they are.
 const lowerFirst = (text) => (/^[A-Z][a-zà-ú]/.test(text) ? `${text[0].toLowerCase()}${text.slice(1)}` : text);
