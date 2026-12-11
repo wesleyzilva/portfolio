@@ -184,8 +184,6 @@ test('once the recorded intro is on, llms.txt points to it instead of the old Lo
   assert.ok(!llms.includes('loom.com'), 'llms.txt still links the old Loom video');
 });
 
-test('a Loom stand-in for the intro opens only from a link', { skip: !introStandIn.length && 'no stand-in' }, () => {
-  // The earlier Loom intro predates the current headline: it must not open by itself for every visitor.
-  assert.equal(introVideo.linkOnly, true, 'set linkOnly: true while a Loom video stands in');
+test('a Loom stand-in for the intro has a Loom video id', { skip: !introStandIn.length && 'no stand-in' }, () => {
   for (const video of introStandIn) assert.match(video.loom, /^[0-9a-f]{32}$/, 'the Loom id is the 32 characters after /share/');
 });

@@ -77,13 +77,13 @@ To provide accurate information without hallucination:
 
 ## CV downloads (Harvard format, ATS-friendly, 2 pages)
 The same roles, dates and numbers as LinkedIn and this file, in reverse chronological order. Each bullet states the result, the measure and how it was done.
-- **English:** Applied AI Engineer & Agentic TPM: https://wesleyzilva.github.io/portfolio/CV_ATS_AgenticTPM_WesleySilva.pdf | IT Coordinator: https://wesleyzilva.github.io/portfolio/CV_ATS_ITCoordinator_WesleySilva.pdf
-- **Portuguese (Português):** Applied AI Engineer & Agentic TPM: https://wesleyzilva.github.io/portfolio/CV_ATS_AgenticTPM_WesleySilva_PT.pdf | IT Coordinator: https://wesleyzilva.github.io/portfolio/CV_ATS_ITCoordinator_WesleySilva_PT.pdf
-- **Spanish (Español):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_ES.pdf
-- **French (Français):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_FR.pdf
-- **Chinese (中文):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_ZH.pdf
-- **Arabic (العربية):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_AR.pdf
-- **Hindi (हिंदी):** https://wesleyzilva.github.io/portfolio/CV_AgenticTPM_WesleySilva_HI.pdf
+- **English:** Applied AI Engineer & Agentic TPM: https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_EN.pdf | IT Coordinator: https://wesleyzilva.github.io/portfolio/WesleySilva_ITCoordinator_EN.pdf
+- **Portuguese (Português):** Applied AI Engineer & Agentic TPM: https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_PT.pdf | IT Coordinator: https://wesleyzilva.github.io/portfolio/WesleySilva_ITCoordinator_PT.pdf
+- **Spanish (Español):** https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_ES.pdf
+- **French (Français):** https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_FR.pdf
+- **Chinese (中文):** https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_ZH.pdf
+- **Arabic (العربية):** https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_AR.pdf
+- **Hindi (हिंदी):** https://wesleyzilva.github.io/portfolio/WesleySilva_TPM_AIengineer_HI.pdf
 
 ## Direct Links & Resources
 - **Live Portfolio:** https://wesleyzilva.github.io/portfolio/

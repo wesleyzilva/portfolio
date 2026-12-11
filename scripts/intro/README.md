@@ -1,25 +1,24 @@
 # Intro video
 
-The 1-minute video that opens the site: Wesley presents himself and invites the visitor to ask #askToTPM. When the video ends, the #askToTPM panel opens, ready for a question. The intro stays off until a video is listed in `src/data/introVideo.js`.
+The video that opens the site at the start of every visit: Wesley presents himself and invites the visitor to ask #askToTPM. When the video ends, the #askToTPM panel opens, ready for a question. The intro stays off while no video is listed in `src/data/introVideo.js`.
 
-## Testing with the Loom intro
+## The Loom intro, until the recording
 
-Until the new video is recorded, the earlier Loom intro stands in (`linkOnly: true` and a `loom` entry in `src/data/introVideo.js`).
+Until the 1-minute video is recorded, the earlier Loom intro plays: a `loom` entry in `src/data/introVideo.js`.
 
-- It opens only from `?intro=1` or `#intro`, never by itself, and the page shows no "Watch my 1-min intro" link.
 - It plays in Loom's own player, muted at first. "Watch with sound" reloads the player with sound.
 - Loom does not tell the page when the video ends, so the jump to #askToTPM happens only from the "Ask #askToTPM" button. The recorded video also jumps there when it ends.
 - Captions and the progress events (25, 50, 75%, complete) exist only for the recorded video.
 
-When the recorded video goes in, remove `linkOnly` and the `loom` entry. A test fails if the Loom stand-in loses `linkOnly`.
+When the recorded video goes in, replace the `loom` entry with the one `build_intro.py` prints. `linkOnly: true` limits the intro to `?intro=1` and `#intro` links, for a test that visitors should not see.
 
 ## What the visitor gets
 
-- **First visit:** the intro opens by itself, 0.7 s after the page loads, once per video version. It does not open when the visitor scrolls, types or clicks first, or arrives on a section link (`#work`, `#askToTPM`).
-- **Links:** `?intro=1` or `#intro` opens it at any time, which is the link to send in a message or an application. `?intro=0` keeps it closed. After the intro closes, the link stops opening it on reload; UTM tags stay.
+- **Every visit:** the intro opens by itself 0.7 s after the page loads, at the start of every visit. Within the same visit (the same browser tab), a reload does not open it again. It does not open when the visitor scrolls, types or clicks first, or arrives on a section link (`#work`, `#askToTPM`), so the LinkedIn links to #askToTPM go straight to the conversation.
+- **Links:** `?intro=1` or `#intro` opens it at any time. `?intro=0` keeps it closed. After the intro closes, the link stops opening it on reload; UTM tags stay.
 - **Sound and captions:** browsers allow only muted autoplay, so the video starts muted with captions in the site language (EN or PT). "Watch with sound" restarts it from the beginning with sound. With reduced motion or data saver there is no autoplay, only a "Play the intro" button.
 - **Next step:** "Ask #askToTPM", or the end of the video, opens the #askToTPM panel ready for a question. The references are LinkedIn, GitHub, the CV in the site language, "Results and projects" and email.
-- **Coming back:** "Watch my 1-min intro" in the first screen and in Contact opens it again.
+- **Opening it again:** "Watch my video intro" in the first screen and in Contact.
 
 GA4 events:
 
@@ -74,4 +73,4 @@ Options:
 - `--poster-at 2.0` picks another frame for the poster.
 - `--best` gives a slower encode with a slightly better picture.
 
-For a new recording, bump `version` in `src/data/introVideo.js` so returning visitors see it once.
+`version` in `src/data/introVideo.js` matters only within a visit: bump it with a new recording.

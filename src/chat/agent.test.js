@@ -142,7 +142,7 @@ test('CV requests for an IT role list the IT Coordinator CV first', async () => 
 
 test('CV requests get the CV in English first, with the other languages one link away', async () => {
   const answer = await ask('Can I get his CV?');
-  assert.deepEqual(answer.downloads.map((cv) => cv.fileName), ['CV_ATS_AgenticTPM_WesleySilva.pdf', 'CV_ATS_ITCoordinator_WesleySilva.pdf']);
+  assert.deepEqual(answer.downloads.map((cv) => cv.fileName), ['WesleySilva_TPM_AIengineer_EN.pdf', 'WesleySilva_ITCoordinator_EN.pdf']);
   assert.deepEqual(answer.alsoIn.map((cv) => cv.lang), ['pt', 'es', 'fr', 'zh', 'ar', 'hi']);
   assert.match(answer.text, /Harvard format/);
   [...answer.downloads, ...answer.alsoIn].forEach((cv) => {
@@ -153,20 +153,20 @@ test('CV requests get the CV in English first, with the other languages one link
 test('CV requests in Portuguese, or for Portuguese, get the Portuguese CV', async () => {
   const askedInPortuguese = await ask('Pode me mandar o currículo dele?');
   assert.equal(askedInPortuguese.lang, 'pt');
-  assert.deepEqual(askedInPortuguese.downloads.map((cv) => cv.fileName), ['CV_ATS_AgenticTPM_WesleySilva_PT.pdf', 'CV_ATS_ITCoordinator_WesleySilva_PT.pdf']);
+  assert.deepEqual(askedInPortuguese.downloads.map((cv) => cv.fileName), ['WesleySilva_TPM_AIengineer_PT.pdf', 'WesleySilva_ITCoordinator_PT.pdf']);
   assert.equal(askedInPortuguese.alsoIn[0].lang, 'en');
   assert.match(askedInPortuguese.downloads[0].label, /CV ATS em português/);
 
   const askedForPortuguese = await ask('Do you have his resume in Portuguese?');
   assert.equal(askedForPortuguese.lang, 'en');
-  assert.equal(askedForPortuguese.downloads[0].fileName, 'CV_ATS_AgenticTPM_WesleySilva_PT.pdf');
+  assert.equal(askedForPortuguese.downloads[0].fileName, 'WesleySilva_TPM_AIengineer_PT.pdf');
 
   const chosenPortuguese = await askAgent('Can I get his CV?', { latency: 0, lang: 'pt' });
   assert.equal(chosenPortuguese.downloads[0].lang, 'pt');
 
   const englishFromPortuguese = await ask('Tem o CV em inglês?');
   assert.equal(englishFromPortuguese.lang, 'pt');
-  assert.equal(englishFromPortuguese.downloads[0].fileName, 'CV_ATS_AgenticTPM_WesleySilva.pdf');
+  assert.equal(englishFromPortuguese.downloads[0].fileName, 'WesleySilva_TPM_AIengineer_EN.pdf');
 });
 
 test('CV requests that name another language or write in its script get that CV', async () => {

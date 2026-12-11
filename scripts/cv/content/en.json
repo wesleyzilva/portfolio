@@ -55,8 +55,8 @@
   "cvs": [
     {
       "profile": "agentic-tpm",
-      "file": "CV_ATS_AgenticTPM_WesleySilva.pdf",
-      "legacy": ["CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf"],
+      "file": "WesleySilva_TPM_AIengineer_EN.pdf",
+      "legacy": ["CV_ATS_AgenticTPM_WesleySilva.pdf", "CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf"],
       "title": "Wesley Gomes da Silva - Applied AI Engineer and Agentic TPM - CV",
       "keywords": "TPM, Technical Program Manager, Tech Project Manager, Applied AI Engineer, Payments Data, Hands-on, LLM, AI Agents, Agent Skills, MCP, RAG, Databricks, Spark, Python, SQL, AWS, Kubernetes, Terraform, Amplitude, Datadog, GitHub Copilot, DevSecOps, SAFe, PSM III, DataSocIAl",
       "headline": "Applied AI Engineer & Agentic TPM | Payments Data | AI & Data Products (Databricks, Cloud) | PSM III",
@@ -128,8 +128,8 @@
     },
     {
       "profile": "it-coordinator",
-      "file": "CV_ATS_ITCoordinator_WesleySilva.pdf",
-      "legacy": [],
+      "file": "WesleySilva_ITCoordinator_EN.pdf",
+      "legacy": ["CV_ATS_ITCoordinator_WesleySilva.pdf"],
       "title": "Wesley Gomes da Silva - IT Coordinator - CV",
       "keywords": "IT Coordinator, Tech Project Manager, Applied AI Engineer, Payments Data, Hands-on, ITIL, ITSM, DevSecOps, Databricks, AWS, Kubernetes, Terraform, Incident Management, Vendor Management, SAFe, PSM III",
       "headline": "IT Coordinator | Tech Project Manager | Payments, Data and DevSecOps | PSM III",

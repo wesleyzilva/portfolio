@@ -13,7 +13,7 @@ The site is one page, English first, with these sections:
 - **First screen**: the title, the current role (Applied AI Engineer | Payments Data at Serasa Experian), 20+ projects and the last four (cloud migration, data migration, security and, now, payments-journey data with AI agents and skills built inside the lakehouse), each linked to its project, then Download CV, "Check my fit with #askToTPM", Email and LinkedIn.
 - **#askToTPM**, the agent named after the hashtag on Wesley's LinkedIn posts. It opens with an invitation to the recruiter ("Paste your job description. See how I fit."), a one-click sample job and a sample report: one line with evidence, one with adjacent experience and one to discuss, marked by the same engine a pasted job goes through, with a highlighter that runs once the report is on screen. The full report shows a coverage bar, the proof for each requirement, what is not in the CV, the CV that fits the role and a summary to copy for the hiring team. It also answers questions, shows each step (plan, retrieve, verify, answer) once you ask, highlights the words the CV confirmed and links every claim to its source. An EN/PT switch answers in Portuguese; a question written in Portuguese is answered in Portuguese too. The pasted job description never leaves the browser and is masked in session replays.
 - **The #askToTPM pill**: the same ink button with a highlighter dot opens the agent from the first screen ("Check my fit with #askToTPM"), from roles and projects, and from the corner.
-- **Intro video** (on once the video is recorded): on a first visit, a 1-minute video of Wesley opens in a dialog, muted with captions in English or Portuguese, with "Watch with sound", "Ask #askToTPM" and the references (LinkedIn, GitHub, the CV, results and projects, email). When it ends, the #askToTPM panel opens, ready for a question. `?intro=1` or `#intro` opens it from a link, and "Watch my 1-min intro" reopens it. Until it is recorded, the earlier Loom intro stands in for tests, from `?intro=1` only. How to record it, build the files and turn it on: [`scripts/intro/README.md`](scripts/intro/README.md).
+- **Intro video:** at the start of every visit, a video of Wesley opens in a dialog, muted at first, with "Watch with sound", "Ask #askToTPM" and the references (LinkedIn, GitHub, the CV, results and projects, email). When the recorded video ends, the #askToTPM panel opens, ready for a question. Links to a section (#askToTPM, #work) skip it, `?intro=1` opens it from a link, and "Watch my video intro" opens it again. Until the 1-minute video is recorded, the earlier Loom intro plays. How to record it, build the files and turn it on: [`scripts/intro/README.md`](scripts/intro/README.md).
 - **#askToTPM button**: after you scroll past the agent, a button in the corner ("#askToTPM Check my fit") opens the same conversation in a side panel (a bottom sheet on phones). It opens by itself only when the intro video ends. The "Ask #askToTPM about this" buttons on roles and projects open the panel without moving the page; Esc, the Close button or a click outside closes it and returns focus to where you were.
 - **Results**: the LinkedIn headline numbers as a ledger, each line linked to the work behind it.
 - **Two roles**: Applied AI Engineer and Agentic TPM, every line linked to its proof.
@@ -73,13 +73,13 @@ Every CV is built by `scripts/cv/build_cvs.py` from one content file per languag
 
 | Language | Applied AI Engineer & Agentic TPM | IT Coordinator |
 |---|---|---|
-| English | `CV_ATS_AgenticTPM_WesleySilva.pdf` | `CV_ATS_ITCoordinator_WesleySilva.pdf` |
-| Português | `CV_ATS_AgenticTPM_WesleySilva_PT.pdf` | `CV_ATS_ITCoordinator_WesleySilva_PT.pdf` |
-| Español | `CV_AgenticTPM_WesleySilva_ES.pdf` | |
-| Français | `CV_AgenticTPM_WesleySilva_FR.pdf` | |
-| 中文 | `CV_AgenticTPM_WesleySilva_ZH.pdf` | |
-| العربية | `CV_AgenticTPM_WesleySilva_AR.pdf` | |
-| हिंदी | `CV_AgenticTPM_WesleySilva_HI.pdf` | |
+| English | `WesleySilva_TPM_AIengineer_EN.pdf` | `WesleySilva_ITCoordinator_EN.pdf` |
+| Português | `WesleySilva_TPM_AIengineer_PT.pdf` | `WesleySilva_ITCoordinator_PT.pdf` |
+| Español | `WesleySilva_TPM_AIengineer_ES.pdf` | |
+| Français | `WesleySilva_TPM_AIengineer_FR.pdf` | |
+| 中文 | `WesleySilva_TPM_AIengineer_ZH.pdf` | |
+| العربية | `WesleySilva_TPM_AIengineer_AR.pdf` | |
+| हिंदी | `WesleySilva_TPM_AIengineer_HI.pdf` | |
 
 The layout follows the Harvard resume format, and every bullet follows the XYZ formula (accomplished X, as measured by Y, by doing Z):
 
@@ -90,11 +90,12 @@ The layout follows the Harvard resume format, and every bullet follows the XYZ f
 It stays ATS-friendly on purpose:
 
 - one column, no tables, text boxes, images or icons;
+- one graphic only: a QR code to the portfolio in the top corner of page 1, drawn as vector squares outside the text, so an ATS reads the same text with or without it;
 - standard section names, a standard font and a real text layer;
 - plain dates and URLs written out;
 - 2 pages, with the PDF metadata filled in.
 
-English, Portuguese, Spanish and French are drawn with ReportLab in Times. Chinese, Arabic (right to left) and Hindi are printed by Chromium, which shapes those scripts, with the Noto fonts from `node_modules/@fontsource`. The old classic CV file names (`CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf` and the others) still work: each one now gets a copy of the current CV in its language.
+English, Portuguese, Spanish and French are drawn with ReportLab in Times. Chinese, Arabic (right to left) and Hindi are printed by Chromium, which shapes those scripts, with the Noto fonts from `node_modules/@fontsource`. The QR code and the written portfolio link carry `utm_source=cv-<lang>` (`cv-en-itc` and `cv-pt-itc` for the IT Coordinator CVs; the written link adds `utm_medium=link`), so GA4 shows which CV brought each visit. The earlier file names (`CV_ATS_AgenticTPM_WesleySilva.pdf`, `CV_AgenticTPM_WesleySilva_ES.pdf`, the classic `CV_EN_ WesleySilva_GlobalAgileDeliveryManager.pdf` and the others) still work: each one gets a copy of the current CV in its language.
 
 To update a CV, edit its content file and rebuild:
 
